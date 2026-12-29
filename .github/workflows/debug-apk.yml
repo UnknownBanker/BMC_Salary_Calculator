@@ -12,71 +12,126 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   debug-apk:
     name: Test, build, checksum and upload debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
+
       - name: Set up JDK 25
+        id: java
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
+
       - name: Set up Android SDK
+        id: android_sdk
         uses: android-actions/setup-android@v4
+
       - name: Install Android SDK packages
         run: |
           sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
           yes | sdkmanager --licenses
+
       - name: Set up Gradle 9.9.4
+        id: gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.4'
-      - name: Verify JDK and Gradle
+          cache-read-only: false
+
+      - name: Verify build environment
         run: |
           java -version
           gradle --version
+          sdkmanager --list_installed
+
       - name: Run unit tests
         id: unit_tests
         if: ${{ inputs.run_unit_tests }}
         continue-on-error: true
-        run: gradle --no-daemon --stacktrace testDebugUnitTest
+        run: gradle --no-daemon --stacktrace --console=plain testDebugUnitTest
+
       - name: Print detailed unit test failures
+        if: ${{ always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure' }}
         continue-on-error: true
-        if: always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure'
+        shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
-          for report in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
-              root = ET.parse(report).getroot()
-              for case in root.iter('testcase'):
+
+          reports = sorted(Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
+          if not reports:
+              print("No JUnit XML test reports were generated.")
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+              except ET.ParseError as exc:
+                  print(f"Could not parse {report}: {exc}")
+                  continue
+              for case in root.iter("testcase"):
                   for failure in list(case):
-                      if failure.tag in ('failure', 'error'):
+                      if failure.tag in ("failure", "error"):
                           print(f"FAILED: {case.get('classname')}.{case.get('name')}")
                           print(f"MESSAGE: {failure.get('message', '')}")
-                          print(failure.text or '')
+                          print(failure.text or "")
           PY
-      - name: Upload unit test report
-        if: always() && inputs.run_unit_tests
+
+      - name: Add test result summary
+        if: ${{ always() && inputs.run_unit_tests }}
+        continue-on-error: true
+        run: |
+          {
+            echo "## Unit test result"
+            echo ""
+            echo "Outcome: **${{ steps.unit_tests.outcome || 'not run' }}**"
+            echo ""
+            if [ -d app/build/test-results/testDebugUnitTest ]; then
+              echo 'JUnit XML reports were generated.'
+            else
+              echo 'JUnit XML reports were not generated.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload unit test reports
+        if: ${{ always() && inputs.run_unit_tests }}
         uses: actions/upload-artifact@v7
         with:
-          name: bmc-salary-calculator-test-report
-          path: app/build/reports/tests/testDebugUnitTest/
+          name: bmc-salary-calculator-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: warn
           retention-days: 14
+
       - name: Build debug APK
-        if: always()
-        run: gradle --no-daemon --stacktrace assembleDebug
+        id: build_apk
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.java.outcome == 'success' && steps.android_sdk.outcome == 'success' && steps.gradle.outcome == 'success' }}
+        run: gradle --no-daemon --stacktrace --console=plain assembleDebug
+
       - name: Generate and verify SHA-256
+        id: checksum
+        if: ${{ steps.build_apk.outcome == 'success' }}
         run: |
-          test -s app/build/outputs/apk/debug/app-debug.apk
-          cd app/build/outputs/apk/debug
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          cd "$(dirname "$APK")"
           sha256sum app-debug.apk | tee app-debug.apk.sha256
           sha256sum --check app-debug.apk.sha256
+
       - name: Upload debug APK and SHA-256
+        if: ${{ always() && steps.checksum.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: bmc-salary-calculator-debug
@@ -85,8 +140,9 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
           retention-days: 14
+
       - name: Mark workflow failed if unit tests failed
-        if: inputs.run_unit_tests && steps.unit_tests.outcome == 'failure'
+        if: ${{ always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure' }}
         run: |
-          echo "Unit tests failed. The APK and detailed test report have still been uploaded."
+          echo "Unit tests failed. Build and artifact steps were attempted independently."
           exit 1
