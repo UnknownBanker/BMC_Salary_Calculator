@@ -127,11 +127,27 @@ fun calculateLegacy(spec: CalculatorSpec, values: Map<String,String>): CalcResul
 /** प्रत्येक कॅल्क्युलेटरला त्याच्या स्वतंत्र cals मॉड्यूलकडे पाठवते. */
 fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
     when (spec.id) {
+        1 -> `in`.bmcsalary.calculator.cals.EightPaySalaryArrearCalculator.calculate(spec, values)
+        2 -> `in`.bmcsalary.calculator.cals.BmcSalary63DaCalculator.calculate(spec, values)
+        3 -> `in`.bmcsalary.calculator.cals.July2026IncrementCalculator.calculate(spec, values)
+        4 -> `in`.bmcsalary.calculator.cals.EightPaySalaryCalculator.calculate(spec, values)
+        5 -> `in`.bmcsalary.calculator.cals.RetirementDateCalculator.calculate(spec, values)
+        6 -> `in`.bmcsalary.calculator.cals.SeventhCpcLtaCalculator.calculate(spec, values)
+        7 -> `in`.bmcsalary.calculator.cals.SeventhCpcSalaryCalculator.calculate(spec, values)
+        8 -> `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator.calculate(spec, values)
+        9 -> `in`.bmcsalary.calculator.cals.SeventhPayArrearCalculator.calculate(spec, values)
+        10 -> `in`.bmcsalary.calculator.cals.UpsLumpsumCalculator.calculate(spec, values)
+        11 -> `in`.bmcsalary.calculator.cals.BmcTeacherSalaryCalculator.calculate(spec, values)
+        12 -> `in`.bmcsalary.calculator.cals.TaAndCeaCalculator.calculate(spec, values)
+        13 -> `in`.bmcsalary.calculator.cals.BmcPensionersDaCalculator.calculate(spec, values)
+        14 -> `in`.bmcsalary.calculator.cals.OldVsNewTaxCalculator.calculate(spec, values)
+        15 -> `in`.bmcsalary.calculator.cals.DaWithCommutationCalculator.calculate(spec, values)
+        16 -> `in`.bmcsalary.calculator.cals.HplElEncashmentCalculator.calculate(spec, values)
         17 -> `in`.bmcsalary.calculator.cals.AgeCalculator.calculate(spec, values)
         18 -> `in`.bmcsalary.calculator.cals.UdtDeductionCalculator.calculate(spec, values)
         19 -> `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculate(spec, values)
         20 -> `in`.bmcsalary.calculator.cals.BmcAnmStaffNurseCalculator.calculate(spec, values)
         21 -> `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculate(spec, values)
         22 -> `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculate(spec, values)
-        else -> calculateLegacy(spec, values)
+        else -> error("Unknown calculator id: ${spec.id}")
     }
