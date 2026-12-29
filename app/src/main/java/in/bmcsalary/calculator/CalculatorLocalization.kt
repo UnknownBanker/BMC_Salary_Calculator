@@ -56,7 +56,19 @@ private val englishText = mapOf(
 "कपात दर (%)" to "Deduction rate (%)",
 "वर्षभरात भरलेले एकूण व्याज" to "Total interest paid in the year",
 "बँकेचा व्याजदर (%)" to "Bank interest rate (%)",
-"वजावट" to "Deduction"
+"वजावट" to "Deduction",
+"जानेवारी २०१६ ७वा मूळ वेतन" to "January 2016 7th CPC basic pay",
+"जानेवारी २०१६ ६वा मूळ वेतन" to "January 2016 6th CPC basic pay",
+"जानेवारी २०१६ ग्रेड पे" to "January 2016 grade pay",
+"जुलै २०१६ ७वा मूळ वेतन" to "July 2016 7th CPC basic pay",
+"जुलै २०१६ ६वा मूळ वेतन" to "July 2016 6th CPC basic pay",
+"जुलै २०१६ ग्रेड पे" to "July 2016 grade pay",
+"जुलै २०१७ ७वा मूळ वेतन" to "July 2017 7th CPC basic pay",
+"जुलै २०१७ ६वा मूळ वेतन" to "July 2017 6th CPC basic pay",
+"जुलै २०१७ ग्रेड पे" to "July 2017 grade pay",
+"जुलै २०१८ ७वा मूळ वेतन" to "July 2018 7th CPC basic pay",
+"जुलै २०१८ ६वा मूळ वेतन" to "July 2018 6th CPC basic pay",
+"जुलै २०१८ ग्रेड पे" to "July 2018 grade pay"
 )
 
 private val marathiDescriptions = mapOf(
