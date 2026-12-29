@@ -11,15 +11,15 @@ data class CalculatorSpec(val id: Int, val name: String, val category: String, v
 private fun f(vararg pairs: Pair<String, String>) = pairs.map { CalcField(it.first, it.second) }
 
 val calculatorCatalog = listOf(
-    CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक","months" to "थकबाकीचे महिने","da" to "महागाई भत्ता (%)")),
-    CalculatorSpec(2,"BMC Salary Calculator with 63% DA","Salary","६३% महागाई भत्त्यासह वेतन",f("basic" to "मूळ वेतन","da" to "महागाई भत्ता (%)","hra" to "घरभाडे भत्ता","ta" to "प्रवास भत्ता","other" to "इतर भत्ते","deductions" to "एकूण कपात")),
+    CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (२.१० किंवा २.६४)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
+    CalculatorSpec(2,"BMC Salary Calculator with 63% DA","Salary","६३% महागाई भत्त्यासह वेतन",f("basic" to "मूळ वेतन","ta" to "प्रवास भत्ता")),
     CalculatorSpec(3,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","rate" to "वाढ (%)")),
     CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक","da" to "नवीन DA (%)")),
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (YYYY-MM-DD)","retAge" to "निवृत्तीचे वय")),
     CalculatorSpec(6,"7th CPC LTA Calculator","Allowance","प्रवास भत्ता पात्रता",f("basic" to "मूळ वेतन","da" to "DA (%)","months" to "पात्र महिन्यांची संख्या","claim" to "दावा रक्कम")),
-    CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","hra" to "HRA","ta" to "TA","other" to "इतर भत्ते","deductions" to "कपात")),
+    CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)")),
     CalculatorSpec(8,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस")),
-    CalculatorSpec(9,"7th Pay Arrear Calculator","Salary","वेतन फरक व थकबाकी",f("oldBasic" to "जुने मूळ वेतन","newBasic" to "नवीन मूळ वेतन","months" to "महिने","da" to "DA (%)")),
+    CalculatorSpec(9,"7th Pay Arrear Calculator","Salary","वेतन फरक व थकबाकी",f("bp7j16" to "जानेवारी २०१६ ७वा मूळ वेतन","bp6j16" to "जानेवारी २०१६ ६वा मूळ वेतन","grpJ16" to "जानेवारी २०१६ ग्रेड पे","bp7j16b" to "जुलै २०१६ ७वा मूळ वेतन","bp6j16b" to "जुलै २०१६ ६वा मूळ वेतन","grpJ16b" to "जुलै २०१६ ग्रेड पे","bp7j17" to "जुलै २०१७ ७वा मूळ वेतन","bp6j17" to "जुलै २०१७ ६वा मूळ वेतन","grpJ17" to "जुलै २०१७ ग्रेड पे","bp7j18" to "जुलै २०१८ ७वा मूळ वेतन","bp6j18" to "जुलै २०१८ ६वा मूळ वेतन","grpJ18" to "जुलै २०१८ ग्रेड पे")),
     CalculatorSpec(10,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "शेवटचे मूळ वेतन","years" to "पात्र सेवा वर्षे","rate" to "एकरकमी गुणोत्तर (%)")),
     CalculatorSpec(11,"BMC Teacher Salary Calculator","Salary","शिक्षक वेतन गणना",f("basic" to "मूळ वेतन","da" to "DA (%)","hra" to "HRA","ta" to "TA","other" to "इतर भत्ते","deductions" to "कपात")),
     CalculatorSpec(12,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("ta" to "मासिक TA","children" to "पात्र मुलांची संख्या","cea" to "प्रति मुल मासिक CEA","months" to "महिने")),
@@ -57,14 +57,38 @@ private fun slabTax(income: Double, isNew: Boolean): Double {
 fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
     val b=values.n("basic"); val da=b*values.n("da")/100.0
     val result = when(spec.id) {
-        1 -> { val revised=b*values.n("fitment"); val diff=(revised-b+revised*values.n("da")/100.0)*values.n("months"); listOf("अंदाजित नवीन मूळ वेतन" to money(revised),"अंदाजित थकबाकी" to money(diff)) }
-        2,7,11,20 -> { val gross=b+da+values.n("hra")+values.n("ta")+values.n("other"); listOf("मूळ वेतन" to money(b),"DA" to money(da),"एकूण वेतन" to money(gross),"निव्वळ वेतन" to money(gross-values.n("deductions"))) }
+        1,4 -> {
+            val fit=if(values.n("fitment")==0.0) 2.10 else values.n("fitment")
+            val mode=if(values.n("rounding")==0.0) 100.0 else values.n("rounding")
+            val periods=listOf(60.0 to 0.0,63.0 to 3.0,66.0 to 6.0,69.0 to 9.0,71.0 to 11.0,73.0 to 13.0)
+            var current=b; var arrear=0.0
+            periods.forEachIndexed { i,p ->
+                if(i>0 && i%2==1) current=if(mode==100.0) kotlin.math.round(current*1.03/100.0)*100.0 else current*1.03
+                val revised=current*fit
+                val oldDa=current*p.first/100.0
+                val newDa=revised*p.second/100.0
+                arrear += (revised-current+newDa-oldDa)*6.0
+            }
+            val newBasic=b*fit
+            listOf("अंदाजित नवीन मूळ वेतन" to money(newBasic),"मासिक मूळ वेतन वाढ" to money(newBasic-b),"३६ महिन्यांची अंदाजित थकबाकी" to money(arrear),"गृहीत फिटमेंट गुणक" to fit.toString())
+        }
+        2 -> { val ta=values.n("ta"); val da60=b*.60; val da63=b*.63; val hra=b*.30; val total60=b+da60+hra+ta; val total63=b+da63+hra+ta; val increase=total63-total60; listOf("६०% DA एकूण वेतन" to money(total60),"६३% DA एकूण वेतन" to money(total63),"मासिक वाढ" to money(increase),"४ महिन्यांची थकबाकी" to money(increase*4)) }
+        7,11,20 -> { val daAmount=da; val hra=b*.30; val ta=if(b<24200) 1000.0 else 2700.0; val gross=b+daAmount+hra+ta; val deduction=(b+daAmount)*.10; listOf("मूळ वेतन" to money(b),"DA" to money(daAmount),"HRA (३०%)" to money(hra),"TA" to money(ta),"एकूण वेतन" to money(gross),"कपात (१०%)" to money(deduction),"हातात मिळणारे वेतन" to money(gross-deduction)) }
         3 -> { val inc=(b*values.n("rate")/100.0).roundToLong().toDouble(); listOf("वाढीची रक्कम" to money(inc),"वाढीनंतरचे मूळ वेतन" to money(b+inc)) }
         4 -> { val revised=b*values.n("fitment"); listOf("अंदाजित नवीन मूळ वेतन" to money(revised),"DA" to money(revised*values.n("da")/100),"मूळ + DA" to money(revised*(1+values.n("da")/100))) }
         5,17 -> { try { val dob=LocalDate.parse(values["date"] ?: ""); val end=if(spec.id==5) dob.plusYears(values.n("retAge").toLong()) else LocalDate.parse(values["asOf"] ?: LocalDate.now().toString()); val p=Period.between(dob,end); if(spec.id==5) listOf("निवृत्ती दिनांक" to end.toString()) else listOf("वय" to "${p.years} वर्षे, ${p.months} महिने, ${p.days} दिवस") } catch(_:DateTimeParseException) { listOf("सूचना" to "दिनांक YYYY-MM-DD या स्वरूपात भरा") } }
         6 -> { val eligible=(b+da)*values.n("months"); listOf("दावा रक्कम" to money(values.n("claim")),"सूचक पात्रता आधार" to money(eligible)) }
         8 -> { val gratuity=(b+da)*values.n("years")/2.0; val leave=(b+da)/30.0*values.n("elDays"); listOf("ग्रॅच्युइटीचा प्राथमिक अंदाज" to money(gratuity),"EL रोखीकरणाचा अंदाज" to money(leave),"एकूण अंदाज" to money(gratuity+leave)) }
-        9 -> { val diff=values.n("newBasic")-values.n("oldBasic"); listOf("मासिक मूळ वेतन फरक" to money(diff),"DA सहित थकबाकी" to money(diff*(1+values.n("da")/100)*values.n("months"))) }
+        9 -> {
+            val p7=listOf(values.n("bp7j16"),values.n("bp7j16b"),values.n("bp7j17"),values.n("bp7j18"))
+            val p6=listOf(values.n("bp6j16")+values.n("grpJ16"),values.n("bp6j16b")+values.n("grpJ16b"),values.n("bp6j17")+values.n("grpJ17"),values.n("bp6j18")+values.n("grpJ18"))
+            val total7=p7[0]*6+p7[1]*12+p7[2]*12+p7[3]*6
+            val total6=p6[0]*6+p6[1]*12+p6[2]*12+p6[3]*6
+            val da7=(p7[0]*0.0+p7[1]*.02*6+p7[2]*(.04+.05+.07)*6+p7[3]*.09*6)
+            val da6=(p6[0]*1.25+p6[1]*(1.32+1.36)+p6[2]*(1.39+1.42)+p6[3]*1.48)*6
+            val basicDiff=total7-total6; val daDiff=da7-da6; val total=basicDiff+daDiff
+            listOf("एकूण ७वा वेतन मूळ" to money(total7),"एकूण ६वा वेतन + ग्रेड पे" to money(total6),"मूळ वेतन फरक" to money(basicDiff),"DA फरक" to money(daDiff),"एकूण थकबाकी" to money(total),"प्रत्येक ५ हप्त्यांचा अंदाज" to money(total/5.0))
+        }
         10 -> { val lump=(b*values.n("years")*values.n("rate")/100.0)/12.0; listOf("एकरकमी रक्कम (दिलेल्या गुणोत्तरानुसार)" to money(lump)) }
         12 -> listOf("TA एकूण" to money(values.n("ta")*values.n("months")),"CEA एकूण" to money(values.n("children")*values.n("cea")*values.n("months")),"एकूण" to money((values.n("ta")+values.n("children")*values.n("cea"))*values.n("months")))
         13 -> listOf("DA रक्कम" to money(values.n("pension")*values.n("da")/100),"एकूण निवृत्तीवेतन" to money(values.n("pension")*(1+values.n("da")/100)))
