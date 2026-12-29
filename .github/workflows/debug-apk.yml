@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   debug-apk:
-    name: Build, checksum and upload debug APK
+    name: Test, build, checksum and upload debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,8 +39,18 @@ jobs:
           java -version
           gradle --version
       - name: Run unit tests
+        id: unit_tests
         if: ${{ inputs.run_unit_tests }}
+        continue-on-error: true
         run: gradle --no-daemon --stacktrace testDebugUnitTest
+      - name: Upload unit test report
+        if: always() && inputs.run_unit_tests
+        uses: actions/upload-artifact@v7
+        with:
+          name: bmc-salary-calculator-test-report
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
       - name: Generate and verify SHA-256
@@ -58,3 +68,8 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
           retention-days: 14
+      - name: Mark workflow failed if unit tests failed
+        if: inputs.run_unit_tests && steps.unit_tests.outcome == 'failure'
+        run: |
+          echo "Unit tests failed. The APK and detailed test report have still been uploaded."
+          exit 1
