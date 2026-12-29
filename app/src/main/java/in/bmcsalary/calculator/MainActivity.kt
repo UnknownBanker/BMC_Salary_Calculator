@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -32,13 +33,13 @@ import `in`.bmcsalary.calculator.ui.theme.AppTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { AppTheme { SalaryCalculatorApp() } }
+        setContent { val prefs = getSharedPreferences("app_preferences", MODE_PRIVATE); var language by remember { mutableStateOf(prefs.getString("language", "mr") ?: "mr") }; var themeMode by remember { mutableStateOf(prefs.getString("theme", "system") ?: "system") }; val dark = when(themeMode) { "light" -> false; "dark" -> true; else -> androidx.compose.foundation.isSystemInDarkTheme() }; AppTheme(darkTheme = dark) { SalaryCalculatorApp(language, themeMode, { language = it; prefs.edit().putString("language", it).apply() }, { themeMode = it; prefs.edit().putString("theme", it).apply() }) } }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SalaryCalculatorApp() {
+private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageChange: (String) -> Unit, onThemeChange: (String) -> Unit) {
     val context= LocalContext.current
     val clipboard= LocalClipboardManager.current
     var selected by remember { mutableStateOf<CalculatorSpec?>(null) }
@@ -56,14 +57,15 @@ private fun SalaryCalculatorApp() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(selected?.name ?: if(tab==0) "Salary Calculator" else "Calculation History", maxLines=1) },
+                title = { Text(selected?.name ?: if(tab==0) (if(language=="mr") "वेतन कॅल्क्युलेटर" else "Salary Calculator") else if(tab==1) (if(language=="mr") "गणना इतिहास" else "Calculation History") else (if(language=="mr") "अधिक" else "More"), maxLines=1) },
                 navigationIcon = { if(selected!=null) IconButton(onClick={selected=null;result=null}) { Icon(Icons.Rounded.ArrowBack,"मागे") } }
             )
         },
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(selected=tab==0,onClick={tab=0;selected=null},icon={Icon(Icons.Rounded.Calculate,null)},label={Text("कॅल्क्युलेटर")})
-                NavigationBarItem(selected=tab==1,onClick={tab=1;selected=null},icon={Icon(Icons.Rounded.History,null)},label={Text("इतिहास")})
+                NavigationBarItem(selected=tab==1,onClick={tab=1;selected=null},icon={Icon(Icons.Rounded.History,null)},label={Text(if(language=="mr") "इतिहास" else "History")})
+                NavigationBarItem(selected=tab==2,onClick={tab=2;selected=null},icon={Icon(Icons.Rounded.MoreHoriz,null)},label={Text(if(language=="mr") "अधिक" else "More")})
             }
         }
     ) { padding ->
@@ -117,6 +119,8 @@ private fun SalaryCalculatorApp() {
                     }
                 }
             }
+        } else if(tab==2) {
+            MoreSettingsScreen(language, themeMode, onLanguageChange, onThemeChange, Modifier.padding(padding))
         } else {
             if(history.isEmpty()) {
                 Box(Modifier.fillMaxSize().padding(padding),contentAlignment=Alignment.Center) {
