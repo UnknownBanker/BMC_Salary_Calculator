@@ -55,7 +55,7 @@ private fun slabTax(income: Double, isNew: Boolean): Double {
 }
 
 
-fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
+fun calculateLegacy(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
     val b=values.n("basic"); val da=b*values.n("da")/100.0
     val result = when(spec.id) {
         1,4 -> {
@@ -122,3 +122,16 @@ fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
     }
     return CalcResult(spec.name,result)
 }
+
+
+/** प्रत्येक कॅल्क्युलेटरला त्याच्या स्वतंत्र cals मॉड्यूलकडे पाठवते. */
+fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
+    when (spec.id) {
+        17 -> `in`.bmcsalary.calculator.cals.Calculator17.calculate(spec, values)
+        18 -> `in`.bmcsalary.calculator.cals.Calculator18.calculate(spec, values)
+        19 -> `in`.bmcsalary.calculator.cals.Calculator19.calculate(spec, values)
+        20 -> `in`.bmcsalary.calculator.cals.Calculator20.calculate(spec, values)
+        21 -> `in`.bmcsalary.calculator.cals.Calculator21.calculate(spec, values)
+        22 -> `in`.bmcsalary.calculator.cals.Calculator22.calculate(spec, values)
+        else -> calculateLegacy(spec, values)
+    }
