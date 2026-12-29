@@ -1,4 +1,8 @@
 buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
     dependencies {
         // AGP 9.x uses built-in Kotlin; pin the requested current stable KGP.
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
