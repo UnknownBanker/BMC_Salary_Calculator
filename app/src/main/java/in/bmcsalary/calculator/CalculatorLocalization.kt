@@ -1,0 +1,74 @@
+package `in`.bmcsalary.calculator
+
+private val marathiNames = mapOf(
+1 to "८वा वेतन व थकबाकी कॅल्क्युलेटर", 2 to "बीएमसी वेतन कॅल्क्युलेटर (६३% डीए)",
+3 to "जुलै २०२६ वेतनवाढ कॅल्क्युलेटर", 4 to "८वा वेतन कॅल्क्युलेटर",
+5 to "निवृत्ती दिनांक कॅल्क्युलेटर", 6 to "७वा वेतन आयोग एलटीए कॅल्क्युलेटर",
+7 to "७वा वेतन आयोग वेतन कॅल्क्युलेटर", 8 to "निवृत्ती लाभ कॅल्क्युलेटर २०२६",
+9 to "७वा वेतन थकबाकी कॅल्क्युलेटर", 10 to "यूपीएस एकरकमी रक्कम कॅल्क्युलेटर",
+11 to "बीएमसी शिक्षक वेतन कॅल्क्युलेटर", 12 to "टीए आणि सीईए कॅल्क्युलेटर",
+13 to "बीएमसी निवृत्तीवेतन डीए कॅल्क्युलेटर", 14 to "जुनी विरुद्ध नवी करपद्धती तुलना",
+15 to "कम्युटेशनसह व विना डीए कॅल्क्युलेटर", 16 to "एचपीएल व ईएल रोखीकरण कॅल्क्युलेटर",
+17 to "वय कॅल्क्युलेटर", 18 to "यूडीटी कपात कॅल्क्युलेटर",
+19 to "४% अनुदान कॅल्क्युलेटर", 20 to "बीएमसी एएनएम स्टाफ नर्स वेतन",
+21 to "आयकर कॅल्क्युलेटर", 22 to "नवी करपद्धती कॅल्क्युलेटर"
+)
+
+private val englishText = mapOf(
+"नवीन वेतन आणि थकबाकीचा अंदाज" to "New pay and arrears estimate",
+"६३% महागाई भत्त्यासह वेतन" to "Salary with 63% dearness allowance",
+"वार्षिक वेतनवाढ" to "Annual increment",
+"फिटमेंट गुणकानुसार अंदाजित वेतन" to "Estimated salary using fitment factor",
+"निवृत्ती दिनांक" to "Retirement date",
+"प्रवास भत्ता पात्रता" to "Leave Travel Allowance eligibility",
+"७व्या वेतन आयोगानुसार वेतन" to "Salary under 7th Pay Commission",
+"निवृत्ती लाभांचा अंदाज" to "Estimated retirement benefits",
+"वेतन फरक व थकबाकी" to "Pay difference and arrears",
+"UPS एकरकमी रक्कम अंदाज" to "UPS lump-sum estimate",
+"शिक्षक वेतन गणना" to "Teacher salary calculation",
+"TA आणि बाल शिक्षण भत्ता" to "Travel and Children Education Allowance",
+"निवृत्तीवेतनावरील DA" to "Dearness allowance on pension",
+"जुन्या व नव्या करपद्धतीची तुलना" to "Compare old and new tax regimes",
+"कम्युटेशनसह व विना DA" to "DA with and without commutation",
+"रजा रोखीकरण अंदाज" to "Leave encashment estimate",
+"वय वर्षे, महिने व दिवस" to "Age in years, months and days",
+"UDT कपात" to "UDT deduction",
+"४% अनुदान अंदाज" to "4% subsidy estimate",
+"ANM / Staff Nurse वेतन" to "ANM / Staff Nurse salary",
+"उत्पन्नकराचा प्राथमिक अंदाज" to "Indicative income tax estimate",
+"नवीन करपद्धतीचा प्राथमिक अंदाज" to "Indicative new tax regime estimate",
+"मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay",
+"फिटमेंट गुणक (२.१० किंवा २.६४)" to "Fitment factor (2.10 or 2.64)",
+"मूळ वेतन राउंडिंग (१०० किंवा १)" to "Basic pay rounding (100 or 1)",
+"प्रवास भत्ता" to "Travel allowance", "वाढ (%)" to "Increment (%)",
+"७वा वेतन आयोग मूळ वेतन" to "7th CPC basic pay",
+"जन्मदिनांक (DD/MM/YYYY)" to "Date of birth (DD/MM/YYYY)",
+"DA (%)" to "DA (%)", "पात्र महिन्यांची संख्या" to "Eligible months",
+"दावा रक्कम" to "Claim amount", "पात्र सेवा वर्षे" to "Qualifying service (years)",
+"EL शिल्लक दिवस" to "EL balance (days)", "कम्युटेशन फॅक्टर" to "Commutation factor",
+"एकूण सेवा वर्षे" to "Total service (years)", "मूळ निवृत्तीवेतन" to "Basic pension",
+"वार्षिक उत्पन्न" to "Annual income", "जुन्या पद्धतीतील वजावट" to "Old-regime deductions",
+"नव्या पद्धतीतील वजावट" to "New-regime deductions",
+"कम्युटेशन केले आहे का? (१ = होय, ० = नाही)" to "Commuted? (1 = Yes, 0 = No)",
+"EL दिवस" to "EL days", "HPL दिवस" to "HPL days",
+"जन्मदिनांक (YYYY-MM-DD)" to "Date of birth (YYYY-MM-DD)",
+"दिनांक (YYYY-MM-DD)" to "As-of date (YYYY-MM-DD)",
+"कपात दर (%)" to "Deduction rate (%)",
+"वर्षभरात भरलेले एकूण व्याज" to "Total interest paid in the year",
+"बँकेचा व्याजदर (%)" to "Bank interest rate (%)",
+"वजावट" to "Deduction"
+)
+
+private val marathiDescriptions = mapOf(
+"Salary" to "वेतन", "Retirement" to "निवृत्ती", "Allowance" to "भत्ते",
+"Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "उपयुक्तता", "Loan" to "कर्ज"
+)
+
+internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): CalculatorSpec {
+    if (language == "mr") return spec.copy(name = marathiNames[spec.id] ?: spec.name)
+    return spec.copy(
+        description = englishText[spec.description] ?: spec.description,
+        category = spec.category,
+        fields = spec.fields.map { field -> field.copy(label = englishText[field.label] ?: field.label) }
+    )
+}
