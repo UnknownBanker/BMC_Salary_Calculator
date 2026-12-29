@@ -231,7 +231,17 @@ private val englishResultValues = mapOf(
     "सामान्य वैयक्तिक करदाता गृहीत; वयाधारित सवलती, विशेष दराचे उत्पन्न व अधिभार समाविष्ट नाहीत." to "Assumes a standard individual taxpayer; age-based concessions, special-rate income and surcharge are not included.",
     "सामान्य वैयक्तिक करदाता गृहीत; वयाधारित सवलती, अधिभार व विशेष दराचे उत्पन्न समाविष्ट नाही." to "Assumes a standard individual taxpayer; age-based concessions, surcharge and special-rate income are not included.",
     "Tax Year 2026-27 चे सामान्य slab; पात्र मानक वजावट इनपुटमध्ये द्या. अधिभार व विशेष दराचे उत्पन्न समाविष्ट नाही." to "General slabs for Tax Year 2026-27; enter any eligible standard deduction as an input. Surcharge and special-rate income are not included.",
-    "४% उपकरासह" to "including 4% cess"
+    "४% उपकरासह" to "including 4% cess",
+    "मूळ निवृत्तीवेतन ऋण असू शकत नाही." to "Basic pension cannot be negative.",
+    "निवृत्तीवेतन किंवा कम्युटेशन पर्याय तपासा." to "Check the pension amount or commutation option.",
+    "व्याजाची रक्कम आणि व्याजदर तपासा." to "Check the interest amount and interest rate.",
+    "वेतन, DA किंवा रजेचे दिवस तपासा." to "Check the pay, DA or leave days.",
+    "वेतन किंवा DA दर तपासा." to "Check the pay or DA rate.",
+    "वय किंवा दिनांक तपासा." to "Check the age or date.",
+    "वेतन आणि DA ऋण असू शकत नाही." to "Pay and DA cannot be negative.",
+    "जन्मदिनांक DD/MM/YYYY स्वरूपात भरा." to "Enter the date of birth in DD/MM/YYYY format.",
+    "HPL साठी मार्गदर्शिकेतील balance commuted HPL दिवस वापरा; पात्र दिवस व लागू मर्यादा पडताळा." to "For HPL, use the balance commuted HPL days specified in the applicable guidance; verify eligible days and limits.",
+    "DCRG आणि PG Act ग्रॅच्युइटी हे पर्यायी नियमाधारित पर्याय आहेत; दोन्ही एकत्रित देय समजू नयेत. पात्र सेवा व कम्युटेशन फॅक्टर सेवा नोंदींनुसार तपासा." to "DCRG and Payment of Gratuity Act gratuity are alternative rule-based methods; do not treat both as payable together. Verify qualifying service and commutation factor against service records."
 )
 
 
