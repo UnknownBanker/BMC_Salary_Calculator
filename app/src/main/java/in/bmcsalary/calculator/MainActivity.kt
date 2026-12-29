@@ -73,7 +73,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
             CalculatorScreen(
                 spec=localizedCalculatorSpec(selected!!, language), language=language, result=result,
                 onCalculate={ values ->
-                    val computed=calculate(selected!!,values)
+                    val computed=localizedResult(calculate(selected!!,values), language)
                     result=computed
                     val entry=computed.asText()
                     history=(listOf(entry)+history).take(30)
@@ -82,7 +82,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                 onCopy={ result?.let { clipboard.setText(AnnotatedString(it.asText())) } },
                 onShare={ result?.let {
                     val send=Intent(Intent.ACTION_SEND).apply { type="text/plain"; putExtra(Intent.EXTRA_TEXT,it.asText()) }
-                    context.startActivity(Intent.createChooser(send,"निकाल शेअर करा"))
+                    context.startActivity(Intent.createChooser(send,if(language=="mr") "निकाल शेअर करा" else "Share result"))
                 } },
                 modifier=Modifier.padding(padding)
             )
