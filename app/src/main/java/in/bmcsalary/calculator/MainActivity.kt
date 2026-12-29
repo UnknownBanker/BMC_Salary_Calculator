@@ -1,94 +1,183 @@
 package `in`.bmcsalary.calculator
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import `in`.bmcsalary.calculator.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { AppTheme { SalaryHomeScreen() } }
+        setContent { AppTheme { SalaryCalculatorApp() } }
     }
 }
 
-private val calculatorNames = listOf(
-    "8th Pay Salary & Arrear Calculator", "BMC Salary Calculator – 63% DA",
-    "Increment Calculator – July 2026", "8th Pay Salary Calculator",
-    "Retirement Date Calculator", "7th CPC LTA Calculator",
-    "7th CPC Salary Calculator", "Retirement Benefit Calculator 2026",
-    "7th Pay Arrear Calculator", "UPS Lumpsum Amount Calculator",
-    "BMC Teacher Salary Calculator", "TA and CEA Calculator",
-    "BMC Pensioners DA Calculator", "Old vs New Tax Calculator",
-    "DA with & without Commutation", "HPL & EL Encashment Calculator",
-    "Age Calculator", "UDT Deduction Calculator", "4% Subsidy Calculator",
-    "BMC ANM Staff Nurse Salary", "Income Tax Calculator",
-    "New Tax Regime Calculator"
-)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SalaryHomeScreen() {
+private fun SalaryCalculatorApp() {
+    val context= LocalContext.current
+    val clipboard= LocalClipboardManager.current
+    var selected by remember { mutableStateOf<CalculatorSpec?>(null) }
+    var tab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
-    val filtered = calculatorNames.filter { it.contains(query, ignoreCase = true) }
+    var category by remember { mutableStateOf("सर्व") }
+    var result by remember { mutableStateOf<CalcResult?>(null) }
+    var history by remember { mutableStateOf(context.getSharedPreferences("calc_history",0).getString("items","")!!.lines().filter { it.isNotBlank() }) }
+    val categories=listOf("सर्व","Salary","Retirement","Allowance","Pension","Tax","Utility","Loan")
+    BackHandler(selected!=null) { selected=null; result=null }
+
     Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(selected?.name ?: if(tab==0) "Salary Calculator" else "Calculation History", maxLines=1) },
+                navigationIcon = { if(selected!=null) IconButton(onClick={selected=null;result=null}) { Icon(Icons.Rounded.ArrowBack,"मागे") } }
+            )
+        },
         bottomBar = {
             NavigationBar {
-                NavigationBarItem(selected = true, onClick = {}, icon = { Icon(Icons.Rounded.Calculate, null) }, label = { Text("Calculators") })
-                NavigationBarItem(selected = false, onClick = {}, icon = { Icon(Icons.Rounded.History, null) }, label = { Text("History") })
+                NavigationBarItem(selected=tab==0,onClick={tab=0;selected=null},icon={Icon(Icons.Rounded.Calculate,null)},label={Text("कॅल्क्युलेटर")})
+                NavigationBarItem(selected=tab==1,onClick={tab=1;selected=null},icon={Icon(Icons.Rounded.History,null)},label={Text("इतिहास")})
             }
         }
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                Text("Salary tools", style = MaterialTheme.typography.headlineMedium)
-                Spacer(Modifier.height(6.dp))
-                Text("All your pay, pension and tax calculations in one place.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(20.dp))
+        if(selected!=null) {
+            CalculatorScreen(
+                spec=selected!!, result=result,
+                onCalculate={ values ->
+                    val computed=calculate(selected!!,values)
+                    result=computed
+                    val entry=computed.asText()
+                    history=(listOf(entry)+history).take(30)
+                    context.getSharedPreferences("calc_history",0).edit().putString("items",history.joinToString("\n---\n")).apply()
+                },
+                onCopy={ result?.let { clipboard.setText(AnnotatedString(it.asText())) } },
+                onShare={ result?.let {
+                    val send=Intent(Intent.ACTION_SEND).apply { type="text/plain"; putExtra(Intent.EXTRA_TEXT,it.asText()) }
+                    context.startActivity(Intent.createChooser(send,"निकाल शेअर करा"))
+                } },
+                modifier=Modifier.padding(padding)
+            )
+        } else if(tab==0) {
+            Column(Modifier.fillMaxSize().padding(padding)) {
                 OutlinedTextField(
-                    value = query, onValueChange = { query = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Search calculators") },
-                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                    singleLine = true
+                    value=query,onValueChange={query=it},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp, vertical=10.dp),
+                    placeholder={Text("कॅल्क्युलेटर शोधा")},leadingIcon={Icon(Icons.Rounded.Search,null)},singleLine=true
                 )
-            }
-            item {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.extraLarge,
-                    color = MaterialTheme.colorScheme.primaryContainer
+                androidx.compose.foundation.lazy.LazyRow(
+                    contentPadding=PaddingValues(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)
                 ) {
-                    Column(Modifier.padding(20.dp)) {
-                        Text("22 calculators", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                        Text("Quick access to salary, retirement and tax tools", color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    items(categories) { item ->
+                        FilterChip(selected=category==item,onClick={category=item},label={Text(if(item=="सर्व") item else item)})
+                    }
+                }
+                Text("${calculatorCatalog.size} कॅल्क्युलेटर",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(horizontal=20.dp,vertical=12.dp))
+                LazyColumn(contentPadding=PaddingValues(start=16.dp,end=16.dp,bottom=20.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
+                    val filtered=calculatorCatalog.filter {
+                        (category=="सर्व" || it.category==category) &&
+                        (it.name.contains(query,true) || it.description.contains(query,true))
+                    }
+                    items(filtered,key={it.id}) { spec ->
+                        ElevatedCard(onClick={selected=spec;result=null},modifier=Modifier.fillMaxWidth()) {
+                            Row(Modifier.padding(horizontal=16.dp,vertical=15.dp),verticalAlignment=Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(spec.name,style=MaterialTheme.typography.titleSmall)
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(spec.description,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Text("›",style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.primary)
+                            }
+                        }
                     }
                 }
             }
-            items(filtered) { name ->
-                ElevatedCard(onClick = { /* Calculator screens are added in the next implementation stage. */ }, modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                        Text("›", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        } else {
+            if(history.isEmpty()) {
+                Box(Modifier.fillMaxSize().padding(padding),contentAlignment=Alignment.Center) {
+                    Text("अजून कोणतीही गणना केलेली नाही.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                    items(history) { entry ->
+                        ElevatedCard(Modifier.fillMaxWidth()) {
+                            Text(entry,Modifier.padding(16.dp),style=MaterialTheme.typography.bodyMedium)
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CalculatorScreen(
+    spec: CalculatorSpec,
+    result: CalcResult?,
+    onCalculate:(Map<String,String>)->Unit,
+    onCopy:()->Unit,
+    onShare:()->Unit,
+    modifier:Modifier=Modifier
+) {
+    val values= remember(spec.id) { mutableStateMapOf<String,String>().apply { spec.fields.forEach { put(it.key, if(it.key=="fitment") "2.0" else if(it.key=="da" && spec.id==2) "63" else if(it.key=="da" && spec.id==13) "53" else if(it.key=="rate" && spec.id==3) "3" else if(it.key=="retAge") "58" else if(it.key=="date" || it.key=="asOf") "" else "0") } } }
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=18.dp, vertical=12.dp)) {
+        Text(spec.category.uppercase(),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(5.dp))
+        Text(spec.description,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(18.dp))
+        spec.fields.forEach { field ->
+            OutlinedTextField(
+                value=values[field.key] ?: "",
+                onValueChange={values[field.key]=it;},
+                label={Text(field.label)},
+                placeholder={Text(if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint)},
+                modifier=Modifier.fillMaxWidth().padding(bottom=12.dp),
+                singleLine=true
+            )
+        }
+        Button(onClick={onCalculate(values.toMap())},modifier=Modifier.fillMaxWidth().height(52.dp)) { Text("गणना करा") }
+        if(result!=null) {
+            Spacer(Modifier.height(20.dp))
+            ElevatedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(18.dp)) {
+                    Text("गणनेचा निकाल",style=MaterialTheme.typography.titleLarge)
+                    Spacer(Modifier.height(12.dp))
+                    result.lines.forEach { (label,value) ->
+                        Row(Modifier.fillMaxWidth().padding(vertical=7.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                            Text(label,Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium)
+                            Text(value,style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
+                        }
+                        HorizontalDivider()
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(onClick=onCopy,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.ContentCopy,null); Spacer(Modifier.width(6.dp)); Text("कॉपी") }
+                        OutlinedButton(onClick=onShare,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.Share,null); Spacer(Modifier.width(6.dp)); Text("शेअर") }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(30.dp))
+        Text("टीप: हा प्राथमिक अंदाज आहे. अधिकृत वेतननियम, पात्रता, शासन निर्णय आणि लागू कालावधी तपासूनच अंतिम दावा/वेतन निश्चित करा.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
