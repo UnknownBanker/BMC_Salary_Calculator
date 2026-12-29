@@ -43,6 +43,21 @@ jobs:
         if: ${{ inputs.run_unit_tests }}
         continue-on-error: true
         run: gradle --no-daemon --stacktrace testDebugUnitTest
+      - name: Print detailed unit test failures
+        if: always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for report in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root = ET.parse(report).getroot()
+              for case in root.iter('testcase'):
+                  for failure in list(case):
+                      if failure.tag in ('failure', 'error'):
+                          print(f\"FAILED: {case.get('classname')}.{case.get('name')}\")
+                          print(f\"MESSAGE: {failure.get('message', '')}\")
+                          print(failure.text or '')
+          PY
       - name: Upload unit test report
         if: always() && inputs.run_unit_tests
         uses: actions/upload-artifact@v7
