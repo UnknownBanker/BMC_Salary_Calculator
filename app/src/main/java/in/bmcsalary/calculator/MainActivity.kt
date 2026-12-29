@@ -27,7 +27,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import `in`.bmcsalary.calculator.ui.theme.AppTheme
 
-private const val CALC_HISTORY_SEPARATOR = "\n---\n"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,9 +46,9 @@ private fun SalaryCalculatorApp() {
     var category by remember { mutableStateOf("सर्व") }
     var result by remember { mutableStateOf<CalcResult?>(null) }
     val historyPreferences = remember(context) { context.getSharedPreferences("calc_history", 0) }
-    val savedHistory = historyPreferences.getString("items", "").orEmpty()
-    val normalizedHistory = savedHistory.replace("\\n<<<ENTRY>>>\\n", CALC_HISTORY_SEPARATOR)
-    var history by remember { mutableStateOf(normalizedHistory.split(CALC_HISTORY_SEPARATOR).filter { it.isNotBlank() }) }
+    var history by remember {
+        mutableStateOf(CalculationHistory.decode(historyPreferences.getString("items", "").orEmpty()))
+    }
     val categories=listOf("सर्व","Salary","Retirement","Allowance","Pension","Tax","Utility","Loan")
     BackHandler(selected!=null) { selected=null; result=null }
 
@@ -75,7 +74,7 @@ private fun SalaryCalculatorApp() {
                     result=computed
                     val entry=computed.asText()
                     history=(listOf(entry)+history).take(30)
-                    context.getSharedPreferences("calc_history",0).edit().putString("items", history.joinToString(CALC_HISTORY_SEPARATOR)).apply()
+                    historyPreferences.edit().putString("items", CalculationHistory.encode(history)).apply()
                 },
                 onCopy={ result?.let { clipboard.setText(AnnotatedString(it.asText())) } },
                 onShare={ result?.let {
