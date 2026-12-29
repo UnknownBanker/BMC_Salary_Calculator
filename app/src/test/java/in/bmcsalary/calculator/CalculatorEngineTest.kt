@@ -132,4 +132,14 @@ class CalculatorEngineTest {
         assertTrue(result.lines.any { it.first == "कमी कर असलेली पद्धत" })
     }
 
+    @Test fun calculationHistoryRoundTripsMultipleEntries() {
+        val entries = listOf("पहिला निकाल", "दुसरा निकाल", "तिसरा निकाल")
+        assertEquals(entries, CalculationHistory.decode(CalculationHistory.encode(entries)))
+    }
+
+    @Test fun calculationHistoryReadsLegacySeparator() {
+        val legacy = "पहिला निकाल\\n<<<ENTRY>>>\\nदुसरा निकाल"
+        assertEquals(listOf("पहिला निकाल", "दुसरा निकाल"), CalculationHistory.decode(legacy))
+    }
+
 }
