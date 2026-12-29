@@ -31,4 +31,56 @@ class CalculatorEngineTest {
         val result=calculate(spec,mapOf("date" to "not-a-date","asOf" to "2026-12-29"))
         assertTrue(result.lines.first().second.contains("YYYY-MM-DD"))
     }
+
+    @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
+        val spec = calculatorCatalog.first { it.id == 7 }
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50"))
+        assertEquals("₹15,000.00", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
+    }
+
+    @Test fun upsLumpSumUsesOneTenthTimesServiceYearsTimesTwo() {
+        val spec = calculatorCatalog.first { it.id == 10 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30"))
+        assertEquals("₹75,000.00", result.lines.first { it.first == "एकूण परिलब्धी (Basic + DA)" }.second)
+        assertEquals("₹4,50,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+    }
+
+    @Test fun bmcTeacherSalaryCalculatesGrossAndNpsDeduction() {
+        val spec = calculatorCatalog.first { it.id == 11 }
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50"))
+        assertEquals("₹51,700.00", result.lines.first { it.first == "एकूण वेतन" }.second)
+        assertEquals("₹4,500.00", result.lines.first { it.first == "DC1/NPS कपात (१०%)" }.second)
+        assertEquals("₹47,200.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
+    }
+
+    @Test fun taAndCeaUsesBasicPayThreshold() {
+        val spec = calculatorCatalog.first { it.id == 12 }
+        val result = calculate(spec, mapOf("basic" to "24200"))
+        assertEquals("₹2,700.00", result.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
+        assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
+    }
+
+    @Test fun pensionerDaCompares58And60Percent() {
+        val spec = calculatorCatalog.first { it.id == 13 }
+        val result = calculate(spec, mapOf("pension" to "20000"))
+        assertEquals("₹31,600.00", result.lines.first { it.first == "५८% DA सह निवृत्तीवेतन" }.second)
+        assertEquals("₹32,000.00", result.lines.first { it.first == "६०% DA सह निवृत्तीवेतन" }.second)
+    }
+
+    @Test fun anmSalaryUsesFixedBasicPay() {
+        val spec = calculatorCatalog.first { it.id == 20 }
+        val result = calculate(spec, mapOf("da" to "53"))
+        assertEquals("₹25,500.00", result.lines.first { it.first == "मूळ वेतन" }.second)
+        assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
+    }
+
+    @Test fun fourPercentSubsidyUsesProportionalEligibleInterest() {
+        val spec = calculatorCatalog.first { it.id == 19 }
+        val result = calculate(spec, mapOf("interestPaid" to "300000", "rate" to "8"))
+        assertEquals("₹1,00,000.00", result.lines.first { it.first == "पात्र कर्जावरील व्याज (अनुपाती आधार)" }.second)
+        assertEquals("₹50,000.00", result.lines.first { it.first == "४% अनुदान रक्कम" }.second)
+    }
+
 }
