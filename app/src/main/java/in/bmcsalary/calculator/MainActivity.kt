@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import `in`.bmcsalary.calculator.ui.theme.AppTheme
 
@@ -156,6 +157,9 @@ private fun CalculatorScreen(
                 label={Text(field.label)},
                 placeholder={Text(if(spec.id==5 && field.key=="date") "उदा. 15/06/1985" else if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint)},
                 modifier=Modifier.fillMaxWidth().padding(bottom=12.dp),
+                keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(
+                    keyboardType=if(field.key=="date" || field.key=="asOf") KeyboardType.Text else KeyboardType.Decimal
+                ),
                 singleLine=true
             )
         }
