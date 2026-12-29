@@ -58,7 +58,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
         topBar = {
             TopAppBar(
                 title = { Text(selected?.let { localizedCalculatorSpec(it, language).name } ?: if(tab==0) (if(language=="mr") "वेतन कॅल्क्युलेटर" else "Salary Calculator") else if(tab==1) (if(language=="mr") "गणना इतिहास" else "Calculation History") else (if(language=="mr") "अधिक" else "More"), maxLines=1) },
-                navigationIcon = { if(selected!=null) IconButton(onClick={selected=null;result=null}) { Icon(Icons.Rounded.ArrowBack,"मागे") } }
+                navigationIcon = { if(selected!=null) IconButton(onClick={selected=null;result=null}) { Icon(Icons.Rounded.ArrowBack,if(language=="mr") "मागे" else "Back") } }
             )
         },
         bottomBar = {
@@ -73,9 +73,10 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
             CalculatorScreen(
                 spec=localizedCalculatorSpec(selected!!, language), language=language, result=result,
                 onCalculate={ values ->
-                    val computed=localizedResult(calculate(localizedCalculatorSpec(selected!!, language),values), language)
+                    val rawResult=calculate(selected!!,values)
+                    val computed=localizedResult(rawResult, language)
                     result=computed
-                    val entry=computed.asText()
+                    val entry=rawResult.asText()
                     history=(listOf(entry)+history).take(30)
                     historyPreferences.edit().putString("items", CalculationHistory.encode(history)).apply()
                 },
@@ -131,7 +132,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                 LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
                     items(history) { entry ->
                         ElevatedCard(Modifier.fillMaxWidth()) {
-                            Text(entry,Modifier.padding(16.dp),style=MaterialTheme.typography.bodyMedium)
+                            Text(localizedHistoryText(entry, language),Modifier.padding(16.dp),style=MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
