@@ -13,11 +13,14 @@ internal object IndianCurrency {
         val formatted = decimalFormat.format(kotlin.math.abs(amount))
         val parts = formatted.split(".")
         val digits = parts[0]
-        val grouped = if (digits.length <= 3) digits else {
+        val grouped = if (digits.length <= 3) {
+            digits
+        } else {
             val lastThree = digits.takeLast(3)
             val remaining = digits.dropLast(3)
-            val groups = remaining.reversed().chunked(2).joinToString(",") { it.reversed() }.reversed()
-            "$groups,$lastThree"
+            val groupsFromRight = remaining.reversed().chunked(2)
+            val leadingGroups = groupsFromRight.asReversed().joinToString(",") { it.reversed() }
+            "$leadingGroups,$lastThree"
         }
         return (if (negative) "-₹" else "₹") + grouped + "." + parts[1]
     }
