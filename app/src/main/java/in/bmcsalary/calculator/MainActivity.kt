@@ -44,7 +44,7 @@ private fun SalaryCalculatorApp() {
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("सर्व") }
     var result by remember { mutableStateOf<CalcResult?>(null) }
-    var history by remember { mutableStateOf(context.getSharedPreferences("calc_history",0).getString("items","")!!.lines().filter { it.isNotBlank() }) }
+    var history by remember { mutableStateOf(context.getSharedPreferences("calc_history",0).getString("items","")!!.split("\\n<<<ENTRY>>>\\n").filter { it.isNotBlank() }) }
     val categories=listOf("सर्व","Salary","Retirement","Allowance","Pension","Tax","Utility","Loan")
     BackHandler(selected!=null) { selected=null; result=null }
 
