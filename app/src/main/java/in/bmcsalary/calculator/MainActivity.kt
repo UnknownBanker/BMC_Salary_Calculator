@@ -57,7 +57,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(selected?.name ?: if(tab==0) (if(language=="mr") "वेतन कॅल्क्युलेटर" else "Salary Calculator") else if(tab==1) (if(language=="mr") "गणना इतिहास" else "Calculation History") else (if(language=="mr") "अधिक" else "More"), maxLines=1) },
+                title = { Text(selected?.let { localizedCalculatorSpec(it, language).name } ?: if(tab==0) (if(language=="mr") "वेतन कॅल्क्युलेटर" else "Salary Calculator") else if(tab==1) (if(language=="mr") "गणना इतिहास" else "Calculation History") else (if(language=="mr") "अधिक" else "More"), maxLines=1) },
                 navigationIcon = { if(selected!=null) IconButton(onClick={selected=null;result=null}) { Icon(Icons.Rounded.ArrowBack,"मागे") } }
             )
         },
@@ -71,7 +71,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
     ) { padding ->
         if(selected!=null) {
             CalculatorScreen(
-                spec=selected!!, result=result,
+                spec=localizedCalculatorSpec(selected!!, language), result=result,
                 onCalculate={ values ->
                     val computed=calculate(selected!!,values)
                     result=computed
@@ -90,7 +90,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
             Column(Modifier.fillMaxSize().padding(padding)) {
                 OutlinedTextField(
                     value=query,onValueChange={query=it},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp, vertical=10.dp),
-                    placeholder={Text("कॅल्क्युलेटर शोधा")},leadingIcon={Icon(Icons.Rounded.Search,null)},singleLine=true
+                    placeholder={Text(if(language=="mr") "कॅल्क्युलेटर शोधा" else "Search calculators")},leadingIcon={Icon(Icons.Rounded.Search,null)},singleLine=true
                 )
                 androidx.compose.foundation.lazy.LazyRow(
                     contentPadding=PaddingValues(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)
@@ -167,12 +167,12 @@ private fun CalculatorScreen(
                 singleLine=true
             )
         }
-        Button(onClick={onCalculate(values.toMap())},modifier=Modifier.fillMaxWidth().height(52.dp)) { Text("गणना करा") }
+        Button(onClick={onCalculate(values.toMap())},modifier=Modifier.fillMaxWidth().height(52.dp)) { Text(if(language=="mr") "गणना करा" else "Calculate") }
         if(result!=null) {
             Spacer(Modifier.height(20.dp))
             ElevatedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(18.dp)) {
-                    Text("गणनेचा निकाल",style=MaterialTheme.typography.titleLarge)
+                    Text(if(language=="mr") "गणनेचा निकाल" else "Calculation Result",style=MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.height(12.dp))
                     result.lines.forEach { (label,value) ->
                         Row(Modifier.fillMaxWidth().padding(vertical=7.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
@@ -183,8 +183,8 @@ private fun CalculatorScreen(
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-                        OutlinedButton(onClick=onCopy,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.ContentCopy,null); Spacer(Modifier.width(6.dp)); Text("कॉपी") }
-                        OutlinedButton(onClick=onShare,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.Share,null); Spacer(Modifier.width(6.dp)); Text("शेअर") }
+                        OutlinedButton(onClick=onCopy,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.ContentCopy,null); Spacer(Modifier.width(6.dp)); Text(if(language=="mr") "कॉपी" else "Copy") }
+                        OutlinedButton(onClick=onShare,modifier=Modifier.weight(1f)) { Icon(Icons.Rounded.Share,null); Spacer(Modifier.width(6.dp)); Text(if(language=="mr") "शेअर" else "Share") }
                     }
                 }
             }
