@@ -73,12 +73,17 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
             CalculatorScreen(
                 spec=localizedCalculatorSpec(selected!!, language), language=language, result=result,
                 onCalculate={ values ->
-                    val rawResult=calculate(selected!!,values)
+                    val attempt=runCatching { calculate(selected!!,values) }
+                    val rawResult=attempt.getOrElse { error ->
+                        CalcResult(selected!!.name, listOf("सूचना" to (error.message ?: "इनपुट तपासा.")))
+                    }
                     val computed=localizedResult(rawResult, language)
                     result=computed
-                    val entry=rawResult.asText()
-                    history=(listOf(entry)+history).take(30)
-                    historyPreferences.edit().putString("items", CalculationHistory.encode(history)).apply()
+                    if (attempt.isSuccess) {
+                        val entry=rawResult.asText()
+                        history=(listOf(entry)+history).take(30)
+                        historyPreferences.edit().putString("items", CalculationHistory.encode(history)).apply()
+                    }
                 },
                 onCopy={ result?.let { clipboard.setText(AnnotatedString(it.asText())) } },
                 onShare={ result?.let {
