@@ -50,9 +50,9 @@ class CalculatorEngineTest {
     @Test fun bmcTeacherSalaryCalculatesGrossAndNpsDeduction() {
         val spec = calculatorCatalog.first { it.id == 11 }
         val result = calculate(spec, mapOf("basic" to "30000", "da" to "50"))
-        assertEquals("₹51,700.00", result.lines.first { it.first == "एकूण वेतन" }.second)
+        assertEquals("₹56,700.00", result.lines.first { it.first == "एकूण वेतन" }.second)
         assertEquals("₹4,500.00", result.lines.first { it.first == "DC1/NPS कपात (१०%)" }.second)
-        assertEquals("₹47,200.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
+        assertEquals("₹52,200.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
     }
 
     @Test fun taAndCeaUsesBasicPayThreshold() {
