@@ -42,6 +42,17 @@ data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
 private fun Map<String,String>.n(key:String) = this[key]?.toDoubleOrNull() ?: 0.0
 private fun money(v:Double) = "₹" + "%,.2f".format(v)
 private fun pct(v:Double) = "%.2f%%".format(v)
+private fun slabTax(income: Double, isNew: Boolean): Double {
+    val limits = if (isNew) doubleArrayOf(400000.0,800000.0,1200000.0,1600000.0,2000000.0,2400000.0,Double.POSITIVE_INFINITY) else doubleArrayOf(250000.0,500000.0,1000000.0,Double.POSITIVE_INFINITY)
+    val rates = if (isNew) doubleArrayOf(0.0,.05,.10,.15,.20,.25,.30) else doubleArrayOf(0.0,.05,.20,.30)
+    var lower=0.0; var tax=0.0
+    for (i in limits.indices) { tax += ((income.coerceAtMost(limits[i])-lower).coerceAtLeast(0.0))*rates[i]; lower=limits[i]; if (income<=limits[i]) break }
+    val threshold=if(isNew) 1200000.0 else 500000.0
+    val cap=if(isNew) 60000.0 else 12500.0
+    val rebate=if(income<=threshold) tax.coerceAtMost(cap) else if(isNew && income<=1270000.0) (tax-(income-threshold)).coerceAtLeast(0.0) else 0.0
+    return (tax-rebate).coerceAtLeast(0.0)*1.04
+}
+
 
 fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
     val b=values.n("basic"); val da=b*values.n("da")/100.0
@@ -57,7 +68,9 @@ fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
         10 -> { val lump=(b*values.n("years")*values.n("rate")/100.0)/12.0; listOf("एकरकमी रक्कम (दिलेल्या गुणोत्तरानुसार)" to money(lump)) }
         12 -> listOf("TA एकूण" to money(values.n("ta")*values.n("months")),"CEA एकूण" to money(values.n("children")*values.n("cea")*values.n("months")),"एकूण" to money((values.n("ta")+values.n("children")*values.n("cea"))*values.n("months")))
         13 -> listOf("DA रक्कम" to money(values.n("pension")*values.n("da")/100),"एकूण निवृत्तीवेतन" to money(values.n("pension")*(1+values.n("da")/100)))
-        14,21,22 -> { val income=values.n("income"); val deduction=values.n(if(spec.id==14) "oldDed" else "deduction"); val taxable=(income-deduction).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"सूचना" to "अचूक करासाठी संबंधित आर्थिक वर्षाचे लागू स्लॅब, सूट व रिबेट तपासणे आवश्यक आहे.") }
+        14 -> { val income=values.n("income"); val oldTax=slabTax((income-values.n("oldDed")).coerceAtLeast(0.0),false); val newTax=slabTax((income-values.n("newDed")).coerceAtLeast(0.0),true); listOf("जुनी करपद्धती (४% उपकरासह)" to money(oldTax),"नवी करपद्धती (४% उपकरासह)" to money(newTax),"कमी कर" to if(oldTax<=newTax) "जुनी पद्धत: "+money(oldTax) else "नवी पद्धत: "+money(newTax)) }
+        21 -> { val taxable=(values.n("income")-values.n("deduction")).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"अंदाजित कर (जुनी पद्धत)" to money(slabTax(taxable,false))) }
+        22 -> { val taxable=(values.n("income")-values.n("deduction")).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"अंदाजित कर (नवी पद्धत)" to money(slabTax(taxable,true))) }
         15 -> { val pension=values.n("pension"); val daAmount=pension*values.n("da")/100; listOf("कम्युटेशन विना DA सहित" to money(pension+daAmount),"कम्युटेड रक्कम" to money(values.n("commuted")),"कम्युटेशननंतर आधार रक्कम" to money((pension-values.n("commuted")).coerceAtLeast(0.0))) }
         16 -> { val perDay=(b+da)/30; val el=perDay*values.n("elDays"); val hpl=perDay*values.n("hplDays")/2; listOf("EL रोखीकरण (अंदाज)" to money(el),"HPL रोखीकरण (अर्धा दर गृहीत)" to money(hpl),"एकूण" to money(el+hpl)) }
         18 -> listOf("UDT कपात" to money(b*values.n("rate")/100),"कपातीनंतर रक्कम" to money(b*(1-values.n("rate")/100)))
