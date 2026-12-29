@@ -13,7 +13,7 @@ object July2026IncrementCalculator {
         val rate = values["rate"]?.toDoubleOrNull() ?: 3.0
         require(basic >= 0 && rate in 0.0..100.0) { "मूळ वेतन किंवा वाढीचा दर तपासा." }
         val increment = (basic * rate / 100.0).roundToLong().toDouble()
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "वाढीचा दर" to "%.2f%%".format(rate),
             "वाढीची रक्कम" to money(increment),
