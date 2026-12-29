@@ -100,4 +100,36 @@ class CalculatorEngineTest {
         assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
     }
 
+
+    @Test fun eighthPaySalaryShowsEstimateAndRounding() {
+        val spec = calculatorCatalog.first { it.id == 4 }
+        val result = calculate(spec, mapOf("basic" to "50000", "fitment" to "2.10", "rounding" to "100"))
+        assertEquals("₹1,05,000.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        assertTrue(result.lines.last().second.contains("अधिकृत"))
+    }
+
+    @Test fun newRegimeTaxAppliesFullRebateAtTwelveLakh() {
+        val spec = calculatorCatalog.first { it.id == 22 }
+        val result = calculate(spec, mapOf("income" to "1200000", "deduction" to "0"))
+        assertEquals("₹0.00", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+    }
+
+    @Test fun newRegimeTaxAppliesMarginalReliefJustAboveTwelveLakh() {
+        val spec = calculatorCatalog.first { it.id == 22 }
+        val result = calculate(spec, mapOf("income" to "1201000", "deduction" to "0"))
+        assertEquals("₹1,040.00", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+    }
+
+    @Test fun oldRegimeRebateAppliesAtFiveLakh() {
+        val spec = calculatorCatalog.first { it.id == 21 }
+        val result = calculate(spec, mapOf("income" to "500000", "deduction" to "0"))
+        assertEquals("₹0.00", result.lines.first { it.first == "अंदाजित कर (४% उपकरासह)" }.second)
+    }
+
+    @Test fun oldVsNewComparisonReportsLowerTaxRegime() {
+        val spec = calculatorCatalog.first { it.id == 14 }
+        val result = calculate(spec, mapOf("income" to "1000000", "oldDed" to "150000", "newDed" to "75000"))
+        assertTrue(result.lines.any { it.first == "कमी कर असलेली पद्धत" })
+    }
+
 }
