@@ -15,7 +15,7 @@ object EightPaySalaryCalculator {
         require(basic >= 0 && factor in 1.0..5.0 && unit in 1.0..1000.0) { "इनपुट तपासा." }
         val raw = basic * factor
         val revised = round(raw / unit) * unit
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "सध्याचे मूळ वेतन" to money(basic),
             "फिटमेंट गुणक" to "%.2f".format(factor),
