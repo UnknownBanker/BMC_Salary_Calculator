@@ -44,6 +44,7 @@ jobs:
         continue-on-error: true
         run: gradle --no-daemon --stacktrace testDebugUnitTest
       - name: Print detailed unit test failures
+        continue-on-error: true
         if: always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure'
         run: |
           python3 - <<'PY'
@@ -54,8 +55,8 @@ jobs:
               for case in root.iter('testcase'):
                   for failure in list(case):
                       if failure.tag in ('failure', 'error'):
-                          print(f\"FAILED: {case.get('classname')}.{case.get('name')}\")
-                          print(f\"MESSAGE: {failure.get('message', '')}\")
+                          print(f"FAILED: {case.get('classname')}.{case.get('name')}")
+                          print(f"MESSAGE: {failure.get('message', '')}")
                           print(failure.text or '')
           PY
       - name: Upload unit test report
@@ -67,6 +68,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Build debug APK
+        if: always()
         run: gradle --no-daemon --stacktrace assembleDebug
       - name: Generate and verify SHA-256
         run: |
