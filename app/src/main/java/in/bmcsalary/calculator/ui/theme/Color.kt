@@ -1,4 +1,4 @@
-package in.bmcsalary.calculator.ui.theme
+package `in`.bmcsalary.calculator.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
