@@ -1,4 +1,4 @@
-package in.bmcsalary.calculator
+package `in`.bmcsalary.calculator
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -15,7 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import in.bmcsalary.calculator.ui.theme.AppTheme
+import `in`.bmcsalary.calculator.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
