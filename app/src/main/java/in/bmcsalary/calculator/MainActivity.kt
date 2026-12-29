@@ -150,7 +150,7 @@ private fun CalculatorScreen(
                 value=values[field.key] ?: "",
                 onValueChange={values[field.key]=it;},
                 label={Text(field.label)},
-                placeholder={Text(if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint)},
+                placeholder={Text(if(spec.id==5 && field.key=="date") "उदा. 15/06/1985" else if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint)},
                 modifier=Modifier.fillMaxWidth().padding(bottom=12.dp),
                 singleLine=true
             )
