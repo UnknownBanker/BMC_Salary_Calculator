@@ -25,11 +25,11 @@ val calculatorCatalog = listOf(
     CalculatorSpec(12,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन")),
     CalculatorSpec(13,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन")),
     CalculatorSpec(14,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट")),
-    CalculatorSpec(15,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","da" to "DA (%)","commuted" to "कम्युटेड रक्कम")),
+    CalculatorSpec(15,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","commuted" to "कम्युटेशन केले आहे का? (१ = होय, ० = नाही)")),
     CalculatorSpec(16,"HPL & EL Encashment Calculator","Retirement","रजा रोखीकरण अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","elDays" to "EL दिवस","hplDays" to "HPL दिवस")),
     CalculatorSpec(17,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (YYYY-MM-DD)","asOf" to "दिनांक (YYYY-MM-DD)")),
     CalculatorSpec(18,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
-    CalculatorSpec(19,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("principal" to "कर्जाची पात्र रक्कम","rate" to "अनुदान दर (%)","months" to "महिने")),
+    CalculatorSpec(19,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("interestPaid" to "वर्षभरात भरलेले एकूण व्याज","rate" to "बँकेचा व्याजदर (%)")),
     CalculatorSpec(20,"BMC ANM Staff Nurse Salary","Salary","ANM / Staff Nurse वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)")),
     CalculatorSpec(21,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट")),
     CalculatorSpec(22,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट"))
@@ -97,10 +97,10 @@ fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
         14 -> { val income=values.n("income"); val oldTax=slabTax((income-values.n("oldDed")).coerceAtLeast(0.0),false); val newTax=slabTax((income-values.n("newDed")).coerceAtLeast(0.0),true); listOf("जुनी करपद्धती (४% उपकरासह)" to money(oldTax),"नवी करपद्धती (४% उपकरासह)" to money(newTax),"कमी कर" to if(oldTax<=newTax) "जुनी पद्धत: "+money(oldTax) else "नवी पद्धत: "+money(newTax)) }
         21 -> { val taxable=(values.n("income")-values.n("deduction")).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"अंदाजित कर (जुनी पद्धत)" to money(slabTax(taxable,false))) }
         22 -> { val taxable=(values.n("income")-values.n("deduction")).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"अंदाजित कर (नवी पद्धत)" to money(slabTax(taxable,true))) }
-        15 -> { val pension=values.n("pension"); val daAmount=pension*values.n("da")/100; listOf("कम्युटेशन विना DA सहित" to money(pension+daAmount),"कम्युटेड रक्कम" to money(values.n("commuted")),"कम्युटेशननंतर आधार रक्कम" to money((pension-values.n("commuted")).coerceAtLeast(0.0))) }
+        15 -> { val pension=values.n("pension"); val da53=pension*.53; val da55=pension*.55; val increase=da55-da53; val arrear=increase*4; val commuted=if(values.n("commuted")>=1) pension*.40 else 0.0; listOf("५३% DA" to money(da53),"५५% DA" to money(da55),"DA वाढ" to money(increase),"४ महिन्यांची थकबाकी" to money(arrear),"कम्युटेशन वजा (४०%)" to money(commuted),"एकूण पेन्शन अंदाज" to money(pension+da55+arrear-commuted)) }
         16 -> { val perDay=(b+da)/30; val el=perDay*values.n("elDays"); val hpl=perDay*values.n("hplDays")/2; listOf("EL रोखीकरण (अंदाज)" to money(el),"HPL रोखीकरण (अर्धा दर गृहीत)" to money(hpl),"एकूण" to money(el+hpl)) }
         18 -> listOf("UDT कपात" to money(b*values.n("rate")/100),"कपातीनंतर रक्कम" to money(b*(1-values.n("rate")/100)))
-        19 -> { val subsidy=values.n("principal")*values.n("rate")/100*values.n("months")/12; listOf("अनुदानाचा साधा अंदाज" to money(subsidy)) }
+        19 -> { val eligibleInterest=(values.n("interestPaid")/3000000.0)*1000000.0; val rate=values.n("rate"); val subsidy=if(rate>0) eligibleInterest*4.0/rate else 0.0; listOf("पात्र कर्जावरील व्याज" to money(eligibleInterest),"४% अनुदान रक्कम" to money(subsidy)) }
         else -> listOf("स्थिती" to "गणना उपलब्ध नाही")
     }
     return CalcResult(spec.name,result)
