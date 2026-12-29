@@ -1,0 +1,68 @@
+package `in`.bmcsalary.calculator
+
+import java.time.LocalDate
+import java.time.Period
+import java.time.format.DateTimeParseException
+import kotlin.math.roundToLong
+
+data class CalcField(val key: String, val label: String, val hint: String = "0")
+data class CalculatorSpec(val id: Int, val name: String, val category: String, val description: String, val fields: List<CalcField>)
+
+private fun f(vararg pairs: Pair<String, String>) = pairs.map { CalcField(it.first, it.second) }
+
+val calculatorCatalog = listOf(
+    CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक","months" to "थकबाकीचे महिने","da" to "महागाई भत्ता (%)")),
+    CalculatorSpec(2,"BMC Salary Calculator with 63% DA","Salary","६३% महागाई भत्त्यासह वेतन",f("basic" to "मूळ वेतन","da" to "महागाई भत्ता (%)","hra" to "घरभाडे भत्ता","ta" to "प्रवास भत्ता","other" to "इतर भत्ते","deductions" to "एकूण कपात")),
+    CalculatorSpec(3,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","rate" to "वाढ (%)")),
+    CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक","da" to "नवीन DA (%)")),
+    CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (YYYY-MM-DD)","retAge" to "निवृत्तीचे वय")),
+    CalculatorSpec(6,"7th CPC LTA Calculator","Allowance","प्रवास भत्ता पात्रता",f("basic" to "मूळ वेतन","da" to "DA (%)","months" to "पात्र महिन्यांची संख्या","claim" to "दावा रक्कम")),
+    CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","hra" to "HRA","ta" to "TA","other" to "इतर भत्ते","deductions" to "कपात")),
+    CalculatorSpec(8,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस")),
+    CalculatorSpec(9,"7th Pay Arrear Calculator","Salary","वेतन फरक व थकबाकी",f("oldBasic" to "जुने मूळ वेतन","newBasic" to "नवीन मूळ वेतन","months" to "महिने","da" to "DA (%)")),
+    CalculatorSpec(10,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "शेवटचे मूळ वेतन","years" to "पात्र सेवा वर्षे","rate" to "एकरकमी गुणोत्तर (%)")),
+    CalculatorSpec(11,"BMC Teacher Salary Calculator","Salary","शिक्षक वेतन गणना",f("basic" to "मूळ वेतन","da" to "DA (%)","hra" to "HRA","ta" to "TA","other" to "इतर भत्ते","deductions" to "कपात")),
+    CalculatorSpec(12,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("ta" to "मासिक TA","children" to "पात्र मुलांची संख्या","cea" to "प्रति मुल मासिक CEA","months" to "महिने")),
+    CalculatorSpec(13,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन","da" to "DA (%)")),
+    CalculatorSpec(14,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट")),
+    CalculatorSpec(15,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","da" to "DA (%)","commuted" to "कम्युटेड रक्कम")),
+    CalculatorSpec(16,"HPL & EL Encashment Calculator","Retirement","रजा रोखीकरण अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","elDays" to "EL दिवस","hplDays" to "HPL दिवस")),
+    CalculatorSpec(17,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (YYYY-MM-DD)","asOf" to "दिनांक (YYYY-MM-DD)")),
+    CalculatorSpec(18,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
+    CalculatorSpec(19,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("principal" to "कर्जाची पात्र रक्कम","rate" to "अनुदान दर (%)","months" to "महिने")),
+    CalculatorSpec(20,"BMC ANM Staff Nurse Salary","Salary","ANM / Staff Nurse वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","hra" to "HRA","ta" to "TA","other" to "इतर भत्ते","deductions" to "कपात")),
+    CalculatorSpec(21,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट")),
+    CalculatorSpec(22,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट"))
+)
+
+data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
+    fun asText() = (listOf(title) + lines.map { "${it.first}: ${it.second}" }).joinToString("\n")
+}
+
+private fun Map<String,String>.n(key:String) = this[key]?.toDoubleOrNull() ?: 0.0
+private fun money(v:Double) = "₹" + "%,.2f".format(v)
+private fun pct(v:Double) = "%.2f%%".format(v)
+
+fun calculate(spec: CalculatorSpec, values: Map<String,String>): CalcResult {
+    val b=values.n("basic"); val da=b*values.n("da")/100.0
+    val result = when(spec.id) {
+        1 -> { val revised=b*values.n("fitment"); val diff=(revised-b+revised*values.n("da")/100.0)*values.n("months"); listOf("अंदाजित नवीन मूळ वेतन" to money(revised),"अंदाजित थकबाकी" to money(diff)) }
+        2,7,11,20 -> { val gross=b+da+values.n("hra")+values.n("ta")+values.n("other"); listOf("मूळ वेतन" to money(b),"DA" to money(da),"एकूण वेतन" to money(gross),"निव्वळ वेतन" to money(gross-values.n("deductions"))) }
+        3 -> { val inc=(b*values.n("rate")/100.0).roundToLong().toDouble(); listOf("वाढीची रक्कम" to money(inc),"वाढीनंतरचे मूळ वेतन" to money(b+inc)) }
+        4 -> { val revised=b*values.n("fitment"); listOf("अंदाजित नवीन मूळ वेतन" to money(revised),"DA" to money(revised*values.n("da")/100),"मूळ + DA" to money(revised*(1+values.n("da")/100))) }
+        5,17 -> { try { val dob=LocalDate.parse(values["date"] ?: ""); val end=if(spec.id==5) dob.plusYears(values.n("retAge").toLong()) else LocalDate.parse(values["asOf"] ?: LocalDate.now().toString()); val p=Period.between(dob,end); if(spec.id==5) listOf("निवृत्ती दिनांक" to end.toString()) else listOf("वय" to "${p.years} वर्षे, ${p.months} महिने, ${p.days} दिवस") } catch(_:DateTimeParseException) { listOf("सूचना" to "दिनांक YYYY-MM-DD या स्वरूपात भरा") } }
+        6 -> { val eligible=(b+da)*values.n("months"); listOf("दावा रक्कम" to money(values.n("claim")),"सूचक पात्रता आधार" to money(eligible)) }
+        8 -> { val gratuity=(b+da)*values.n("years")/2.0; val leave=(b+da)/30.0*values.n("elDays"); listOf("ग्रॅच्युइटीचा प्राथमिक अंदाज" to money(gratuity),"EL रोखीकरणाचा अंदाज" to money(leave),"एकूण अंदाज" to money(gratuity+leave)) }
+        9 -> { val diff=values.n("newBasic")-values.n("oldBasic"); listOf("मासिक मूळ वेतन फरक" to money(diff),"DA सहित थकबाकी" to money(diff*(1+values.n("da")/100)*values.n("months"))) }
+        10 -> { val lump=(b*values.n("years")*values.n("rate")/100.0)/12.0; listOf("एकरकमी रक्कम (दिलेल्या गुणोत्तरानुसार)" to money(lump)) }
+        12 -> listOf("TA एकूण" to money(values.n("ta")*values.n("months")),"CEA एकूण" to money(values.n("children")*values.n("cea")*values.n("months")),"एकूण" to money((values.n("ta")+values.n("children")*values.n("cea"))*values.n("months")))
+        13 -> listOf("DA रक्कम" to money(values.n("pension")*values.n("da")/100),"एकूण निवृत्तीवेतन" to money(values.n("pension")*(1+values.n("da")/100)))
+        14,21,22 -> { val income=values.n("income"); val deduction=values.n(if(spec.id==14) "oldDed" else "deduction"); val taxable=(income-deduction).coerceAtLeast(0.0); listOf("करपात्र उत्पन्न" to money(taxable),"सूचना" to "अचूक करासाठी संबंधित आर्थिक वर्षाचे लागू स्लॅब, सूट व रिबेट तपासणे आवश्यक आहे.") }
+        15 -> { val pension=values.n("pension"); val daAmount=pension*values.n("da")/100; listOf("कम्युटेशन विना DA सहित" to money(pension+daAmount),"कम्युटेड रक्कम" to money(values.n("commuted")),"कम्युटेशननंतर आधार रक्कम" to money((pension-values.n("commuted")).coerceAtLeast(0.0))) }
+        16 -> { val perDay=(b+da)/30; val el=perDay*values.n("elDays"); val hpl=perDay*values.n("hplDays")/2; listOf("EL रोखीकरण (अंदाज)" to money(el),"HPL रोखीकरण (अर्धा दर गृहीत)" to money(hpl),"एकूण" to money(el+hpl)) }
+        18 -> listOf("UDT कपात" to money(b*values.n("rate")/100),"कपातीनंतर रक्कम" to money(b*(1-values.n("rate")/100)))
+        19 -> { val subsidy=values.n("principal")*values.n("rate")/100*values.n("months")/12; listOf("अनुदानाचा साधा अंदाज" to money(subsidy)) }
+        else -> listOf("स्थिती" to "गणना उपलब्ध नाही")
+    }
+    return CalcResult(spec.name,result)
+}
