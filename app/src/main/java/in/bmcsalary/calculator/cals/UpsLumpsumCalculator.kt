@@ -14,7 +14,7 @@ object UpsLumpsumCalculator {
         require(basic >= 0 && daRate in 0.0..200.0 && years in 0.0..100.0) { "मूळ वेतन, DA किंवा सेवा वर्षे तपासा." }
         val emoluments = basic * (1 + daRate / 100.0)
         val lumpSum = emoluments * 0.1 * years * 2.0
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "एकूण परिलब्धी (Basic + DA)" to money(emoluments),
             "UPS एकरकमी रक्कम" to money(lumpSum)
