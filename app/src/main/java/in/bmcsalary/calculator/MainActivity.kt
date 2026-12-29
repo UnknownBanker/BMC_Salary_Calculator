@@ -139,7 +139,7 @@ private fun CalculatorScreen(
     onShare:()->Unit,
     modifier:Modifier=Modifier
 ) {
-    val values= remember(spec.id) { mutableStateMapOf<String,String>().apply { spec.fields.forEach { put(it.key, if(it.key=="fitment") "2.10" else if(it.key=="basic" && spec.id==11) "29200" else if(it.key=="da" && spec.id==10) "60" else if(it.key=="da" && spec.id==2) "63" else if(it.key=="da" && spec.id==13) "53" else if(it.key=="rate" && spec.id==3) "3" else if(it.key=="retAge") "58" else if(it.key=="date" || it.key=="asOf") "" else "0") } } }
+    val values= remember(spec.id) { mutableStateMapOf<String,String>().apply { spec.fields.forEach { put(it.key, if(it.key=="fitment") "2.10" else if(it.key=="basic" && spec.id==11) "29200" else if(it.key=="da" && (spec.id==10 || spec.id==20)) "60" else if(it.key=="da" && spec.id==2) "63" else if(it.key=="da" && spec.id==13) "53" else if(it.key=="rate" && spec.id==3) "3" else if(it.key=="retAge") "58" else if(it.key=="date" || it.key=="asOf") "" else "0") } } }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=18.dp, vertical=12.dp)) {
         Text(spec.category.uppercase(),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(5.dp))
