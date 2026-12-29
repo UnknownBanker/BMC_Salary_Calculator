@@ -10,7 +10,8 @@ android {
     defaultConfig {
         applicationId = "in.bmcsalary.calculator"
         minSdk = 24
-        targetSdk = 37
+        // Keep production target on the latest stable Android API, not preview API 37.
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -19,7 +20,6 @@ android {
         compose = true
     }
 
-    // JDK 25 runs the build; Android bytecode remains broadly device-compatible.
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
