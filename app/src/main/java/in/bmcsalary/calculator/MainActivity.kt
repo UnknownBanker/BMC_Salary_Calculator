@@ -96,7 +96,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                     contentPadding=PaddingValues(horizontal=16.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)
                 ) {
                     items(categories) { item ->
-                        FilterChip(selected=category==item,onClick={category=item},label={Text(if(item=="सर्व") item else item)})
+                        FilterChip(selected=category==item,onClick={category=item},label={Text(if(language=="mr") (mapOf("Salary" to "वेतन", "Retirement" to "निवृत्ती", "Allowance" to "भत्ते", "Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "इतर", "Loan" to "कर्ज")[item] ?: item) else if(item=="सर्व") "All" else item)})
                     }
                 }
                 Text("${calculatorCatalog.size} ${if(language=="mr") "कॅल्क्युलेटर" else "calculators"}",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(horizontal=20.dp,vertical=12.dp))
@@ -124,7 +124,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
         } else {
             if(history.isEmpty()) {
                 Box(Modifier.fillMaxSize().padding(padding),contentAlignment=Alignment.Center) {
-                    Text("अजून कोणतीही गणना केलेली नाही.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(if(language=="mr") "अजून कोणतीही गणना केलेली नाही." else "No calculations yet.",color=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -191,6 +191,6 @@ private fun CalculatorScreen(
             }
         }
         Spacer(Modifier.height(30.dp))
-        Text("टीप: हा प्राथमिक अंदाज आहे. अधिकृत वेतननियम, पात्रता, शासन निर्णय आणि लागू कालावधी तपासूनच अंतिम दावा/वेतन निश्चित करा.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if(language=="mr") "टीप: हा प्राथमिक अंदाज आहे. अधिकृत वेतननियम, पात्रता, शासन निर्णय आणि लागू कालावधी तपासूनच अंतिम दावा/वेतन निश्चित करा." else "Note: This is an indicative estimate. Verify official pay rules, eligibility, government resolutions and applicable periods before relying on the result.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
