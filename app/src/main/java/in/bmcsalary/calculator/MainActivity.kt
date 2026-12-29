@@ -63,7 +63,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
         },
         bottomBar = {
             NavigationBar {
-                NavigationBarItem(selected=tab==0,onClick={tab=0;selected=null},icon={Icon(Icons.Rounded.Calculate,null)},label={Text("कॅल्क्युलेटर")})
+                NavigationBarItem(selected=tab==0,onClick={tab=0;selected=null},icon={Icon(Icons.Rounded.Calculate,null)},label={Text(if(language=="mr") "कॅल्क्युलेटर" else "Calculators")})
                 NavigationBarItem(selected=tab==1,onClick={tab=1;selected=null},icon={Icon(Icons.Rounded.History,null)},label={Text(if(language=="mr") "इतिहास" else "History")})
                 NavigationBarItem(selected=tab==2,onClick={tab=2;selected=null},icon={Icon(Icons.Rounded.MoreHoriz,null)},label={Text(if(language=="mr") "अधिक" else "More")})
             }
@@ -71,7 +71,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
     ) { padding ->
         if(selected!=null) {
             CalculatorScreen(
-                spec=localizedCalculatorSpec(selected!!, language), result=result,
+                spec=localizedCalculatorSpec(selected!!, language), language=language, result=result,
                 onCalculate={ values ->
                     val computed=calculate(selected!!,values)
                     result=computed
@@ -99,7 +99,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                         FilterChip(selected=category==item,onClick={category=item},label={Text(if(item=="सर्व") item else item)})
                     }
                 }
-                Text("${calculatorCatalog.size} कॅल्क्युलेटर",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(horizontal=20.dp,vertical=12.dp))
+                Text("${calculatorCatalog.size} ${if(language=="mr") "कॅल्क्युलेटर" else "calculators"}",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(horizontal=20.dp,vertical=12.dp))
                 LazyColumn(contentPadding=PaddingValues(start=16.dp,end=16.dp,bottom=20.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
                     val filtered=calculatorCatalog.filter {
                         (category=="सर्व" || it.category==category) &&
@@ -109,9 +109,9 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                         ElevatedCard(onClick={selected=spec;result=null},modifier=Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(horizontal=16.dp,vertical=15.dp),verticalAlignment=Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(spec.name,style=MaterialTheme.typography.titleSmall)
+                                    Text(localizedCalculatorSpec(spec, language).name,style=MaterialTheme.typography.titleSmall)
                                     Spacer(Modifier.height(4.dp))
-                                    Text(spec.description,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(localizedCalculatorSpec(spec, language).description,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Text("›",style=MaterialTheme.typography.headlineMedium,color=MaterialTheme.colorScheme.primary)
                             }
@@ -142,6 +142,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
 @Composable
 private fun CalculatorScreen(
     spec: CalculatorSpec,
+    language: String,
     result: CalcResult?,
     onCalculate:(Map<String,String>)->Unit,
     onCopy:()->Unit,
