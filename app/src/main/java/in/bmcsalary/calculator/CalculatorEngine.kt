@@ -19,7 +19,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
     CalculatorSpec(6,"7th CPC LTA Calculator","Allowance","प्रवास भत्ता पात्रता",f("basic" to "मूळ वेतन","da" to "DA (%)","months" to "पात्र महिन्यांची संख्या","claim" to "दावा रक्कम")),
     CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)")),
-    CalculatorSpec(8,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस")),
+    CalculatorSpec(8,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस","commutationFactor" to "कम्युटेशन फॅक्टर")),
     CalculatorSpec(9,"7th Pay Arrear Calculator","Salary","वेतन फरक व थकबाकी",f("bp7j16" to "जानेवारी २०१६ ७वा मूळ वेतन","bp6j16" to "जानेवारी २०१६ ६वा मूळ वेतन","grpJ16" to "जानेवारी २०१६ ग्रेड पे","bp7j16b" to "जुलै २०१६ ७वा मूळ वेतन","bp6j16b" to "जुलै २०१६ ६वा मूळ वेतन","grpJ16b" to "जुलै २०१६ ग्रेड पे","bp7j17" to "जुलै २०१७ ७वा मूळ वेतन","bp6j17" to "जुलै २०१७ ६वा मूळ वेतन","grpJ17" to "जुलै २०१७ ग्रेड पे","bp7j18" to "जुलै २०१८ ७वा मूळ वेतन","bp6j18" to "जुलै २०१८ ६वा मूळ वेतन","grpJ18" to "जुलै २०१८ ग्रेड पे")),
     CalculatorSpec(10,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "एकूण सेवा वर्षे")),
     CalculatorSpec(11,"BMC Teacher Salary Calculator","Salary","शिक्षक वेतन गणना",f("basic" to "मूळ वेतन","da" to "DA (%)")),
