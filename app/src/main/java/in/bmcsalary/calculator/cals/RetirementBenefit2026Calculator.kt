@@ -23,7 +23,7 @@ object RetirementBenefit2026Calculator {
         val dcrg = basic * (2.0 * years) / 4.0
         val pgGratuity = (basic + da) / 26.0 * 15.0 * years
         val elEncashment = (basic + da) / 30.0 * elDays
-        fun money(x: Double) = "₹%,.2f".format(x)
+        fun money(x: Double) = IndianCurrency.format(x)
         return CalcResult(spec.name, listOf(
             "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" to money(pensionablePay),
             "पूर्ण मासिक पेन्शन + DA" to money(fullPension),
