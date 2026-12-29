@@ -72,3 +72,31 @@ internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): Ca
         fields = spec.fields.map { field -> field.copy(label = englishText[field.label] ?: field.label) }
     )
 }
+
+private val marathiResultLabels = mapOf(
+    "New basic pay" to "नवीन मूळ वेतन",
+    "Increment amount" to "वाढीची रक्कम",
+    "Gross salary" to "एकूण वेतन",
+    "Dearness allowance" to "महागाई भत्ता",
+    "Total salary" to "एकूण वेतन",
+    "Retirement date" to "निवृत्ती दिनांक",
+    "Pension" to "निवृत्तीवेतन",
+    "Commuted pension" to "कम्युटेड निवृत्तीवेतन",
+    "Gratuity" to "उपदान",
+    "Leave encashment" to "रजा रोखीकरण",
+    "Taxable income" to "करपात्र उत्पन्न",
+    "Income tax" to "आयकर",
+    "Tax amount" to "कराची रक्कम",
+    "Tax under old regime" to "जुन्या करपद्धतीनुसार कर",
+    "Tax under new regime" to "नव्या करपद्धतीनुसार कर",
+    "Total interest" to "एकूण व्याज",
+    "Subsidy amount" to "अनुदान रक्कम"
+)
+
+internal fun localizedResult(result: CalcResult, language: String): CalcResult {
+    if (language != "mr") return result
+    return result.copy(
+        title = marathiResultLabels[result.title] ?: result.title,
+        lines = result.lines.map { (label, value) -> (marathiResultLabels[label] ?: label) to value }
+    )
+}
