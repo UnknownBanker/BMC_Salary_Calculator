@@ -167,8 +167,98 @@ private val englishResultLabels = mapOf(
     "एकूण" to "Total", "वापरलेला कपात दर" to "Applied deduction rate",
     "UDT कपात" to "UDT deduction", "कपातीनंतरची रक्कम" to "Amount after deduction",
     "एकूण परिलब्धी (Basic + DA)" to "Total emoluments (Basic + DA)",
+    "UPS एकरकमी रक्कम" to "UPS lump-sum amount",
+    "अंदाजित नवीन मूळ वेतन" to "Estimated revised basic pay",
+    "मूळ वेतन फरक" to "Basic pay difference",
+    "गृहीत फिटमेंट गुणक" to "Assumed fitment factor",
+    "वाढीनंतरचे मूळ वेतन" to "Basic pay after increment",
+    "कम्युटेशन वजा (४०% मॉडेल)" to "Commutation deduction (40% model)",
+    "एकूण पेन्शन अंदाज" to "Estimated pension",
+    "५३% DA" to "53% DA", "५५% DA" to "55% DA",
+    "४ महिन्यांची थकबाकी" to "Four-month arrears",
+    "एकूण ७वा वेतन मूळ" to "Total 7th CPC basic pay",
+    "एकूण ६वा वेतन + ग्रेड पे" to "Total 6th CPC pay + grade pay",
+    "मूळ वेतन फरक" to "Basic pay difference",
+    "DA फरक (गृहीत दरांनुसार)" to "DA difference (assumed rates)",
+    "वाढीची रक्कम" to "Increment amount",
+    "वाढीचा दर" to "Increment rate",
+    "वाढीनंतरचे मूळ वेतन" to "Basic pay after increment",
+    "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" to "Pensionable pay (50% of basic)",
+    "पूर्ण मासिक पेन्शन + DA" to "Full monthly pension + DA",
+    "कम्युटेशननंतरचे मासिक पेन्शन + DA" to "Monthly pension + DA after commutation",
+    "कम्युटेशन रक्कम (४०% × १२ × फॅक्टर)" to "Commutation amount (40% × 12 × factor)",
+    "DCRG ग्रॅच्युइटीचा अंदाज" to "Estimated DCRG gratuity",
+    "Payment of Gratuity Act पर्याय" to "Payment of Gratuity Act alternative",
+    "EL रोखीकरण" to "EL encashment",
+    "पात्र कर्जावरील व्याज (अनुपाती आधार)" to "Interest on eligible loan (pro-rata)",
+    "४% अनुदान रक्कम" to "4% subsidy amount",
+    "एकूण EL रोखीकरण" to "Total EL encashment",
+    "एकूण HPL रोखीकरण" to "Total HPL encashment",
+    "एकूण रोखीकरण" to "Total encashment",
+    "जुनी पद्धत - करपात्र उत्पन्न" to "Old regime - taxable income",
+    "जुनी पद्धत - कर (४% उपकरासह)" to "Old regime - tax (including 4% cess)",
+    "नवी पद्धत - करपात्र उत्पन्न" to "New regime - taxable income",
+    "नवी पद्धत - कर (४% उपकरासह)" to "New regime - tax (including 4% cess)",
+    "कमी कर असलेली पद्धत" to "Regime with lower tax",
+    "निवृत्ती दिनांक (वय ५८)" to "Retirement date (age 58)",
+    "नोंदवलेली LTA दावा रक्कम" to "Entered LTA claim amount",
+    "निवडलेल्या महिन्यांचा संदर्भ आधार" to "Reference basis for selected months",
+    "मूळ निवृत्तीवेतन" to "Basic pension",
+    "कम्युटेशन केले आहे का? (१ = होय, ० = नाही)" to "Commuted? (1 = Yes, 0 = No)",
+    "वापरलेला कपात दर" to "Applied deduction rate",
+    "कपातीनंतरची रक्कम" to "Amount after deduction",
+    "एकूण परिलब्धी (Basic + DA)" to "Total emoluments (Basic + DA)",
     "UPS एकरकमी रक्कम" to "UPS lump-sum amount"
 )
+
+private val englishResultValues = mapOf(
+    "वेतन आणि TA ऋण असू शकत नाही." to "Salary and travel allowance cannot be negative.",
+    "मूळ वेतन किंवा DA दर तपासा." to "Check the basic pay or DA rate.",
+    "इनपुट तपासा." to "Check the input values.",
+    "वेतन आणि ग्रेड पे ऋण असू शकत नाही." to "Pay and grade pay cannot be negative.",
+    "उत्पन्न आणि वजावट ऋण असू शकत नाही." to "Income and deductions cannot be negative.",
+    "दोन्ही दिनांक YYYY-MM-DD स्वरूपात भरा." to "Enter both dates in YYYY-MM-DD format.",
+    "गणना दिनांक जन्मदिनांकापूर्वी असू शकत नाही." to "The calculation date cannot be before the date of birth.",
+    "जन्मदिनांक DD/MM/YYYY स्वरूपात भरा." to "Enter the date of birth in DD/MM/YYYY format.",
+    "कालखंड आणि DA दरांच्या गृहीतकांवर आधारित; सेवा नोंदी व अधिकृत आदेशांशी पडताळणी आवश्यक." to "Based on assumed periods and DA rates; verify against service records and official orders.",
+    "DCRG आणि PG Act ग्रॅच्युइटी हे पर्यायी नियमाधारित पर्याय आहेत; दोन्ही एकत्रित देय समजू नयेत. पात्र सेवा व कम्युटेशन फॅक्टर सेवा नोंदींनुसार तपासा." to "DCRG and Payment of Gratuity Act gratuity are alternative rule-based methods; do not treat both as payable together. Verify qualifying service and commutation factor against service records.",
+    "८व्या वेतन आयोगाचे अधिकृत वेतन मॅट्रिक्स उपलब्ध नसल्याने हा केवळ परिस्थिती-आधारित अंदाज आहे." to "The official 8th Pay Commission pay matrix is not available; this is an illustrative estimate only.",
+    "DA आणि लागू दिनांक गृहीतकांवर आधारित नमुना; अधिकृत ८वा वेतन आयोग आदेश नाही." to "Illustrative estimate based on assumed DA and effective dates; not an official 8th Pay Commission order.",
+    "DA दर आणि कम्युटेशनची पात्रता संबंधित आदेशांनुसार तपासा." to "Verify DA rates and commutation eligibility against the applicable orders.",
+    "हा केवळ इनपुट-आधारित संदर्भ आहे. अधिकृत BMC LTA entitlement/ceiling सूत्र उपलब्ध परिपत्रकातून पडताळल्याशिवाय देय रक्कम समजू नये." to "This is an input-based reference only. Do not treat it as payable until the official BMC LTA entitlement/ceiling formula is verified from the applicable circular.",
+    "HPL साठी मार्गदर्शिकेतील balance commuted HPL दिवस वापरा; पात्र दिवस व लागू मर्यादा पडताळा." to "For HPL, use the balance commuted HPL days specified in the applicable guidance; verify eligible days and limits.",
+    "UDT चा अधिकृत लागू दर खात्रीशीर आदेशातून निश्चित करूनच वापरा." to "Use the UDT rate only after confirming it from an authoritative applicable order.",
+    "सामान्य वैयक्तिक करदाता गृहीत; वयाधारित सवलती, विशेष दराचे उत्पन्न व अधिभार समाविष्ट नाहीत." to "Assumes a standard individual taxpayer; age-based concessions, special-rate income and surcharge are not included.",
+    "सामान्य वैयक्तिक करदाता गृहीत; वयाधारित सवलती, अधिभार व विशेष दराचे उत्पन्न समाविष्ट नाही." to "Assumes a standard individual taxpayer; age-based concessions, surcharge and special-rate income are not included.",
+    "Tax Year 2026-27 चे सामान्य slab; पात्र मानक वजावट इनपुटमध्ये द्या. अधिभार व विशेष दराचे उत्पन्न समाविष्ट नाही." to "General slabs for Tax Year 2026-27; enter any eligible standard deduction as an input. Surcharge and special-rate income are not included.",
+    "४% उपकरासह" to "including 4% cess"
+)
+
+
+internal fun localizedHistoryText(entry: String, language: String): String {
+    val rows = entry.lines()
+    if (rows.isEmpty()) return entry
+    val englishNameToMarathi = calculatorCatalog.associate { it.name to (marathiNames[it.id] ?: it.name) }
+    val marathiNameToEnglish = calculatorCatalog.associate { (marathiNames[it.id] ?: it.name) to it.name }
+    val labelsToEnglish = englishResultLabels
+    val labelsToMarathi = englishResultLabels.entries.associate { it.value to it.key }
+    return rows.mapIndexed { index, row ->
+        if (index == 0) {
+            if (language == "mr") englishNameToMarathi[row] ?: row else marathiNameToEnglish[row] ?: row
+        } else {
+            val separator = row.indexOf(": ")
+            if (separator < 0) {
+                if (language == "en") englishResultValues[row] ?: row else row
+            } else {
+                val label = row.substring(0, separator)
+                val value = row.substring(separator + 2)
+                val localizedLabel = if (language == "en") labelsToEnglish[label] ?: label else labelsToMarathi[label] ?: label
+                val localizedValue = if (language == "en") englishResultValues[value] ?: value else value
+                "$localizedLabel: $localizedValue"
+            }
+        }
+    }.joinToString("\n")
+}
 
 internal fun localizedResult(result: CalcResult, language: String): CalcResult {
     return if (language == "mr") {
@@ -179,7 +269,7 @@ internal fun localizedResult(result: CalcResult, language: String): CalcResult {
     } else {
         result.copy(
             title = result.title,
-            lines = result.lines.map { (label, value) -> (englishResultLabels[label] ?: label) to value }
+            lines = result.lines.map { (label, value) -> (englishResultLabels[label] ?: label) to (englishResultValues[value] ?: value) }
         )
     }
 }
