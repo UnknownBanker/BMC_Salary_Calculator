@@ -83,4 +83,21 @@ class CalculatorEngineTest {
         assertEquals("₹50,000.00", result.lines.first { it.first == "४% अनुदान रक्कम" }.second)
     }
 
+
+    @Test fun hplAndElUseBmcPensionClaimFormula() {
+        val spec = calculatorCatalog.first { it.id == 16 }
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "elDays" to "30", "hplDays" to "15"))
+        assertEquals("₹45,000.00", result.lines.first { it.first == "एकूण EL रोखीकरण" }.second)
+        assertEquals("₹22,500.00", result.lines.first { it.first == "एकूण HPL रोखीकरण" }.second)
+        assertEquals("₹67,500.00", result.lines.first { it.first == "एकूण रोखीकरण" }.second)
+    }
+
+    @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
+        val spec = calculatorCatalog.first { it.id == 8 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30", "elDays" to "30", "commutationFactor" to "8.194"))
+        assertEquals("₹25,000.00", result.lines.first { it.first == "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" }.second)
+        assertEquals("₹37,500.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
+        assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
+    }
+
 }
