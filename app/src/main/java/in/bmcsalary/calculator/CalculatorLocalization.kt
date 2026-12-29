@@ -65,7 +65,7 @@ private val marathiDescriptions = mapOf(
 )
 
 internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): CalculatorSpec {
-    if (language == "mr") return spec.copy(name = marathiNames[spec.id] ?: spec.name)
+    if (language == "mr") return spec.copy(name = marathiNames[spec.id] ?: spec.name, category = marathiDescriptions[spec.category] ?: spec.category)
     return spec.copy(
         description = englishText[spec.description] ?: spec.description,
         category = spec.category,
