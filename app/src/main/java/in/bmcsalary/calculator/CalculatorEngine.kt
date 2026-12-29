@@ -127,11 +127,11 @@ fun calculateLegacy(spec: CalculatorSpec, values: Map<String,String>): CalcResul
 /** प्रत्येक कॅल्क्युलेटरला त्याच्या स्वतंत्र cals मॉड्यूलकडे पाठवते. */
 fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
     when (spec.id) {
-        17 -> `in`.bmcsalary.calculator.cals.Calculator17.calculate(spec, values)
-        18 -> `in`.bmcsalary.calculator.cals.Calculator18.calculate(spec, values)
-        19 -> `in`.bmcsalary.calculator.cals.Calculator19.calculate(spec, values)
-        20 -> `in`.bmcsalary.calculator.cals.Calculator20.calculate(spec, values)
-        21 -> `in`.bmcsalary.calculator.cals.Calculator21.calculate(spec, values)
-        22 -> `in`.bmcsalary.calculator.cals.Calculator22.calculate(spec, values)
+        17 -> `in`.bmcsalary.calculator.cals.AgeCalculator.calculate(spec, values)
+        18 -> `in`.bmcsalary.calculator.cals.UdtDeductionCalculator.calculate(spec, values)
+        19 -> `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculate(spec, values)
+        20 -> `in`.bmcsalary.calculator.cals.BmcAnmStaffNurseCalculator.calculate(spec, values)
+        21 -> `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculate(spec, values)
+        22 -> `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculate(spec, values)
         else -> calculateLegacy(spec, values)
     }
