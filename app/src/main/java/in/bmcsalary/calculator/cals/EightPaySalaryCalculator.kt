@@ -2,13 +2,26 @@ package `in`.bmcsalary.calculator.cals
 
 import `in`.bmcsalary.calculator.CalcResult
 import `in`.bmcsalary.calculator.CalculatorSpec
-import `in`.bmcsalary.calculator.calculateLegacy
+import kotlin.math.round
 
-/** EightPaySalaryCalculator साठी स्वतंत्र गणना प्रवेशबिंदू. */
+/** ८वा वेतन आयोग: वापरकर्त्याने दिलेल्या fitment factor वर आधारित केवळ अंदाज. */
 object EightPaySalaryCalculator {
-    const val calculatorId: Int = 4
+    const val calculatorId = 4
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId) { "Wrong calculator routed to EightPaySalaryCalculator" }
-        return calculateLegacy(spec, values)
+        require(spec.id == calculatorId)
+        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
+        val factor = values["fitment"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 2.10
+        val unit = values["rounding"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 100.0
+        require(basic >= 0 && factor in 1.0..5.0 && unit in 1.0..1000.0) { "इनपुट तपासा." }
+        val raw = basic * factor
+        val revised = round(raw / unit) * unit
+        fun money(v: Double) = "₹%,.2f".format(v)
+        return CalcResult(spec.name, listOf(
+            "सध्याचे मूळ वेतन" to money(basic),
+            "फिटमेंट गुणक" to "%.2f".format(factor),
+            "गणनेतील नवीन मूळ वेतन" to money(revised),
+            "मूळ वेतनातील फरक" to money(revised - basic),
+            "टीप" to "८व्या वेतन आयोगाचे अधिकृत वेतन मॅट्रिक्स उपलब्ध नसल्याने हा केवळ परिस्थिती-आधारित अंदाज आहे."
+        ))
     }
 }
