@@ -22,8 +22,8 @@ class CalculatorEngineTest {
     @Test fun incrementCalculatorComputesThreePercent() {
         val spec=calculatorCatalog.first { it.id==3 }
         val result=calculate(spec,mapOf("basic" to "50000","rate" to "3"))
-        assertEquals("₹1,500.00",result.lines[0].second)
-        assertEquals("₹51,500.00",result.lines[1].second)
+        assertEquals("₹1,500.00",result.lines.first { it.first == "वाढीची रक्कम" }.second)
+        assertEquals("₹51,500.00",result.lines.first { it.first == "वाढीनंतरचे मूळ वेतन" }.second)
     }
 
     @Test fun invalidDateProducesHelpfulMessage() {
