@@ -73,7 +73,7 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
             CalculatorScreen(
                 spec=localizedCalculatorSpec(selected!!, language), language=language, result=result,
                 onCalculate={ values ->
-                    val computed=localizedResult(calculate(selected!!,values), language)
+                    val computed=localizedResult(calculate(localizedCalculatorSpec(selected!!, language),values), language)
                     result=computed
                     val entry=computed.asText()
                     history=(listOf(entry)+history).take(30)
@@ -161,7 +161,7 @@ private fun CalculatorScreen(
                 value=values[field.key] ?: "",
                 onValueChange={values[field.key]=it;},
                 label={Text(field.label)},
-                placeholder={Text(if(spec.id==5 && field.key=="date") "उदा. 15/06/1985" else if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint)},
+                placeholder={Text(if(language=="en") { if(spec.id==5 && field.key=="date") "e.g. 15/06/1985" else if(field.key=="date" || field.key=="asOf") "e.g. 1985-06-15" else field.hint } else { if(spec.id==5 && field.key=="date") "उदा. 15/06/1985" else if(field.key=="date" || field.key=="asOf") "उदा. 1985-06-15" else field.hint })},
                 modifier=Modifier.fillMaxWidth().padding(bottom=12.dp),
                 keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(
                     keyboardType=if(field.key=="date" || field.key=="asOf") KeyboardType.Text else KeyboardType.Decimal
