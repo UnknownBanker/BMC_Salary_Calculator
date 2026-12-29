@@ -13,7 +13,7 @@ object FourPercentSubsidyCalculator {
         require(interestPaid >= 0 && rate > 0.0 && rate <= 100.0) { "व्याजाची रक्कम आणि व्याजदर तपासा." }
         val eligibleInterest = interestPaid / 3_000_000.0 * 1_000_000.0
         val subsidy = eligibleInterest * 4.0 / rate
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "पात्र कर्जावरील व्याज (अनुपाती आधार)" to money(eligibleInterest),
             "४% अनुदान रक्कम" to money(subsidy)
