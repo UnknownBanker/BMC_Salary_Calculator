@@ -105,10 +105,48 @@ private val marathiResultLabels = mapOf(
     "Subsidy amount" to "अनुदान रक्कम"
 )
 
+private val englishResultLabels = mapOf(
+    "जन्मदिनांक" to "Date of birth", "गणना दिनांक" to "Calculation date", "वय" to "Age",
+    "सूचना" to "Notice", "६०% DA एकूण वेतन" to "Gross salary at 60% DA",
+    "६३% DA एकूण वेतन" to "Gross salary at 63% DA", "मासिक वाढ" to "Monthly increase",
+    "४ महिन्यांची थकबाकी" to "Four-month arrears", "मूळ वेतन" to "Basic pay",
+    "HRA (३०%)" to "HRA (30%)", "एकूण वेतन" to "Gross salary",
+    "कपात (१०%)" to "Deduction (10%)", "DC1/NPS कपात (१०%)" to "DC1/NPS deduction (10%)",
+    "हातात मिळणारे वेतन" to "Net salary", "DA" to "Dearness allowance",
+    "TA" to "Travel allowance", "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" to "Pensionable pay (50% of basic)",
+    "पूर्ण मासिक पेन्शन + DA" to "Full monthly pension + DA",
+    "कम्युटेशननंतरचे मासिक पेन्शन + DA" to "Monthly pension + DA after commutation",
+    "कम्युटेशन रक्कम (४०% × १२ × फॅक्टर)" to "Commutation amount (40% × 12 × factor)",
+    "DCRG ग्रॅच्युइटीचा अंदाज" to "Estimated DCRG gratuity",
+    "Payment of Gratuity Act पर्याय" to "Payment of Gratuity Act alternative",
+    "EL रोखीकरण" to "EL encashment", "टीप" to "Note",
+    "एकूण ७वा वेतन मूळ" to "Total 7th CPC basic pay",
+    "एकूण ६वा वेतन + ग्रेड पे" to "Total 6th CPC pay + grade pay",
+    "मूळ वेतन फरक" to "Basic pay difference", "DA फरक (गृहीत दरांनुसार)" to "DA difference (assumed rates)",
+    "एकूण अंदाजित थकबाकी" to "Estimated total arrears",
+    "प्रत्येक ५ हप्त्यांचा अंदाज" to "Estimated amount per instalment (5 instalments)",
+    "करपात्र उत्पन्न" to "Taxable income", "अंदाजित कर (४% उपकरासह)" to "Estimated tax (including 4% cess)",
+    "अंदाजित कर (रिबेट व ४% उपकरासह)" to "Estimated tax (including rebate and 4% cess)",
+    "नवीन मूळ वेतन" to "New basic pay", "वाढीची रक्कम" to "Increment amount",
+    "महागाई भत्ता" to "Dearness allowance", "निवृत्ती दिनांक" to "Retirement date",
+    "निवृत्तीवेतन" to "Pension", "कम्युटेड निवृत्तीवेतन" to "Commuted pension",
+    "उपदान" to "Gratuity", "रजा रोखीकरण" to "Leave encashment",
+    "आयकर" to "Income tax", "कराची रक्कम" to "Tax amount",
+    "जुन्या करपद्धतीनुसार कर" to "Tax under old regime",
+    "नव्या करपद्धतीनुसार कर" to "Tax under new regime",
+    "एकूण व्याज" to "Total interest", "अनुदान रक्कम" to "Subsidy amount"
+)
+
 internal fun localizedResult(result: CalcResult, language: String): CalcResult {
-    if (language != "mr") return result
-    return result.copy(
-        title = marathiResultLabels[result.title] ?: result.title,
-        lines = result.lines.map { (label, value) -> (marathiResultLabels[label] ?: label) to value }
-    )
+    return if (language == "mr") {
+        result.copy(
+            title = marathiResultLabels[result.title] ?: result.title,
+            lines = result.lines.map { (label, value) -> (marathiResultLabels[label] ?: label) to value }
+        )
+    } else {
+        result.copy(
+            title = result.title,
+            lines = result.lines.map { (label, value) -> (englishResultLabels[label] ?: label) to value }
+        )
+    }
 }
