@@ -101,9 +101,10 @@ private fun SalaryCalculatorApp(language: String, themeMode: String, onLanguageC
                 }
                 Text("${calculatorCatalog.size} ${if(language=="mr") "कॅल्क्युलेटर" else "calculators"}",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(horizontal=20.dp,vertical=12.dp))
                 LazyColumn(contentPadding=PaddingValues(start=16.dp,end=16.dp,bottom=20.dp),verticalArrangement=Arrangement.spacedBy(9.dp)) {
-                    val filtered=calculatorCatalog.filter {
-                        (category=="सर्व" || it.category==category) &&
-                        (it.name.contains(query,true) || it.description.contains(query,true))
+                    val filtered=calculatorCatalog.filter { original ->
+                        val shown = localizedCalculatorSpec(original, language)
+                        (category=="सर्व" || original.category==category) &&
+                        (shown.name.contains(query,true) || shown.description.contains(query,true))
                     }
                     items(filtered,key={it.id}) { spec ->
                         ElevatedCard(onClick={selected=spec;result=null},modifier=Modifier.fillMaxWidth()) {
