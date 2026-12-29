@@ -23,7 +23,7 @@ object RetirementDateCalculator {
             else age58.withDayOfMonth(1).plusMonths(1)
         return CalcResult(spec.name, listOf(
             "जन्मदिनांक" to dob.format(DateTimeFormatter.ofPattern("dd/MM/uuuu")),
-            "निवृत्ती दिनांक (वय ५८)" to retirement.format(DateTimeFormatter.ofPattern("dd MMMM uuuu"))
+            "निवृत्ती दिनांक (वय ५८)" to retirement.format(DateTimeFormatter.ofPattern("dd/MM/uuuu"))
         ))
     }
 }
