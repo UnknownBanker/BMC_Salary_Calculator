@@ -10,12 +10,13 @@ class CalculatorEngineTest {
         assertEquals(22, calculatorCatalog.map { it.id }.distinct().size)
     }
 
-    @Test fun salaryCalculatorComputesGrossAndNet() {
+    @Test fun bmcSixtyThreePercentDaCalculatorComputesDifference() {
         val spec=calculatorCatalog.first { it.id==2 }
-        val result=calculate(spec,mapOf("basic" to "10000","da" to "63","hra" to "2000","ta" to "500","other" to "300","deductions" to "1000"))
-        assertEquals("₹6,300.00",result.lines.first { it.first=="DA" }.second)
-        assertEquals("₹18,100.00",result.lines.first { it.first=="एकूण वेतन" }.second)
-        assertEquals("₹17,100.00",result.lines.first { it.first=="निव्वळ वेतन" }.second)
+        val result=calculate(spec,mapOf("basic" to "10000","ta" to "500"))
+        assertEquals("₹19,500.00",result.lines.first { it.first=="६०% DA एकूण वेतन" }.second)
+        assertEquals("₹19,800.00",result.lines.first { it.first=="६३% DA एकूण वेतन" }.second)
+        assertEquals("₹300.00",result.lines.first { it.first=="मासिक वाढ" }.second)
+        assertEquals("₹1,200.00",result.lines.first { it.first=="४ महिन्यांची थकबाकी" }.second)
     }
 
     @Test fun incrementCalculatorComputesThreePercent() {
