@@ -2,13 +2,21 @@ package `in`.bmcsalary.calculator.cals
 
 import `in`.bmcsalary.calculator.CalcResult
 import `in`.bmcsalary.calculator.CalculatorSpec
-import `in`.bmcsalary.calculator.calculateLegacy
 
-/** TaAndCeaCalculator साठी स्वतंत्र गणना प्रवेशबिंदू. */
+/** TA आणि CEA पात्रतेचा वेबसाइटवरील स्थिर दरांनुसार अंदाज. */
 object TaAndCeaCalculator {
-    const val calculatorId: Int = 12
+    const val calculatorId = 12
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId) { "Wrong calculator routed to TaAndCeaCalculator" }
-        return calculateLegacy(spec, values)
+        require(spec.id == calculatorId)
+        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
+        require(basic >= 0) { "मूळ वेतन ऋण असू शकत नाही." }
+        val ta = if (basic < 24200.0) 1000.0 else 2700.0
+        val cea = 13500.0
+        fun money(v: Double) = "₹%,.2f".format(v)
+        return CalcResult(spec.name, listOf(
+            "प्रवास भत्ता (TA)" to money(ta),
+            "बाल शिक्षण भत्ता (CEA)" to money(cea),
+            "एकूण" to money(ta + cea)
+        ))
     }
 }
