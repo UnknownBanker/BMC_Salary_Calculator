@@ -9,9 +9,9 @@ Native Android application built with Kotlin, Jetpack Compose and Material 3.
 - Android Gradle Plugin 9.4.1
 - Kotlin Gradle Plugin 2.5.0
 - Jetpack Compose BOM 2026.12.00
-- Android SDK Platform 36 (stable)
+- Android SDK Platform 37 (preview channel; required by current stable AndroidX dependencies)
 - Minimum Android API: 24
-- Target Android API: 36
+- Target Android API: 36 (stable production target)
 - Java/Kotlin bytecode target: 17 for broad Android runtime compatibility
 
 AGP 9 provides built-in Kotlin support. The project pins Kotlin Gradle Plugin 2.5.0 and uses the matching Compose compiler plugin.
