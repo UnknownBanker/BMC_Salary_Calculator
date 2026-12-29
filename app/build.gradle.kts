@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "in.bmcsalary.calculator"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "in.bmcsalary.calculator"
