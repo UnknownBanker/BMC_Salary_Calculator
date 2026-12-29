@@ -1,4 +1,4 @@
-package in.bmcsalary.calculator.ui.theme
+package `in`.bmcsalary.calculator.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
