@@ -8,7 +8,6 @@ private fun f(vararg pairs: Pair<String, String>) = pairs.map { CalcField(it.fir
 
 val calculatorCatalog = listOf(
     CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
-    CalculatorSpec(2,"BMC Salary Calculator with 63% DA","Salary","६३% महागाई भत्त्यासह वेतन",f("basic" to "मूळ वेतन","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(3,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","da" to "DA (%)")),
     CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
@@ -39,7 +38,6 @@ data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
 fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
     when (spec.id) {
         1 -> `in`.bmcsalary.calculator.cals.EightPaySalaryArrearCalculator.calculate(spec, values)
-        2 -> `in`.bmcsalary.calculator.cals.BmcSalary63DaCalculator.calculate(spec, values)
         3 -> `in`.bmcsalary.calculator.cals.IncrementCalculator.calculate(spec, values)
         4 -> `in`.bmcsalary.calculator.cals.EightPaySalaryCalculator.calculate(spec, values)
         5 -> `in`.bmcsalary.calculator.cals.RetirementDateCalculator.calculate(spec, values)
