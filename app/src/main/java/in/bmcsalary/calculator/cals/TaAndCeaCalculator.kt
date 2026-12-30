@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** TA आणि CEA पात्रतेचा वेबसाइटवरील स्थिर दरांनुसार अंदाज. */
 object TaAndCeaCalculator {
-    const val calculatorId = 12
+    const val calculatorId = 9
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
