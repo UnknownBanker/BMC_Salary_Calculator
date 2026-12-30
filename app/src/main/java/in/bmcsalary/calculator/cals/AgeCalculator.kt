@@ -14,7 +14,6 @@ private val ageDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.
 object AgeCalculator {
     const val calculatorId = 14
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         return try {
             val dob = LocalDate.parse(values["date"].orEmpty(), ageDateFormatter)
             val asOf = values["asOf"]?.takeIf { it.isNotBlank() }?.let { LocalDate.parse(it, ageDateFormatter) } ?: LocalDate.now()
