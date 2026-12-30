@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object UdtDeductionCalculator {
     const val calculatorId = 15
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = v.requiredDouble("basic")
         val rate = v.requiredDouble("rate")
         require(basic >= 0 && rate in 0.0..100.0) { "मूळ वेतन किंवा कपात दर तपासा." }
