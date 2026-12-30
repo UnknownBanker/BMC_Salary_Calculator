@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** BMC pension claim मार्गदर्शिकेतील EL आणि commuted HPL रोखीकरण सूत्र. */
 object HplElEncashmentCalculator {
-    const val calculatorId = 16
+    const val calculatorId = 13
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = v.requiredDouble("basic")
