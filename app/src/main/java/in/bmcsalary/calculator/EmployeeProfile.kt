@@ -109,7 +109,10 @@ internal fun EmployeeProfileDialog(initial: EmployeeProfile, language: String, f
                         Text(if (mr) "धुलाई भत्ता लागू आहे का?" else "Washing allowance applicable?")
                         Text(if (mr) "लागू असल्यास ₹२३०" else "₹230 when applicable", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(checked = wa, onCheckedChange = { wa = it })
+                    Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                        Text(if (wa) { if (mr) "होय" else "Yes" } else { if (mr) "नाही" else "No" }, style = MaterialTheme.typography.labelMedium)
+                        Switch(checked = wa, onCheckedChange = { wa = it })
+                    }
                 }
                 if (!profile.isValid()) Text(if (mr) "सर्व माहिती भरा. दिनांक DD/MM/YYYY स्वरूपात व रक्कम योग्य असावी." else "Complete all fields using DD/MM/YYYY dates and valid amounts.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
