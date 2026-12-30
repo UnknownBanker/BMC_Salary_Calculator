@@ -500,10 +500,10 @@ private fun CalculatorScreen(
                         val valuesByComponent = linkedMapOf<String, MutableMap<String, String>>()
                         var daRate = ""
                         result.lines.forEach { (label, value) ->
-                            if (label == "DA दर" || label == "DA Rate") daRate = value
+                            if (label == "DA दर" || label.equals("DA rate", ignoreCase = true)) daRate = value
                             else {
                                 val parts = label.split(" — ")
-                                val component = parts.first()
+                                val rawComponent = parts.first()\n                                val component = when (rawComponent) { "Dearness allowance" -> "DA"; "Travel allowance" -> "TA"; else -> rawComponent }
                                 val column = when (parts.getOrNull(1)) {
                                     "नवीन", "New" -> "new"
                                     "वाढ", "Increase" -> "increase"
