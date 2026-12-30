@@ -19,6 +19,8 @@ internal fun MoreSettingsScreen(
     themeMode: String,
     onLanguageChange: (String) -> Unit,
     onThemeChange: (String) -> Unit,
+    profile: EmployeeProfile,
+    onEditProfile: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val mr = language == "mr"
@@ -27,6 +29,20 @@ internal fun MoreSettingsScreen(
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(if (mr) "अॅपची मांडणी" else "App preferences", style = MaterialTheme.typography.titleLarge)
                 Text(if (mr) "भाषा आणि दिसण्याची पद्धत निवडा." else "Choose your language and appearance.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Surface(
+            onClick = onEditProfile,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(if (mr) "कर्मचारी माहिती" else "Employee profile", style = MaterialTheme.typography.titleMedium)
+                val profileSummary = listOf(profile.englishName, profile.basic.takeIf { it.isNotBlank() }?.let { "₹$it" }.orEmpty()).filter { it.isNotBlank() }.joinToString(" • ")
+                Text(profileSummary.ifBlank { if (mr) "माहिती भरा" else "Set up your details" }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(if (mr) "माहिती संपादित करण्यासाठी येथे टॅप करा" else "Tap to view or edit saved details", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
         }
         Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
