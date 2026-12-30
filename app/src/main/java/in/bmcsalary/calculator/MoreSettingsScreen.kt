@@ -1,6 +1,7 @@
 package `in`.bmcsalary.calculator
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Language
@@ -21,29 +22,47 @@ internal fun MoreSettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val mr = language == "mr"
-    Column(modifier.fillMaxSize().padding(20.dp)) {
-        Text(if (mr) "सेटिंग्ज" else "Settings", style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(22.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.width(12.dp))
-            Text(if (mr) "भाषा" else "Language", style = MaterialTheme.typography.titleMedium)
+    Column(modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(if (mr) "अॅपची मांडणी" else "App preferences", style = MaterialTheme.typography.titleLarge)
+                Text(if (mr) "भाषा आणि दिसण्याची पद्धत निवडा." else "Choose your language and appearance.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
-        Spacer(Modifier.height(10.dp))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            SegmentedButton(selected = language == "mr", onClick = { onLanguageChange("mr") }, shape = SegmentedButtonDefaults.itemShape(0)) { Text("मराठी") }
-            SegmentedButton(selected = language == "en", onClick = { onLanguageChange("en") }, shape = SegmentedButtonDefaults.itemShape(1)) { Text("English") }
+        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+            Column(Modifier.padding(17.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(if (mr) "भाषा" else "Language", style = MaterialTheme.typography.titleMedium)
+                        Text(if (mr) "अॅपची भाषा बदला" else "Set the app language", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Spacer(Modifier.height(14.dp))
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    SegmentedButton(selected = language == "mr", onClick = { onLanguageChange("mr") }, shape = SegmentedButtonDefaults.itemShape(0)) { Text("मराठी") }
+                    SegmentedButton(selected = language == "en", onClick = { onLanguageChange("en") }, shape = SegmentedButtonDefaults.itemShape(1)) { Text("English") }
+                }
+            }
         }
-        Spacer(Modifier.height(28.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.SettingsBrightness, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.width(12.dp))
-            Text(if (mr) "थीम" else "Theme", style = MaterialTheme.typography.titleMedium)
+        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.SettingsBrightness, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(if (mr) "थीम" else "Appearance", style = MaterialTheme.typography.titleMedium)
+                        Text(if (mr) "अॅपचा रंगरूप निवडा" else "Choose how the app looks", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                ThemeOption("light", if (mr) "लाईट" else "Light", if (mr) "उजळ पार्श्वभूमी" else "Bright appearance", Icons.Rounded.LightMode, themeMode, onThemeChange)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ThemeOption("dark", if (mr) "डार्क" else "Dark", if (mr) "गडद पार्श्वभूमी" else "Dark appearance", Icons.Rounded.DarkMode, themeMode, onThemeChange)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ThemeOption("system", if (mr) "सिस्टमप्रमाणे" else "System default", if (mr) "फोनच्या थीमनुसार" else "Follow device setting", Icons.Rounded.SettingsBrightness, themeMode, onThemeChange)
+            }
         }
-        Spacer(Modifier.height(10.dp))
-        ThemeOption("light", if (mr) "लाईट" else "Light", Icons.Rounded.LightMode, themeMode, onThemeChange)
-        ThemeOption("dark", if (mr) "डार्क" else "Dark", Icons.Rounded.DarkMode, themeMode, onThemeChange)
-        ThemeOption("system", if (mr) "सिस्टमप्रमाणे" else "System Default", Icons.Rounded.SettingsBrightness, themeMode, onThemeChange)
     }
 }
 
@@ -51,20 +70,24 @@ internal fun MoreSettingsScreen(
 private fun ThemeOption(
     value: String,
     label: String,
+    description: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     selected: String,
     onSelect: (String) -> Unit
 ) {
     Surface(
         onClick = { onSelect(value) },
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = MaterialTheme.shapes.large,
-        color = if (selected == value) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = if (selected == value) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
     ) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null)
+        Row(Modifier.padding(horizontal = 11.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
-            Text(label, Modifier.weight(1f))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(label, style = MaterialTheme.typography.bodyLarge)
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             RadioButton(selected = selected == value, onClick = { onSelect(value) })
         }
     }
