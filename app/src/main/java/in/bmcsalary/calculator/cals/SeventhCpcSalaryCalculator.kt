@@ -8,7 +8,6 @@ object SeventhCpcSalaryCalculator {
     const val calculatorId = 6
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         val daRate = values.requiredDouble("da")
         require(basic >= 0 && daRate in 0.0..100.0) { "मूळ वेतन किंवा DA दर तपासा." }
