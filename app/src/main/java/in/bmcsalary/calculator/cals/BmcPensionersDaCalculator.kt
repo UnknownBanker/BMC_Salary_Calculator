@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** निवृत्तीवेतनावर सध्याचा निश्चित ६३% DA लागू करून अंदाज. */
 object BmcPensionersDaCalculator {
-    const val calculatorId = 13
+    const val calculatorId = 10
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val pension = values.requiredDouble("pension")
