@@ -8,10 +8,10 @@ object SeventhCpcLtaCalculator {
     const val calculatorId = 6
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
-        val daRate = values["da"]?.toDoubleOrNull() ?: 0.0
-        val months = values["months"]?.toDoubleOrNull() ?: 0.0
-        val claim = values["claim"]?.toDoubleOrNull() ?: 0.0
+        val basic = values.requiredDouble("basic")
+        val daRate = values.requiredDouble("da")
+        val months = values.requiredDouble("months")
+        val claim = values.requiredDouble("claim")
         require(basic >= 0 && daRate in 0.0..200.0 && months in 0.0..12.0 && claim >= 0) { "इनपुट तपासा." }
         val da = basic * daRate / 100.0
         val monthlyPayBasis = basic + da
