@@ -10,7 +10,6 @@ import java.time.format.DateTimeParseException
 object RetirementDateCalculator {
     const val calculatorId = 4
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val raw = values["date"].orEmpty()
         val dob = try {
             try { LocalDate.parse(raw) }
