@@ -183,10 +183,18 @@ private fun SalaryCalculatorApp(
                                     append(quote(label)).append(',').append(quote(value)).append("\\r\\n")
                                 }
                             }
+                            val exportDir = java.io.File(context.cacheDir, "shared_results").apply { mkdirs() }
+                            val csvFile = java.io.File(exportDir, "salary_calculation.csv")
+                            csvFile.writeText(csv, Charsets.UTF_8)
+                            val csvUri = androidx.core.content.FileProvider.getUriForFile(
+                                context, "${context.packageName}.fileprovider", csvFile
+                            )
                             val send = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/csv"
                                 putExtra(Intent.EXTRA_SUBJECT, it.title)
-                                putExtra(Intent.EXTRA_TEXT, csv)
+                                putExtra(Intent.EXTRA_STREAM, csvUri)
+                                clipData = android.content.ClipData.newUri(context.contentResolver, "CSV result", csvUri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
                             context.startActivity(Intent.createChooser(send, if (mr) "CSV निकाल शेअर करा" else "Share CSV result"))
                         }
