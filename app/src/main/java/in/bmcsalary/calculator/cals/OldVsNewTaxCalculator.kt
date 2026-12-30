@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** जुन्या आणि नव्या करपद्धतीची तुलना. */
 object OldVsNewTaxCalculator {
-    const val calculatorId = 14
+    const val calculatorId = 11
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val income = values.requiredDouble("income")
