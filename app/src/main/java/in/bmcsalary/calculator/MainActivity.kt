@@ -175,8 +175,19 @@ private fun SalaryCalculatorApp(
                     onCopy = { result?.let { clipboard.setText(AnnotatedString(it.asText())) } },
                     onShare = {
                         result?.let {
-                            val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, it.asText()) }
-                            context.startActivity(Intent.createChooser(send, if (mr) "निकाल शेअर करा" else "Share result"))
+                            val csv = buildString {
+                                append("Field,Value\\r\\n")
+                                it.lines.forEach { (label, value) ->
+                                    fun quote(cell: String) = "\"" + cell.replace("\"", "\"\"") + "\""
+                                    append(quote(label)).append(',').append(quote(value)).append("\\r\\n")
+                                }
+                            }
+                            val send = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/csv"
+                                putExtra(Intent.EXTRA_SUBJECT, it.title)
+                                putExtra(Intent.EXTRA_TEXT, csv)
+                            }
+                            context.startActivity(Intent.createChooser(send, if (mr) "CSV निकाल शेअर करा" else "Share CSV result"))
                         }
                     },
                     modifier = Modifier.padding(padding)
@@ -476,12 +487,56 @@ private fun CalculatorScreen(
                         Text(if (mr) "गणनेचा निकाल" else "Calculation result", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    result.lines.forEachIndexed { index, (label, value) ->
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(value, style = if (index == 0) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    if (spec.id == 2) {
+                        val valuesByComponent = linkedMapOf<String, MutableMap<String, String>>()
+                        var daRate = ""
+                        result.lines.forEach { (label, value) ->
+                            if (label == "DA दर" || label == "DA Rate") daRate = value
+                            else {
+                                val parts = label.split(" — ")
+                                val component = parts.first()
+                                val column = when (parts.getOrNull(1)) {
+                                    "नवीन", "New" -> "new"
+                                    "वाढ", "Increase" -> "increase"
+                                    else -> "current"
+                                }
+                                valuesByComponent.getOrPut(component) { mutableMapOf() }[column] = value
+                            }
                         }
-                        if (index != result.lines.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
+                        if (daRate.isNotBlank()) {
+                            Text("DA दर: $daRate", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        }
+                        Column(Modifier.horizontalScroll(rememberScrollState())) {
+                            val tableWidth = 560.dp
+                            Row(Modifier.width(tableWidth).background(MaterialTheme.colorScheme.secondaryContainer).padding(vertical = 10.dp)) {
+                                listOf("घटक", "सध्याचे", "नवीन", "वाढ").forEachIndexed { index, heading ->
+                                    Text(heading, Modifier.weight(listOf(1.25f, 1f, 1f, 1f)[index]).padding(horizontal = 6.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                            valuesByComponent.forEach { (component, amounts) ->
+                                Row(Modifier.width(tableWidth).padding(vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(component, Modifier.weight(1.25f).padding(horizontal = 6.dp), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                                    listOf("current", "new", "increase").forEach { key ->
+                                        Text(amounts[key] ?: "—", Modifier.weight(1f).padding(horizontal = 6.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
+                            }
+                        }
+                        result.lines.filter { it.first.contains("एकूण वेतन") || it.first.contains("एकूण वेतनवाढ") || it.first.contains("Total") }.forEach { (label, value) ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(value, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    } else {
+                        result.lines.forEachIndexed { index, (label, value) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(value, style = if (index == 0) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                            }
+                            if (index != result.lines.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
+                        }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = onCopy, modifier = Modifier.weight(1f), shape = RoundedCornerShape(13.dp)) {
