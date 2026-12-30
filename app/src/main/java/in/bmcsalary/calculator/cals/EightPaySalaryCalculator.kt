@@ -11,8 +11,8 @@ object EightPaySalaryCalculator {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         val factor = values.optionalDouble("fitment", 2.57)
-        val unit = values.optionalDouble("rounding", 100.0)
-        require(basic >= 0 && factor in listOf(1.83, 2.28, 2.57, 2.86, 3.833) && unit in 1.0..1000.0) { "इनपुट तपासा." }
+        val unit = 100.0
+        require(basic >= 0 && factor in listOf(1.83, 2.28, 2.57, 2.86, 3.833)) { "इनपुट तपासा." }
         val raw = basic * factor
         val revised = round(raw / unit) * unit
         fun money(v: Double) = IndianCurrency.format(v)
