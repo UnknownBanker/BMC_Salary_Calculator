@@ -8,8 +8,8 @@ object BmcSalary63DaCalculator {
     const val calculatorId = 2
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
-        val ta = values["ta"]?.toDoubleOrNull() ?: 0.0
+        val basic = values.requiredDouble("basic")
+        val ta = values.requiredDouble("ta")
         require(basic >= 0 && ta >= 0) { "वेतन आणि TA ऋण असू शकत नाही." }
         val hra = basic * 0.30
         val gross60 = basic + basic * 0.60 + hra + ta
