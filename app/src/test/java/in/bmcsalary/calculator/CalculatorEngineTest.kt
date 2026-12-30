@@ -1,0 +1,275 @@
+package `in`.bmcsalary.calculator
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
+import org.junit.Test
+import `in`.bmcsalary.calculator.cals.IncrementCalculator
+import `in`.bmcsalary.calculator.cals.RetirementDateCalculator
+import `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator
+
+class CalculatorEngineTest {
+    @Test fun catalogContainsEighteenCalculatorsWithSequentialIds() {
+        assertEquals(18, calculatorCatalog.size)
+        assertEquals((1..18).toList(), calculatorCatalog.map { it.id }.sorted())
+    }
+
+    @Test fun everyCalculatorCatalogIdMatchesItsDedicatedModule() {
+        assertEquals(
+            calculatorCatalog.map { it.id },
+            listOf(
+                `in`.bmcsalary.calculator.cals.EightPaySalaryArrearCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.IncrementCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.EightPaySalaryCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RetirementDateCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.SeventhCpcLtaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.SeventhCpcSalaryCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.UpsLumpsumCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.TaAndCeaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.BmcPensionersDaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.OldVsNewTaxCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.DaWithCommutationCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.HplElEncashmentCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.AgeCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.UdtDeductionCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculatorId
+            )
+        )
+    }
+
+    @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
+        val spec = calculatorCatalog.first { it.id == 1 }
+        val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.57", "rounding" to "100"))
+        assertEquals("₹46,300.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
+        assertEquals("₹17,500.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
+        assertEquals("₹1,05,000.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
+        assertEquals("₹7,32,522.00", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
+        assertTrue(result.lines.any { it.first.startsWith("कालखंड 6") })
+        assertTrue(result.lines.any { it.first == "गृहीतके" })
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "18000", "fitment" to "2.30", "rounding" to "100"))
+        }
+    }
+
+    @Test fun eighthPayCalculatorsAcceptOnlyTheFiveSpecifiedFitmentScenarios() {
+        val allowed = listOf("1.83", "2.28", "2.57", "2.86", "3.833")
+        val arrearsSpec = calculatorCatalog.first { it.id == 1 }
+        val salarySpec = calculatorCatalog.first { it.id == 3 }
+        allowed.forEach { factor ->
+            calculate(arrearsSpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
+            calculate(salarySpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
+        }
+        val ncjcmResult = calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "3.833", "rounding" to "100"))
+        assertEquals("3.833", ncjcmResult.lines.first { it.first == "फिटमेंट गुणक" }.second)
+        assertEquals("NC-JCM प्रस्ताव", ncjcmResult.lines.first { it.first == "फिटमेंट संदर्भ" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "2.10", "rounding" to "100"))
+        }
+        assertTrue(arrearsSpec.fields.first { it.key == "fitment" }.label.contains("३.८३३"))
+    }
+
+    @Test fun bmcLtaUsesOfficialBasicPaySlabsWithoutDurationOrClaimInputs() {
+        val spec = calculatorCatalog.first { it.id == 5 }
+        assertEquals(listOf("basic"), spec.fields.map { it.key })
+        val cases = listOf(
+            "27200" to "₹7,875.00",
+            "27201" to "₹9,000.00",
+            "39100" to "₹9,000.00",
+            "39101" to "₹10,125.00",
+            "42701" to "₹13,500.00",
+            "50401" to "₹14,625.00",
+            "59601" to "₹15,750.00"
+        )
+        cases.forEach { (basic, expected) ->
+            val result = calculate(spec, mapOf("basic" to basic))
+            assertEquals(expected, result.lines.first { it.first == "LTA रक्कम" }.second)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to ""))
+        }
+    }
+
+    @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
+        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
+        val salaryDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 6 })
+        assertEquals("42000", salaryDefaults["basic"])
+        assertEquals("2700", salaryDefaults["ta"])
+        assertEquals("230", salaryDefaults["wa"])
+        assertEquals("63", salaryDefaults["da"])
+        val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
+        assertEquals("63", incrementDefaults["da"])
+        assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
+        assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
+    }
+
+    @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
+        val valid = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", false)
+        assertTrue(valid.isValid())
+        val invalid = valid.copy(dateOfBirth = "31/02/1980")
+        assertTrue(!invalid.isValid())
+        val beforeBirth = valid.copy(appointmentDate = "01/01/1970")
+        assertTrue(!beforeBirth.isValid())
+    }
+
+    @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDa() {
+        val spec = calculatorCatalog.first { it.id == 2 }
+        assertEquals(IncrementCalculator.calculatorId, spec.id)
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "60"))
+        assertEquals("₹51,500", result.lines.first { it.first == "मूळ वेतन — नवीन" }.second)
+        assertEquals("₹30,000", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹30,900", result.lines.first { it.first == "DA — नवीन" }.second)
+        assertEquals("₹15,000", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹15,450", result.lines.first { it.first == "HRA (३०%) — नवीन" }.second)
+        assertEquals("₹2,700", result.lines.first { it.first == "TA" }.second)
+        assertEquals("₹97,700", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
+        assertEquals("₹100,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹2,850", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
+
+        val defaultDa = calculate(spec, mapOf("basic" to "50000"))
+        assertEquals("63%", defaultDa.lines.first { it.first == "DA दर" }.second)
+        assertEquals("₹1,02,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "50000", "da" to "101"))
+        }
+    }
+
+    @Test fun invalidDateProducesHelpfulMessage() {
+        val spec=calculatorCatalog.first { it.id==14 }
+        val result=calculate(spec,mapOf("date" to "not-a-date","asOf" to "2026-12-29"))
+        assertTrue(result.lines.first().second.contains("DD/MM/YYYY"))
+    }
+
+    @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
+        val spec = calculatorCatalog.first { it.id == 6 }
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "63", "ta" to "2700", "wa" to "0"))
+        assertEquals("₹18,900.00", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
+    }
+
+    @Test fun upsLumpSumUsesOneTenthTimesServiceYearsTimesTwo() {
+        val spec = calculatorCatalog.first { it.id == 8 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30"))
+        assertEquals("₹81,500.00", result.lines.first { it.first == "एकूण परिलब्धी (Basic + DA)" }.second)
+        assertEquals("₹4,89,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+    }
+
+    @Test fun taAndCeaUsesBasicPayThreshold() {
+        val spec = calculatorCatalog.first { it.id == 9 }
+        val result = calculate(spec, mapOf("basic" to "24200"))
+        assertEquals("₹2,700.00", result.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
+        assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
+    }
+
+    @Test fun pensionerDaUsesFixed63Percent() {
+        val spec = calculatorCatalog.first { it.id == 10 }
+        val result = calculate(spec, mapOf("pension" to "20000"))
+        assertEquals("₹12,600.00", result.lines.first { it.first == "DA (६३%)" }.second)
+        assertEquals("₹32,600.00", result.lines.first { it.first == "६३% DA सह मासिक निवृत्तीवेतन" }.second)
+    }
+
+    @Test fun commutationCalculatorUsesFixed63PercentDa() {
+        val spec = calculatorCatalog.first { it.id == 12 }
+        val result = calculate(spec, mapOf("pension" to "20000", "commuted" to "1"))
+        assertEquals("₹12,600.00", result.lines.first { it.first == "DA (६३%)" }.second)
+        assertEquals("₹32,600.00", result.lines.first { it.first == "कम्युटेशनपूर्व मासिक पेन्शन + DA" }.second)
+        assertEquals("₹24,600.00", result.lines.first { it.first == "कम्युटेशननंतर मासिक पेन्शन + DA" }.second)
+    }
+
+    @Test fun fourPercentSubsidyUsesProportionalEligibleInterest() {
+        val spec = calculatorCatalog.first { it.id == 16 }
+        val result = calculate(spec, mapOf("interestPaid" to "300000", "rate" to "8"))
+        assertEquals("₹1,00,000.00", result.lines.first { it.first == "पात्र कर्जावरील व्याज (अनुपाती आधार)" }.second)
+        assertEquals("₹50,000.00", result.lines.first { it.first == "४% अनुदान रक्कम" }.second)
+    }
+
+
+    @Test fun hplAndElUseBmcPensionClaimFormula() {
+        val spec = calculatorCatalog.first { it.id == 13 }
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "elDays" to "30", "hplDays" to "15"))
+        assertEquals("₹48,900.00", result.lines.first { it.first == "एकूण EL रोखीकरण" }.second)
+        assertEquals("₹24,450.00", result.lines.first { it.first == "एकूण HPL रोखीकरण" }.second)
+        assertEquals("₹73,350.00", result.lines.first { it.first == "एकूण रोखीकरण" }.second)
+    }
+
+    @Test fun retirementDateCalculatorUsesRetirementModuleIdAndFirstDayRule() {
+        val spec = calculatorCatalog.first { it.id == 4 }
+        assertEquals(RetirementDateCalculator.calculatorId, spec.id)
+        val firstDay = calculate(spec, mapOf("date" to "01/01/1968"))
+        assertEquals("01/01/2026", firstDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        val otherDay = calculate(spec, mapOf("date" to "15/01/1968"))
+        assertEquals("01/02/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+    }
+
+    @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
+        val spec = calculatorCatalog.first { it.id == 7 }
+        assertEquals(RetirementBenefit2026Calculator.calculatorId, spec.id)
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30", "elDays" to "30", "commutationFactor" to "8.194"))
+        assertEquals("₹25,000.00", result.lines.first { it.first == "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" }.second)
+        assertEquals("₹40,750.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
+        assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
+    }
+
+
+    @Test fun eighthPaySalaryHidesRoundingInputAndAlwaysRoundsToHundred() {
+        val spec = calculatorCatalog.first { it.id == 3 }
+        assertEquals(listOf("basic", "fitment"), spec.fields.map { it.key })
+        val result = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57"))
+        assertEquals("₹1,28,500.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        assertEquals("₹१००", result.lines.first { it.first == "मूळ वेतन राउंडिंग" }.second)
+        val legacyRoundingValue = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57", "rounding" to "1"))
+        assertEquals("₹1,28,500.00", legacyRoundingValue.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        assertTrue(result.lines.last().second.contains("अधिकृत"))
+    }
+
+    @Test fun newRegimeTaxAppliesFullRebateAtTwelveLakh() {
+        val spec = calculatorCatalog.first { it.id == 18 }
+        val result = calculate(spec, mapOf("income" to "1200000", "deduction" to "0"))
+        assertEquals("₹0.00", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+    }
+
+    @Test fun newRegimeTaxAppliesMarginalReliefJustAboveTwelveLakh() {
+        val spec = calculatorCatalog.first { it.id == 18 }
+        val result = calculate(spec, mapOf("income" to "1201000", "deduction" to "0"))
+        assertEquals("₹1,040.00", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+    }
+
+    @Test fun oldRegimeRebateAppliesAtFiveLakh() {
+        val spec = calculatorCatalog.first { it.id == 17 }
+        val result = calculate(spec, mapOf("income" to "500000", "deduction" to "0"))
+        assertEquals("₹0.00", result.lines.first { it.first == "अंदाजित कर (४% उपकरासह)" }.second)
+    }
+
+    @Test fun oldVsNewComparisonReportsLowerTaxRegime() {
+        val spec = calculatorCatalog.first { it.id == 11 }
+        val result = calculate(spec, mapOf("income" to "1000000", "oldDed" to "150000", "newDed" to "75000"))
+        assertTrue(result.lines.any { it.first == "कमी कर असलेली पद्धत" })
+    }
+
+    @Test fun calculationHistoryRoundTripsMultipleEntries() {
+        val entries = listOf("पहिला निकाल", "दुसरा निकाल", "तिसरा निकाल")
+        assertEquals(entries, CalculationHistory.decode(CalculationHistory.encode(entries)))
+    }
+
+    @Test fun calculationHistoryReadsLegacySeparator() {
+        val legacy = "पहिला निकाल\\n<<<ENTRY>>>\\nदुसरा निकाल"
+        assertEquals(listOf("पहिला निकाल", "दुसरा निकाल"), CalculationHistory.decode(legacy))
+    }
+
+    @Test fun newRegimeMarginalReliefContinuesImmediatelyAboveTwelvePointSevenLakh() {
+        val spec = calculatorCatalog.first { it.id == 18 }
+        val result = calculate(spec, mapOf("income" to "1270001", "deduction" to "0"))
+        assertEquals("₹72,801.04", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+    }
+
+    @Test fun upsLumpSumCountsOnlyCompletedHalfYears() {
+        val spec = calculatorCatalog.first { it.id == 8 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30.25"))
+        assertEquals("60", result.lines.first { it.first == "पूर्ण सहामाही सेवा कालखंड" }.second)
+        assertEquals("₹4,89,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+    }
+
+}

@@ -1,0 +1,21 @@
+package `in`.bmcsalary.calculator.cals
+
+import `in`.bmcsalary.calculator.CalcResult
+import `in`.bmcsalary.calculator.CalculatorSpec
+
+/** TA आणि CEA पात्रतेचा वेबसाइटवरील स्थिर दरांनुसार अंदाज. */
+object TaAndCeaCalculator {
+    const val calculatorId = 9
+    fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
+        val basic = values.requiredDouble("basic")
+        require(basic >= 0) { "मूळ वेतन ऋण असू शकत नाही." }
+        val ta = if (basic < 24200.0) 1000.0 else 2700.0
+        val cea = 13500.0
+        fun money(v: Double) = "₹%,.2f".format(v)
+        return CalcResult(spec.name, listOf(
+            "प्रवास भत्ता (TA)" to money(ta),
+            "बाल शिक्षण भत्ता (CEA)" to money(cea),
+            "एकूण" to money(ta + cea)
+        ))
+    }
+}
