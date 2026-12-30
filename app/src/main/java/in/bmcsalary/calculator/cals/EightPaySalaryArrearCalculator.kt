@@ -31,7 +31,6 @@ object EightPaySalaryArrearCalculator {
     }
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         val factor = values.optionalDouble("fitment", 2.57)
         val roundingUnit = 100.0
