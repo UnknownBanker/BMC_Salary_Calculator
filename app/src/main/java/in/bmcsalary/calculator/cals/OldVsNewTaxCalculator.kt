@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object OldVsNewTaxCalculator {
     const val calculatorId = 11
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val income = values.requiredDouble("income")
         val oldDeduction = values.requiredDouble("oldDed")
         val newDeduction = values.requiredDouble("newDed")
