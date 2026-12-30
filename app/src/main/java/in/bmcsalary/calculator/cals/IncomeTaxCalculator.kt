@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object IncomeTaxCalculator {
     const val calculatorId = 17
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val income = values.requiredDouble("income")
         val deductions = values.requiredDouble("deduction")
         require(income >= 0 && deductions >= 0) { "उत्पन्न आणि वजावट ऋण असू शकत नाही." }
