@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** वेबसाइटवरील ४% अनुदान गणना मॉडेल. */
 object FourPercentSubsidyCalculator {
-    const val calculatorId = 19
+    const val calculatorId = 16
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val interestPaid = values.requiredDouble("interestPaid")
