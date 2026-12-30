@@ -10,7 +10,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
     CalculatorSpec(2,"BMC Salary Calculator with 63% DA","Salary","६३% महागाई भत्त्यासह वेतन",f("basic" to "मूळ वेतन","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(3,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","rate" to "वाढ (%)")),
-    CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
+    CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
     CalculatorSpec(6,"7th CPC LTA Calculator","Allowance","मूळ वेतनानुसार बीएमसी एलटीए रक्कम",f("basic" to "मूळ वेतन")),
     CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
