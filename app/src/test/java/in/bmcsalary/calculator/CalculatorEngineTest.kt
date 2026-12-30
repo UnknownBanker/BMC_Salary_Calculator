@@ -166,8 +166,18 @@ class CalculatorEngineTest {
         assertEquals("₹73,350.00", result.lines.first { it.first == "एकूण रोखीकरण" }.second)
     }
 
+    @Test fun retirementDateCalculatorUsesRetirementModuleIdAndFirstDayRule() {
+        val spec = calculatorCatalog.first { it.id == 4 }
+        assertEquals(RetirementDateCalculator.calculatorId, spec.id)
+        val firstDay = calculate(spec, mapOf("date" to "01/01/1968"))
+        assertEquals("01/01/2026", firstDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        val otherDay = calculate(spec, mapOf("date" to "15/01/1968"))
+        assertEquals("01/02/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+    }
+
     @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
         val spec = calculatorCatalog.first { it.id == 7 }
+        assertEquals(RetirementBenefit2026Calculator.calculatorId, spec.id)
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30", "elDays" to "30", "commutationFactor" to "8.194"))
         assertEquals("₹25,000.00", result.lines.first { it.first == "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" }.second)
         assertEquals("₹40,750.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
