@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object HplElEncashmentCalculator {
     const val calculatorId = 13
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = v.requiredDouble("basic")
         val daRate = 63.0
         val elDays = v.requiredDouble("elDays")
