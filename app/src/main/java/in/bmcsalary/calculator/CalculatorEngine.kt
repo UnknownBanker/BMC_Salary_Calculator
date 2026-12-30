@@ -13,11 +13,11 @@ val calculatorCatalog = listOf(
     CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (२.१० किंवा २.६४)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
     CalculatorSpec(6,"7th CPC LTA Calculator","Allowance","प्रवास भत्ता पात्रता",f("basic" to "मूळ वेतन","da" to "DA (%)","months" to "पात्र महिन्यांची संख्या","claim" to "दावा रक्कम")),
-    CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)")),
+    CalculatorSpec(7,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(8,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस","commutationFactor" to "कम्युटेशन फॅक्टर")),
     CalculatorSpec(9,"7th Pay Arrear Calculator","Salary","वेतन फरक व थकबाकी",f("bp7j16" to "जानेवारी २०१६ ७वा मूळ वेतन","bp6j16" to "जानेवारी २०१६ ६वा मूळ वेतन","grpJ16" to "जानेवारी २०१६ ग्रेड पे","bp7j16b" to "जुलै २०१६ ७वा मूळ वेतन","bp6j16b" to "जुलै २०१६ ६वा मूळ वेतन","grpJ16b" to "जुलै २०१६ ग्रेड पे","bp7j17" to "जुलै २०१७ ७वा मूळ वेतन","bp6j17" to "जुलै २०१७ ६वा मूळ वेतन","grpJ17" to "जुलै २०१७ ग्रेड पे","bp7j18" to "जुलै २०१८ ७वा मूळ वेतन","bp6j18" to "जुलै २०१८ ६वा मूळ वेतन","grpJ18" to "जुलै २०१८ ग्रेड पे")),
     CalculatorSpec(10,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","years" to "एकूण सेवा वर्षे")),
-    CalculatorSpec(11,"BMC Teacher Salary Calculator","Salary","शिक्षक वेतन गणना",f("basic" to "मूळ वेतन","da" to "DA (%)")),
+    CalculatorSpec(11,"BMC Teacher Salary Calculator","Salary","शिक्षक वेतन गणना",f("basic" to "मूळ वेतन","da" to "DA (%)","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(12,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन")),
     CalculatorSpec(13,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन")),
     CalculatorSpec(14,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट")),
@@ -26,7 +26,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(17,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (DD/MM/YYYY)","asOf" to "ज्या दिनांकापर्यंत वय काढायचे (DD/MM/YYYY, ऐच्छिक)")),
     CalculatorSpec(18,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
     CalculatorSpec(19,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("interestPaid" to "वर्षभरात भरलेले एकूण व्याज","rate" to "बँकेचा व्याजदर (%)")),
-    CalculatorSpec(20,"BMC ANM Staff Nurse Salary","Salary","ANM / Staff Nurse वेतन",f("da" to "DA (%)")),
+    CalculatorSpec(20,"BMC ANM Staff Nurse Salary","Salary","ANM / Staff Nurse वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(21,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट")),
     CalculatorSpec(22,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट"))
 )
