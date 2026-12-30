@@ -25,9 +25,9 @@ object EightPaySalaryArrearCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
-        val factor = values.optionalDouble("fitment", 2.10)
+        val factor = values.optionalDouble("fitment", 2.57)
         val roundingUnit = values.optionalDouble("rounding", 100.0)
-        require(basic > 0.0 && factor in listOf(2.10, 2.64) && roundingUnit in listOf(1.0, 100.0)) {
+        require(basic > 0.0 && factor in listOf(1.83, 2.28, 2.57, 2.86, 3.833) && roundingUnit in listOf(1.0, 100.0)) {
             "इनपुट तपासा."
         }
         fun roundBasic(value: Double) = if (roundingUnit == 100.0) round(value / 100.0) * 100.0 else value
@@ -52,7 +52,7 @@ object EightPaySalaryArrearCalculator {
             "जानेवारी २०२६ मासिक एकूण फरक" to money(first.monthlyDifference),
             "जानेवारी २०२६ सहा महिन्यांचा फरक" to money(first.sixMonthArrear),
             "३६ महिन्यांची एकूण अंदाजित थकबाकी" to money(totalArrear),
-            "फिटमेंट गुणक" to "%.2f".format(java.util.Locale.US, factor),
+            "फिटमेंट गुणक" to if (factor == 3.833) "%.3f".format(java.util.Locale.US, factor) else "%.2f".format(java.util.Locale.US, factor),
             "मूळ वेतन वाढ राउंडिंग" to if (roundingUnit == 100.0) "₹१००" else "अचूक"
         )
         rows.forEachIndexed { index, row ->
