@@ -81,8 +81,10 @@ class CalculatorEngineTest {
         assertEquals("42000", bmcDefaults["basic"])
         assertEquals("2700", bmcDefaults["ta"])
         assertEquals("230", bmcDefaults["wa"])
+        val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 3 })
+        assertEquals("63", incrementDefaults["da"])
+        assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 3 }.fields.map { it.key })
         assertTrue(calculatorCatalog.first { it.id == 7 }.fields.none { it.key == "da" })
-        assertTrue(calculatorCatalog.all { spec -> spec.fields.none { it.key == "da" } })
     }
 
     @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
@@ -94,11 +96,25 @@ class CalculatorEngineTest {
         assertTrue(!beforeBirth.isValid())
     }
 
-    @Test fun incrementCalculatorComputesThreePercent() {
-        val spec=calculatorCatalog.first { it.id==3 }
-        val result=calculate(spec,mapOf("basic" to "50000","rate" to "3"))
-        assertEquals("₹1,500.00",result.lines.first { it.first == "वाढीची रक्कम" }.second)
-        assertEquals("₹51,500.00",result.lines.first { it.first == "वाढीनंतरचे मूळ वेतन" }.second)
+    @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDaPrefilledAt63Percent() {
+        val spec = calculatorCatalog.first { it.id == 3 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "60"))
+        assertEquals("₹51,500.00", result.lines.first { it.first == "नवीन मूळ वेतन" }.second)
+        assertEquals("₹30,000.00", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹30,900.00", result.lines.first { it.first == "DA — नवीन" }.second)
+        assertEquals("₹15,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹15,450.00", result.lines.first { it.first == "HRA (३०%) — नवीन" }.second)
+        assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
+        assertEquals("₹97,700.00", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
+        assertEquals("₹1,00,550.00", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹2,850.00", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
+
+        val defaultDa = calculate(spec, mapOf("basic" to "50000"))
+        assertEquals("63%", defaultDa.lines.first { it.first == "DA दर" }.second)
+        assertEquals("₹1,02,095.00", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "50000", "da" to "101"))
+        }
     }
 
     @Test fun invalidDateProducesHelpfulMessage() {
