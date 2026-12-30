@@ -11,6 +11,32 @@ class CalculatorEngineTest {
         assertEquals((1..18).toList(), calculatorCatalog.map { it.id }.sorted())
     }
 
+    @Test fun everyCalculatorCatalogIdMatchesItsDedicatedModule() {
+        assertEquals(
+            calculatorCatalog.map { it.id },
+            listOf(
+                `in`.bmcsalary.calculator.cals.EightPaySalaryArrearCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.IncrementCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.EightPaySalaryCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RetirementDateCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.SeventhCpcLtaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.SeventhCpcSalaryCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.UpsLumpsumCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.TaAndCeaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.BmcPensionersDaCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.OldVsNewTaxCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.DaWithCommutationCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.HplElEncashmentCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.AgeCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.UdtDeductionCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculatorId
+            )
+        )
+    }
+
     @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
         val spec = calculatorCatalog.first { it.id == 1 }
         val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.57", "rounding" to "100"))
@@ -190,6 +216,7 @@ class CalculatorEngineTest {
         assertEquals(listOf("basic", "fitment"), spec.fields.map { it.key })
         val result = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57"))
         assertEquals("₹1,28,500.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        assertEquals("₹१००", result.lines.first { it.first == "मूळ वेतन राउंडिंग" }.second)
         val legacyRoundingValue = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57", "rounding" to "1"))
         assertEquals("₹1,28,500.00", legacyRoundingValue.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
         assertTrue(result.lines.last().second.contains("अधिकृत"))
