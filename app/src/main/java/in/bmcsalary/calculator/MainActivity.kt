@@ -224,11 +224,11 @@ private fun HomeScreen(
         (category == "सर्व" || original.category == category) && (shown.name.contains(query, true) || shown.description.contains(query, true))
     }.let { items ->
         if (category == "Salary" && query.isBlank()) {
-            val salaryOrder = listOf(7, 18, 3, 4, 1)
+            val salaryOrder = listOf(6, 15, 2, 3, 1)
             items.sortedBy { salaryOrder.indexOf(it.id).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         } else items
     }
-    val popular = listOf(7, 8, 14).mapNotNull { id -> calculatorCatalog.find { it.id == id } }
+    val popular = listOf(6, 7, 11).mapNotNull { id -> calculatorCatalog.find { it.id == id } }
 
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
@@ -420,7 +420,7 @@ private fun CalculatorScreen(
         mutableStateMapOf<String, String>().apply {
             spec.fields.forEach {
                 put(it.key, if (it.key == "fitment") "2.57"
-                else if (it.key == "rate" && spec.id == 3) "3"
+                else if (it.key == "rate" && spec.id == 15) "3"
                 else if (it.key == "retAge") "58"
                 else if (it.key == "date" || it.key == "asOf") ""
                 else "")
@@ -450,7 +450,7 @@ private fun CalculatorScreen(
                         value = values[field.key] ?: "", onValueChange = { values[field.key] = it },
                         label = { Text(field.label) },
                         placeholder = { Text(if (language == "en") {
-                            if (spec.id == 5 && field.key == "date") "e.g. 15/06/1985" else if (spec.id == 17 && (field.key == "date" || field.key == "asOf")) "e.g. 25/12/1990" else if (field.key == "date" || field.key == "asOf") "e.g. 1985-06-15" else field.hint
+                            if (spec.id == 4 && field.key == "date") "e.g. 15/06/1985" else if (spec.id == 14 && (field.key == "date" || field.key == "asOf")) "e.g. 25/12/1990" else if (field.key == "date" || field.key == "asOf") "e.g. 1985-06-15" else field.hint
                         } else {
                             if (spec.id == 5 && field.key == "date") "उदा. 15/06/1985" else if (spec.id == 17 && (field.key == "date" || field.key == "asOf")) "उदा. 25/12/1990" else if (field.key == "date" || field.key == "asOf") "उदा. 1985-06-15" else field.hint
                         }) },
