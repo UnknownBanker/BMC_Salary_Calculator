@@ -4,6 +4,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import `in`.bmcsalary.calculator.cals.IncrementCalculator
+import `in`.bmcsalary.calculator.cals.RetirementDateCalculator
+import `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator
 
 class CalculatorEngineTest {
     @Test fun catalogContainsEighteenCalculatorsWithSequentialIds() {
