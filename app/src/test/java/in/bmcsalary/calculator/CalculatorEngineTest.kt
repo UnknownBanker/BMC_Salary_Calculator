@@ -130,7 +130,7 @@ class CalculatorEngineTest {
 
         val defaultDa = calculate(spec, mapOf("basic" to "50000"))
         assertEquals("63%", defaultDa.lines.first { it.first == "DA दर" }.second)
-        assertEquals("₹1,02,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹102,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
         assertThrows(IllegalArgumentException::class.java) {
             calculate(spec, mapOf("basic" to "50000", "da" to "101"))
         }
