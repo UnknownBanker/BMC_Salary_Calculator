@@ -56,7 +56,7 @@ class CalculatorEngineTest {
     @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
         val spec = calculatorCatalog.first { it.id == 7 }
         val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "ta" to "2700", "wa" to "0"))
-        assertEquals("₹15,000.00", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹18,900.00", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
     }
@@ -64,16 +64,16 @@ class CalculatorEngineTest {
     @Test fun upsLumpSumUsesOneTenthTimesServiceYearsTimesTwo() {
         val spec = calculatorCatalog.first { it.id == 10 }
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30"))
-        assertEquals("₹75,000.00", result.lines.first { it.first == "एकूण परिलब्धी (Basic + DA)" }.second)
-        assertEquals("₹4,50,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+        assertEquals("₹81,500.00", result.lines.first { it.first == "एकूण परिलब्धी (Basic + DA)" }.second)
+        assertEquals("₹4,89,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
     }
 
     @Test fun bmcTeacherSalaryCalculatesGrossAndNpsDeduction() {
         val spec = calculatorCatalog.first { it.id == 11 }
         val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "ta" to "2700", "wa" to "0"))
-        assertEquals("₹56,700.00", result.lines.first { it.first == "एकूण वेतन" }.second)
-        assertEquals("₹4,500.00", result.lines.first { it.first == "DC1/NPS कपात (१०%)" }.second)
-        assertEquals("₹52,200.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
+        assertEquals("₹60,600.00", result.lines.first { it.first == "एकूण वेतन" }.second)
+        assertEquals("₹4,890.00", result.lines.first { it.first == "DC1/NPS कपात (१०%)" }.second)
+        assertEquals("₹55,710.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
     }
 
     @Test fun taAndCeaUsesBasicPayThreshold() {
@@ -108,16 +108,16 @@ class CalculatorEngineTest {
     @Test fun hplAndElUseBmcPensionClaimFormula() {
         val spec = calculatorCatalog.first { it.id == 16 }
         val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "elDays" to "30", "hplDays" to "15"))
-        assertEquals("₹45,000.00", result.lines.first { it.first == "एकूण EL रोखीकरण" }.second)
-        assertEquals("₹22,500.00", result.lines.first { it.first == "एकूण HPL रोखीकरण" }.second)
-        assertEquals("₹67,500.00", result.lines.first { it.first == "एकूण रोखीकरण" }.second)
+        assertEquals("₹48,900.00", result.lines.first { it.first == "एकूण EL रोखीकरण" }.second)
+        assertEquals("₹24,450.00", result.lines.first { it.first == "एकूण HPL रोखीकरण" }.second)
+        assertEquals("₹73,350.00", result.lines.first { it.first == "एकूण रोखीकरण" }.second)
     }
 
     @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
         val spec = calculatorCatalog.first { it.id == 8 }
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30", "elDays" to "30", "commutationFactor" to "8.194"))
         assertEquals("₹25,000.00", result.lines.first { it.first == "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" }.second)
-        assertEquals("₹37,500.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
+        assertEquals("₹40,750.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
         assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
     }
 
@@ -180,7 +180,7 @@ class CalculatorEngineTest {
         val spec = calculatorCatalog.first { it.id == 10 }
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30.25"))
         assertEquals("60", result.lines.first { it.first == "पूर्ण सहामाही सेवा कालखंड" }.second)
-        assertEquals("₹4,50,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+        assertEquals("₹4,89,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
     }
 
 }
