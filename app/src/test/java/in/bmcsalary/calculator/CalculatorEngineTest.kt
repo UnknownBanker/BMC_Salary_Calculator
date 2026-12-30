@@ -22,6 +22,21 @@ class CalculatorEngineTest {
     }
 
 
+
+    @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
+        val spec = calculatorCatalog.first { it.id == 1 }
+        val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.10", "rounding" to "100"))
+        assertEquals("₹37,800.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
+        assertEquals("₹9,000.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
+        assertEquals("₹54,000.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
+        assertEquals("₹3,91,803.60", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
+        assertTrue(result.lines.any { it.first.startsWith("कालखंड 6") })
+        assertTrue(result.lines.any { it.first == "गृहीतके" })
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "18000", "fitment" to "2.30", "rounding" to "100"))
+        }
+    }
+
     @Test fun bmcLtaUsesOfficialBasicPaySlabsWithoutDurationOrClaimInputs() {
         val spec = calculatorCatalog.first { it.id == 6 }
         assertEquals(listOf("basic"), spec.fields.map { it.key })
