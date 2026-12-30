@@ -8,8 +8,8 @@ object DaWithCommutationCalculator {
     const val calculatorId = 15
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val pension = v["pension"]?.toDoubleOrNull() ?: 0.0
-        val commutedFlag = v["commuted"]?.toDoubleOrNull() ?: 0.0
+        val pension = v.requiredDouble("pension")
+        val commutedFlag = v.requiredDouble("commuted")
         require(pension >= 0 && commutedFlag in 0.0..1.0) { "निवृत्तीवेतन किंवा कम्युटेशन पर्याय तपासा." }
         val da53 = pension * .53
         val da55 = pension * .55
