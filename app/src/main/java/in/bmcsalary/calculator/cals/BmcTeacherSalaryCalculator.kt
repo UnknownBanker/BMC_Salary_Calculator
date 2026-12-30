@@ -9,8 +9,8 @@ object BmcTeacherSalaryCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
-        val daRate = values.requiredDouble("da")
-        require(basic >= 0 && daRate in 0.0..200.0) { "मूळ वेतन किंवा DA दर तपासा." }
+        val daRate = 63.0
+        require(basic >= 0) { "मूळ वेतन तपासा." }
         val da = basic * daRate / 100.0
         val hra = basic * 0.30
         val ta = values.requiredDouble("ta")
