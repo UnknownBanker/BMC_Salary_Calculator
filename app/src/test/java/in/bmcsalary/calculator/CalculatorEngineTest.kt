@@ -21,6 +21,28 @@ class CalculatorEngineTest {
         assertEquals("₹1,200.00",result.lines.first { it.first=="४ महिन्यांची थकबाकी" }.second)
     }
 
+
+    @Test fun bmcLtaUsesOfficialBasicPaySlabsWithoutDurationOrClaimInputs() {
+        val spec = calculatorCatalog.first { it.id == 6 }
+        assertEquals(listOf("basic"), spec.fields.map { it.key })
+        val cases = listOf(
+            "27200" to "₹7,875.00",
+            "27201" to "₹9,000.00",
+            "39100" to "₹9,000.00",
+            "39101" to "₹10,125.00",
+            "42701" to "₹13,500.00",
+            "50401" to "₹14,625.00",
+            "59601" to "₹15,750.00"
+        )
+        cases.forEach { (basic, expected) ->
+            val result = calculate(spec, mapOf("basic" to basic))
+            assertEquals(expected, result.lines.first { it.first == "LTA रक्कम" }.second)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to ""))
+        }
+    }
+
     @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
         val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
         val bmcDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
