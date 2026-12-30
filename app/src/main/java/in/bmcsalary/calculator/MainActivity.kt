@@ -88,6 +88,7 @@ private fun SalaryCalculatorApp(
     val clipboard = LocalClipboardManager.current
     var selected by remember { mutableStateOf<CalculatorSpec?>(null) }
     var tab by remember { mutableIntStateOf(0) }
+    var previousTab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("सर्व") }
     var result by remember { mutableStateOf<CalcResult?>(null) }
@@ -96,7 +97,14 @@ private fun SalaryCalculatorApp(
         mutableStateOf(CalculationHistory.decode(historyPreferences.getString("items", "").orEmpty()))
     }
     val mr = language == "mr"
-    BackHandler(selected != null) { selected = null; result = null }
+    BackHandler(selected != null || tab == 2) {
+        if (selected != null) {
+            selected = null
+            result = null
+        } else {
+            tab = previousTab
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -137,7 +145,7 @@ private fun SalaryCalculatorApp(
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 2.dp) {
                 NavigationBarItem(selected = tab == 0 && selected == null, onClick = { tab = 0; selected = null }, icon = { Icon(Icons.Rounded.Calculate, null) }, label = { Text(if (mr) "कॅल्क्युलेटर" else "Calculators") })
                 NavigationBarItem(selected = tab == 1 && selected == null, onClick = { tab = 1; selected = null }, icon = { Icon(Icons.Rounded.History, null) }, label = { Text(if (mr) "इतिहास" else "History") })
-                NavigationBarItem(selected = tab == 2 && selected == null, onClick = { tab = 2; selected = null }, icon = { Icon(Icons.Rounded.MoreHoriz, null) }, label = { Text(if (mr) "अधिक" else "More") })
+                NavigationBarItem(selected = tab == 2 && selected == null, onClick = { if (tab != 2) previousTab = tab; tab = 2; selected = null }, icon = { Icon(Icons.Rounded.MoreHoriz, null) }, label = { Text(if (mr) "अधिक" else "More") })
             }
         }
     ) { padding ->
