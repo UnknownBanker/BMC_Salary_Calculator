@@ -8,7 +8,6 @@ object SeventhCpcLtaCalculator {
     const val calculatorId = 5
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         require(basic >= 0.0) { "मूळ वेतन ऋण असू शकत नाही." }
 
