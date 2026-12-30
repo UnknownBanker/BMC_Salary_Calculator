@@ -6,7 +6,7 @@ import kotlin.math.round
 
 /** ८वा वेतन आयोग: वापरकर्त्याने दिलेल्या fitment factor वर आधारित केवळ अंदाज. */
 object EightPaySalaryCalculator {
-    const val calculatorId = 4
+    const val calculatorId = 3
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
