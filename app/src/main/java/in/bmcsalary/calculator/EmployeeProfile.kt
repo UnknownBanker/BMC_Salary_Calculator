@@ -42,7 +42,7 @@ data class EmployeeProfile(
                 "basic" -> result[field.key] = basic
                 "ta" -> result[field.key] = ta
                 "wa" -> result[field.key] = if (washingAllowanceApplicable) "230" else "0"
-                "da" -> if (spec.id == 3) result[field.key] = "63"
+                "da" -> if (spec.id == 3 || spec.id == 7) result[field.key] = "63"
                 "date" -> if (spec.id == 5 || spec.id == 17) result[field.key] = dateOfBirth
                 "years" -> {
                     val start = parseProfileDate(appointmentDate)
