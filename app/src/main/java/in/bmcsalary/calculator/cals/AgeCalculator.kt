@@ -12,7 +12,7 @@ import java.util.Locale
 /** DD/MM/YYYY स्वरूपातील दोन तारखांमधील पूर्ण वय. */
 private val ageDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT).withResolverStyle(ResolverStyle.STRICT)
 object AgeCalculator {
-    const val calculatorId = 17
+    const val calculatorId = 14
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         return try {
