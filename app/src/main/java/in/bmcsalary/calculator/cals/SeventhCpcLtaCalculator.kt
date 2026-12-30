@@ -3,27 +3,28 @@ package `in`.bmcsalary.calculator.cals
 import `in`.bmcsalary.calculator.CalcResult
 import `in`.bmcsalary.calculator.CalculatorSpec
 
-/** LTA input-based worksheet. Official BMC entitlement formula still requires circular validation. */
+/** BMC 7th CPC LTA amount based on the official calculator's Basic Pay slabs. */
 object SeventhCpcLtaCalculator {
     const val calculatorId = 6
+
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
-        val daRate = 63.0
-        val months = values.requiredDouble("months")
-        val claim = values.requiredDouble("claim")
-        require(basic >= 0 && months in 0.0..12.0 && claim >= 0) { "इनपुट तपासा." }
-        val da = basic * daRate / 100.0
-        val monthlyPayBasis = basic + da
-        val referenceBasis = monthlyPayBasis * months
-        fun money(x: Double) = "₹%,.2f".format(x)
+        require(basic >= 0.0) { "मूळ वेतन ऋण असू शकत नाही." }
+
+        val ltaAmount = when {
+            basic <= 27200.0 -> 7875.0
+            basic <= 39100.0 -> 9000.0
+            basic <= 42700.0 -> 10125.0
+            basic <= 50400.0 -> 13500.0
+            basic <= 59600.0 -> 14625.0
+            else -> 15750.0
+        }
+        fun money(value: Double) = "₹%,.2f".format(value)
+
         return CalcResult(spec.name, listOf(
             "मूळ वेतन" to money(basic),
-            "DA रक्कम" to money(da),
-            "Basic + DA मासिक आधार" to money(monthlyPayBasis),
-            "निवडलेल्या महिन्यांचा संदर्भ आधार" to money(referenceBasis),
-            "नोंदवलेली LTA दावा रक्कम" to money(claim),
-            "टीप" to "हा केवळ इनपुट-आधारित संदर्भ आहे. अधिकृत BMC LTA entitlement/ceiling सूत्र उपलब्ध परिपत्रकातून पडताळल्याशिवाय देय रक्कम समजू नये."
+            "LTA रक्कम" to money(ltaAmount)
         ))
     }
 }
