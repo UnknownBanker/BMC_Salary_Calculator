@@ -6,7 +6,7 @@ import kotlin.math.floor
 
 /** UPS एकरकमी लाभ: emoluments × 1/10 × सेवा वर्षे × 2. */
 object UpsLumpsumCalculator {
-    const val calculatorId = 10
+    const val calculatorId = 8
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
