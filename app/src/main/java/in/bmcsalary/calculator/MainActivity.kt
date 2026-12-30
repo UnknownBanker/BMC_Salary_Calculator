@@ -69,7 +69,8 @@ class MainActivity : ComponentActivity() {
                 SalaryCalculatorApp(
                     language, themeMode,
                     { language = it; prefs.edit().putString("language", it).apply() },
-                    { themeMode = it; prefs.edit().putString("theme", it).apply() }
+                    { themeMode = it; prefs.edit().putString("theme", it).apply() },
+                    profilePreferences = getSharedPreferences("employee_profile", MODE_PRIVATE)
                 )
             }
         }
@@ -82,7 +83,8 @@ private fun SalaryCalculatorApp(
     language: String,
     themeMode: String,
     onLanguageChange: (String) -> Unit,
-    onThemeChange: (String) -> Unit
+    onThemeChange: (String) -> Unit,
+    profilePreferences: android.content.SharedPreferences
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
@@ -97,6 +99,8 @@ private fun SalaryCalculatorApp(
         mutableStateOf(CalculationHistory.decode(historyPreferences.getString("items", "").orEmpty()))
     }
     val mr = language == "mr"
+    var employeeProfile by remember { mutableStateOf(loadEmployeeProfile(profilePreferences)) }
+    var showProfileDialog by remember { mutableStateOf(!profilePreferences.getBoolean("employee_profile_saved", false)) }
     BackHandler(selected != null || tab == 2) {
         if (selected != null) {
             selected = null
@@ -153,6 +157,7 @@ private fun SalaryCalculatorApp(
             selected != null -> {
                 CalculatorScreen(
                     spec = localizedCalculatorSpec(selected!!, language), language = language, result = result,
+                    profile = employeeProfile,
                     onCalculate = { values ->
                         val attempt = runCatching { calculate(selected!!, values) }
                         val rawResult = attempt.getOrElse { error -> CalcResult(selected!!.name, listOf("सूचना" to (error.message ?: "इनपुट तपासा."))) }
@@ -174,9 +179,22 @@ private fun SalaryCalculatorApp(
                 )
             }
             tab == 0 -> HomeScreen(language, query, { query = it }, category, { category = it }, { selected = it; result = null }, Modifier.padding(padding))
-            tab == 2 -> MoreSettingsScreen(language, themeMode, onLanguageChange, onThemeChange, Modifier.padding(padding))
+            tab == 2 -> MoreSettingsScreen(language, themeMode, onLanguageChange, onThemeChange, employeeProfile, { showProfileDialog = true }, Modifier.padding(padding))
             else -> HistoryScreen(history, language, Modifier.padding(padding))
         }
+    }
+    if (showProfileDialog) {
+        EmployeeProfileDialog(
+            initial = employeeProfile,
+            language = language,
+            firstRun = !profilePreferences.getBoolean("employee_profile_saved", false),
+            onSave = { updated ->
+                saveEmployeeProfile(profilePreferences, updated)
+                employeeProfile = updated
+                showProfileDialog = false
+            },
+            onDismiss = { showProfileDialog = false }
+        )
     }
 }
 
@@ -342,24 +360,21 @@ private fun HistoryScreen(history: List<String>, language: String, modifier: Mod
 @Composable
 private fun CalculatorScreen(
     spec: CalculatorSpec, language: String, result: CalcResult?,
+    profile: EmployeeProfile,
     onCalculate: (Map<String, String>) -> Unit, onCopy: () -> Unit, onShare: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val mr = language == "mr"
-    val values = remember(spec.id) {
+    val values = remember(spec.id, profile) {
         mutableStateMapOf<String, String>().apply {
             spec.fields.forEach {
                 put(it.key, if (it.key == "fitment") "2.10"
-                else if (it.key == "basic" && spec.id == 11) "29200"
-                else if (it.key == "da" && spec.id == 10) "60"
-                else if (it.key == "da" && spec.id == 20) "53"
-                else if (it.key == "da" && spec.id == 2) "63"
-                else if (it.key == "da" && spec.id == 13) "53"
                 else if (it.key == "rate" && spec.id == 3) "3"
                 else if (it.key == "retAge") "58"
                 else if (it.key == "date" || it.key == "asOf") ""
                 else "")
             }
+            putAll(profile.calculatorDefaults(spec))
         }
     }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
