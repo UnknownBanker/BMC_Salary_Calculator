@@ -24,8 +24,9 @@ internal object TaxCalculatorSupport {
         val afterRebate = if (newRegime) {
             when {
                 income <= 1200000.0 -> 0.0
-                income <= 1270000.0 -> (income - 1200000.0).coerceAtMost(baseTax)
-                else -> baseTax
+                // Marginal relief caps tax (before cess) at income above ₹12 lakh.
+                // The cap is applied continuously, not stopped at a hard-coded ₹12.70 lakh.
+                else -> (income - 1200000.0).coerceAtMost(baseTax)
             }
         } else if (income <= 500000.0) {
             (baseTax - 12500.0).coerceAtLeast(0.0)
