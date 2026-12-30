@@ -386,9 +386,9 @@ private fun CalculatorScreen(
                         value = values[field.key] ?: "", onValueChange = { values[field.key] = it },
                         label = { Text(field.label) },
                         placeholder = { Text(if (language == "en") {
-                            if (spec.id == 5 && field.key == "date") "e.g. 15/06/1985" else if (field.key == "date" || field.key == "asOf") "e.g. 1985-06-15" else field.hint
+                            if (spec.id == 5 && field.key == "date") "e.g. 15/06/1985" else if (spec.id == 17 && (field.key == "date" || field.key == "asOf")) "e.g. 25/12/1990" else if (field.key == "date" || field.key == "asOf") "e.g. 1985-06-15" else field.hint
                         } else {
-                            if (spec.id == 5 && field.key == "date") "उदा. 15/06/1985" else if (field.key == "date" || field.key == "asOf") "उदा. 1985-06-15" else field.hint
+                            if (spec.id == 5 && field.key == "date") "उदा. 15/06/1985" else if (spec.id == 17 && (field.key == "date" || field.key == "asOf")) "उदा. 25/12/1990" else if (field.key == "date" || field.key == "asOf") "उदा. 1985-06-15" else field.hint
                         }) },
                         modifier = Modifier.fillMaxWidth(),
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (field.key == "date" || field.key == "asOf") KeyboardType.Text else KeyboardType.Decimal),
