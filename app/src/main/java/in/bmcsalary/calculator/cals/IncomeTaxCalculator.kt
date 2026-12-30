@@ -8,8 +8,8 @@ object IncomeTaxCalculator {
     const val calculatorId = 21
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val income = values["income"]?.toDoubleOrNull() ?: 0.0
-        val deductions = values["deduction"]?.toDoubleOrNull() ?: 0.0
+        val income = values.requiredDouble("income")
+        val deductions = values.requiredDouble("deduction")
         require(income >= 0 && deductions >= 0) { "उत्पन्न आणि वजावट ऋण असू शकत नाही." }
         val taxable = TaxCalculatorSupport.taxable(income, deductions)
         val tax = TaxCalculatorSupport.tax(taxable, newRegime = false)
