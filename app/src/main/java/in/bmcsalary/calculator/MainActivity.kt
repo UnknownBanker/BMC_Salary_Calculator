@@ -31,6 +31,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import `in`.bmcsalary.calculator.ui.theme.AppTheme
+import java.time.LocalDate
+import java.time.Period
+import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
 
 private val AccentBlue = Color(0xFF356AE6)
 private val SoftBlue = Color(0xFFEAF0FF)
@@ -178,7 +182,7 @@ private fun SalaryCalculatorApp(
                     modifier = Modifier.padding(padding)
                 )
             }
-            tab == 0 -> HomeScreen(language, query, { query = it }, category, { category = it }, { selected = it; result = null }, Modifier.padding(padding))
+            tab == 0 -> HomeScreen(language, query, { query = it }, category, { category = it }, employeeProfile, { showProfileDialog = true }, { selected = it; result = null }, Modifier.padding(padding))
             tab == 2 -> MoreSettingsScreen(language, themeMode, onLanguageChange, onThemeChange, employeeProfile, { showProfileDialog = true }, Modifier.padding(padding))
             else -> HistoryScreen(history, language, Modifier.padding(padding))
         }
@@ -202,6 +206,7 @@ private fun SalaryCalculatorApp(
 private fun HomeScreen(
     language: String, query: String, onQueryChange: (String) -> Unit,
     category: String, onCategoryChange: (String) -> Unit,
+    profile: EmployeeProfile, onEditProfile: () -> Unit,
     onSelect: (CalculatorSpec) -> Unit, modifier: Modifier = Modifier
 ) {
     val mr = language == "mr"
@@ -223,7 +228,8 @@ private fun HomeScreen(
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
             Surface(
-                Modifier.fillMaxWidth(),
+                onClick = onEditProfile,
+                modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -231,13 +237,33 @@ private fun HomeScreen(
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-                            Icon(Icons.Rounded.AutoGraph, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(22.dp))
+                            Icon(Icons.Rounded.Badge, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(22.dp))
                         }
                         Spacer(Modifier.width(9.dp))
-                        Text(if (mr) "स्मार्ट वेतन साधने" else "SMART SALARY TOOLS", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        Column(Modifier.weight(1f)) {
+                            Text(if (mr) "कर्मचारी माहिती" else "EMPLOYEE PROFILE", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                            Text(if (mr) "माहिती बदलण्यासाठी टॅप करा" else "Tap to edit profile", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+                        }
+                        Icon(Icons.Rounded.Edit, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(if (mr) "तुमच्या सर्व गणना, एका ठिकाणी." else "All your calculations, in one place.", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    Text(if (mr) "वेतन, कर, भत्ते आणि निवृत्ती लाभ सहज मोजा." else "Calculate salary, tax, allowances and retirement benefits with ease.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    Text(if (mr) profile.marathiName else profile.englishName, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    val dob = homeProfileDate(profile.dateOfBirth)
+                    val age = dob?.let { Period.between(it, LocalDate.now()) }
+                    val retirement = dob?.let { retirementDateForProfile(it) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ProfileInfoCell(if (mr) "जन्मतारीख" else "DATE OF BIRTH", dob?.format(homeDateFormatter) ?: "—", Modifier.weight(1f))
+                        ProfileInfoCell(
+                            if (mr) "सध्याचे वय" else "CURRENT AGE",
+                            age?.let { if (mr) "${it.years} वर्षे ${it.months} महिने" else "${it.years}y ${it.months}m" } ?: "—",
+                            Modifier.weight(1f)
+                        )
+                    }
+                    ProfileInfoCell(
+                        if (mr) "निवृत्ती दिनांक (वय ५८)" else "DATE OF RETIREMENT (AGE 58)",
+                        retirement?.format(homeDateFormatter) ?: "—",
+                        Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
@@ -310,6 +336,26 @@ private fun HomeScreen(
         } else {
             items(filtered, key = { it.id }) { spec -> CalculatorRow(spec, language, onSelect) }
         }
+    }
+}
+
+
+private val homeDateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+private val homeProfileDateParser = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
+private fun homeProfileDate(value: String): LocalDate? =
+    runCatching { LocalDate.parse(value.trim(), homeProfileDateParser) }.getOrNull()
+
+private fun retirementDateForProfile(dob: LocalDate): LocalDate {
+    val birthdayAt58 = dob.plusYears(58)
+    return if (dob.dayOfMonth == 1) birthdayAt58.withDayOfMonth(1).minusDays(1)
+    else birthdayAt58.withDayOfMonth(birthdayAt58.lengthOfMonth())
+}
+
+@Composable
+private fun ProfileInfoCell(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
