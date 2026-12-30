@@ -28,6 +28,7 @@ class CalculatorEngineTest {
         assertEquals("2700", bmcDefaults["ta"])
         assertEquals("230", bmcDefaults["wa"])
         assertTrue(calculatorCatalog.first { it.id == 7 }.fields.none { it.key == "da" })
+        assertTrue(calculatorCatalog.all { spec -> spec.fields.none { it.key == "da" } })
     }
 
     @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
