@@ -45,7 +45,9 @@ class CalculatorEngineTest {
             calculate(arrearsSpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
             calculate(salarySpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
         }
-        assertEquals("3.833", calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "3.833", "rounding" to "100")).lines.first { it.first == "फिटमेंट गुणक" }.second)
+        val ncjcmResult = calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "3.833", "rounding" to "100"))
+        assertEquals("3.833", ncjcmResult.lines.first { it.first == "फिटमेंट गुणक" }.second)
+        assertEquals("NC-JCM प्रस्ताव", ncjcmResult.lines.first { it.first == "फिटमेंट संदर्भ" }.second)
         assertThrows(IllegalArgumentException::class.java) {
             calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "2.10", "rounding" to "100"))
         }
