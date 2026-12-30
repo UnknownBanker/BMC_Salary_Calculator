@@ -8,10 +8,10 @@ object HplElEncashmentCalculator {
     const val calculatorId = 16
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = v["basic"]?.toDoubleOrNull() ?: 0.0
-        val daRate = v["da"]?.toDoubleOrNull() ?: 0.0
-        val elDays = v["elDays"]?.toDoubleOrNull() ?: 0.0
-        val hplDays = v["hplDays"]?.toDoubleOrNull() ?: 0.0
+        val basic = v.requiredDouble("basic")
+        val daRate = v.requiredDouble("da")
+        val elDays = v.requiredDouble("elDays")
+        val hplDays = v.requiredDouble("hplDays")
         require(basic >= 0 && daRate in 0.0..200.0 && elDays in 0.0..300.0 && hplDays in 0.0..600.0) { "वेतन, DA किंवा रजेचे दिवस तपासा." }
         val da = basic * daRate / 100.0
         val elPay = basic / 30.0 * elDays
