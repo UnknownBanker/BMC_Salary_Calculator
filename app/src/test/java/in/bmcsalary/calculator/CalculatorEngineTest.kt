@@ -55,7 +55,7 @@ class CalculatorEngineTest {
 
     @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
         val spec = calculatorCatalog.first { it.id == 7 }
-        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50"))
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "ta" to "2700", "wa" to "0"))
         assertEquals("₹15,000.00", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
@@ -70,7 +70,7 @@ class CalculatorEngineTest {
 
     @Test fun bmcTeacherSalaryCalculatesGrossAndNpsDeduction() {
         val spec = calculatorCatalog.first { it.id == 11 }
-        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50"))
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "ta" to "2700", "wa" to "0"))
         assertEquals("₹56,700.00", result.lines.first { it.first == "एकूण वेतन" }.second)
         assertEquals("₹4,500.00", result.lines.first { it.first == "DC1/NPS कपात (१०%)" }.second)
         assertEquals("₹52,200.00", result.lines.first { it.first == "हातात मिळणारे वेतन" }.second)
@@ -92,7 +92,7 @@ class CalculatorEngineTest {
 
     @Test fun anmSalaryUsesFixedBasicPay() {
         val spec = calculatorCatalog.first { it.id == 20 }
-        val result = calculate(spec, mapOf("da" to "53"))
+        val result = calculate(spec, mapOf("basic" to "25500", "da" to "53", "ta" to "2700", "wa" to "0"))
         assertEquals("₹25,500.00", result.lines.first { it.first == "मूळ वेतन" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
     }
