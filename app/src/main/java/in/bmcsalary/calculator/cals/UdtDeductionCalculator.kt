@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** UDT कपात: वापरकर्त्याने दिलेल्या कपात दरावर आधारित; अधिकृत दर निश्चित नाही. */
 object UdtDeductionCalculator {
-    const val calculatorId = 18
+    const val calculatorId = 15
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = v.requiredDouble("basic")
