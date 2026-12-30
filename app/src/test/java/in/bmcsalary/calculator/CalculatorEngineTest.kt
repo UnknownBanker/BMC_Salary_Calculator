@@ -185,10 +185,13 @@ class CalculatorEngineTest {
     }
 
 
-    @Test fun eighthPaySalaryShowsEstimateAndRounding() {
+    @Test fun eighthPaySalaryHidesRoundingInputAndAlwaysRoundsToHundred() {
         val spec = calculatorCatalog.first { it.id == 3 }
-        val result = calculate(spec, mapOf("basic" to "50000", "fitment" to "2.57", "rounding" to "100"))
+        assertEquals(listOf("basic", "fitment"), spec.fields.map { it.key })
+        val result = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57"))
         assertEquals("₹1,28,500.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        val legacyRoundingValue = calculate(spec, mapOf("basic" to "50001", "fitment" to "2.57", "rounding" to "1"))
+        assertEquals("₹1,28,500.00", legacyRoundingValue.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
         assertTrue(result.lines.last().second.contains("अधिकृत"))
     }
 
