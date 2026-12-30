@@ -38,7 +38,7 @@ private val englishText = mapOf(
 "उत्पन्नकराचा प्राथमिक अंदाज" to "Indicative income tax estimate",
 "नवीन करपद्धतीचा प्राथमिक अंदाज" to "Indicative new tax regime estimate",
 "मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay",
-"फिटमेंट गुणक (२.१० किंवा २.६४)" to "Fitment factor (2.10 or 2.64)",
+"फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)" to "Fitment factor (1.83, 2.28, 2.57, 2.86 or 3.833)",
 "मूळ वेतन राउंडिंग (१०० किंवा १)" to "Basic pay rounding (100 or 1)",
 "प्रवास भत्ता" to "Travel allowance", "धुलाई भत्ता" to "Washing allowance", "वाढ (%)" to "Increment (%)",
 "७वा वेतन आयोग मूळ वेतन" to "7th CPC basic pay",
