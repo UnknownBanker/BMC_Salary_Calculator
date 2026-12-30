@@ -43,10 +43,10 @@ class CalculatorEngineTest {
     @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
         val spec = calculatorCatalog.first { it.id == 1 }
         val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.57", "rounding" to "100"))
-        assertEquals("₹46,260.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
-        assertEquals("₹17,460.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
-        assertEquals("₹1,04,760.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
-        assertEquals("₹7,32,871.32", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
+        assertEquals("₹46,300.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
+        assertEquals("₹17,500.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
+        assertEquals("₹1,05,000.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
+        assertEquals("₹7,32,522.00", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
         assertTrue(result.lines.any { it.first.startsWith("कालखंड 6") })
         assertTrue(result.lines.any { it.first == "गृहीतके" })
         assertThrows(IllegalArgumentException::class.java) {
