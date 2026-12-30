@@ -13,11 +13,31 @@ class CalculatorEngineTest {
 
     @Test fun bmcSixtyThreePercentDaCalculatorComputesDifference() {
         val spec=calculatorCatalog.first { it.id==2 }
-        val result=calculate(spec,mapOf("basic" to "10000","ta" to "500"))
-        assertEquals("₹19,500.00",result.lines.first { it.first=="६०% DA एकूण वेतन" }.second)
-        assertEquals("₹19,800.00",result.lines.first { it.first=="६३% DA एकूण वेतन" }.second)
-        assertEquals("₹300.00",result.lines.first { it.first=="मासिक वाढ" }.second)
+        val result=calculate(spec,mapOf("basic" to "10000","ta" to "500","wa" to "230"))
+        assertEquals("₹19,730.00",result.lines.first { it.first=="६०% DA एकूण वेतन" }.second)
+        assertEquals("₹20,030.00",result.lines.first { it.first=="६३% DA एकूण वेतन" }.second)
+        assertEquals("₹300.00",result.lines.first { it.first=="मासिक वाढ (६०% ते ६३% DA)" }.second)
+        assertEquals("₹230.00",result.lines.first { it.first=="धुलाई भत्ता (WA)" }.second)
         assertEquals("₹1,200.00",result.lines.first { it.first=="४ महिन्यांची थकबाकी" }.second)
+    }
+
+    @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
+        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
+        val bmcDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
+        assertEquals("42000", bmcDefaults["basic"])
+        assertEquals("2700", bmcDefaults["ta"])
+        assertEquals("230", bmcDefaults["wa"])
+        val daDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })
+        assertEquals("63", daDefaults["da"])
+    }
+
+    @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
+        val valid = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", false)
+        assertTrue(valid.isValid())
+        val invalid = valid.copy(dateOfBirth = "31/02/1980")
+        assertTrue(!invalid.isValid())
+        val beforeBirth = valid.copy(appointmentDate = "01/01/1970")
+        assertTrue(!beforeBirth.isValid())
     }
 
     @Test fun incrementCalculatorComputesThreePercent() {
