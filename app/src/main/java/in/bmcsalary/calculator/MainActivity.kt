@@ -2,6 +2,9 @@ package `in`.bmcsalary.calculator
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
+import android.view.View
+import android.view.WindowInsets
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -44,6 +47,25 @@ class MainActivity : ComponentActivity() {
                 "light" -> false
                 "dark" -> true
                 else -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+            SideEffect {
+                // Keep the Android status bar visible and match its icon contrast to the selected theme.
+                window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    window.statusBarColor = android.graphics.Color.TRANSPARENT
+                    window.insetsController?.show(WindowInsets.Type.statusBars())
+                    window.insetsController?.setSystemBarsAppearance(
+                        if (dark) 0 else android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    run {
+                        window.statusBarColor = if (dark) android.graphics.Color.rgb(15, 23, 42)
+                            else android.graphics.Color.rgb(248, 250, 252)
+                        window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    }
+                }
             }
             AppTheme(darkTheme = dark) {
                 SalaryCalculatorApp(
@@ -176,22 +198,27 @@ private fun HomeScreen(
 
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
-            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp), color = InkNavy) {
+            Surface(
+                Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(26.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = CircleShape, color = Color.White.copy(alpha = 0.12f)) {
-                            Icon(Icons.Rounded.AutoGraph, null, tint = Color.White, modifier = Modifier.padding(10.dp).size(22.dp))
+                        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+                            Icon(Icons.Rounded.AutoGraph, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(22.dp))
                         }
                         Spacer(Modifier.width(9.dp))
-                        Text(if (mr) "स्मार्ट वेतन साधने" else "SMART SALARY TOOLS", color = Color(0xFFB9CCFF), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        Text(if (mr) "स्मार्ट वेतन साधने" else "SMART SALARY TOOLS", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
-                    Text(if (mr) "तुमच्या सर्व गणना, एका ठिकाणी." else "All your calculations, in one place.", color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    Text(if (mr) "वेतन, कर, भत्ते आणि निवृत्ती लाभ सहज मोजा." else "Calculate salary, tax, allowances and retirement benefits with ease.", color = Color(0xFFD6E0F5), style = MaterialTheme.typography.bodyMedium)
-                    Surface(shape = RoundedCornerShape(12.dp), color = AccentBlue) {
+                    Text(if (mr) "तुमच्या सर्व गणना, एका ठिकाणी." else "All your calculations, in one place.", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(if (mr) "वेतन, कर, भत्ते आणि निवृत्ती लाभ सहज मोजा." else "Calculate salary, tax, allowances and retirement benefits with ease.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
                         Row(Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.GridView, null, tint = Color.White, modifier = Modifier.size(17.dp))
+                            Icon(Icons.Rounded.GridView, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(17.dp))
                             Spacer(Modifier.width(7.dp))
-                            Text(if (mr) "२२ कॅल्क्युलेटर्स" else "22 calculators", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                            Text(if (mr) "२२ कॅल्क्युलेटर्स" else "22 calculators", color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 }
