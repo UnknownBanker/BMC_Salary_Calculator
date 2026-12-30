@@ -27,8 +27,7 @@ class CalculatorEngineTest {
         assertEquals("42000", bmcDefaults["basic"])
         assertEquals("2700", bmcDefaults["ta"])
         assertEquals("230", bmcDefaults["wa"])
-        val daDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })
-        assertEquals("63", daDefaults["da"])
+        assertTrue(calculatorCatalog.first { it.id == 7 }.fields.none { it.key == "da" })
     }
 
     @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
