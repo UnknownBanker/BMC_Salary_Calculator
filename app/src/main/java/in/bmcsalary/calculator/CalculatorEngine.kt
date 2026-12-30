@@ -7,7 +7,7 @@ data class CalculatorSpec(val id: Int, val name: String, val category: String, v
 private fun f(vararg pairs: Pair<String, String>) = pairs.map { CalcField(it.first, it.second) }
 
 val calculatorCatalog = listOf(
-    CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
+    CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)")),
     CalculatorSpec(3,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","da" to "DA (%)")),
     CalculatorSpec(4,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)","rounding" to "मूळ वेतन राउंडिंग (१०० किंवा १)")),
     CalculatorSpec(5,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
