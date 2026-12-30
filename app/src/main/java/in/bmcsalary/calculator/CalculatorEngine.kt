@@ -40,7 +40,7 @@ fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
     when (spec.id) {
         1 -> `in`.bmcsalary.calculator.cals.EightPaySalaryArrearCalculator.calculate(spec, values)
         2 -> `in`.bmcsalary.calculator.cals.BmcSalary63DaCalculator.calculate(spec, values)
-        3 -> `in`.bmcsalary.calculator.cals.July2026IncrementCalculator.calculate(spec, values)
+        3 -> `in`.bmcsalary.calculator.cals.IncrementCalculator.calculate(spec, values)
         4 -> `in`.bmcsalary.calculator.cals.EightPaySalaryCalculator.calculate(spec, values)
         5 -> `in`.bmcsalary.calculator.cals.RetirementDateCalculator.calculate(spec, values)
         6 -> `in`.bmcsalary.calculator.cals.SeventhCpcLtaCalculator.calculate(spec, values)
