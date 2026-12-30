@@ -9,7 +9,6 @@ object IncrementCalculator {
     const val calculatorId = 2
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basicPay = values.requiredDouble("basic")
         val daPercent = values.optionalDouble("da", 63.0)
 
