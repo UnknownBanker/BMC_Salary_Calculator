@@ -220,13 +220,6 @@ private fun HomeScreen(
                     }
                     Text(if (mr) "तुमच्या सर्व गणना, एका ठिकाणी." else "All your calculations, in one place.", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(if (mr) "वेतन, कर, भत्ते आणि निवृत्ती लाभ सहज मोजा." else "Calculate salary, tax, allowances and retirement benefits with ease.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
-                        Row(Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.GridView, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(17.dp))
-                            Spacer(Modifier.width(7.dp))
-                            Text(if (mr) "२२ कॅल्क्युलेटर्स" else "22 calculators", color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge)
-                        }
-                    }
                 }
             }
         }
