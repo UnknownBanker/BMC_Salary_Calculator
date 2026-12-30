@@ -8,7 +8,7 @@ object SeventhPayArrearCalculator {
     const val calculatorId = 9
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        fun n(key: String) = v[key]?.toDoubleOrNull() ?: 0.0
+        fun n(key: String) = v.requiredDouble(key)
         val seven = listOf(n("bp7j16"), n("bp7j16b"), n("bp7j17"), n("bp7j18"))
         val six = listOf(n("bp6j16") + n("grpJ16"), n("bp6j16b") + n("grpJ16b"), n("bp6j17") + n("grpJ17"), n("bp6j18") + n("grpJ18"))
         require((seven + six).all { it >= 0 }) { "वेतन आणि ग्रेड पे ऋण असू शकत नाही." }
