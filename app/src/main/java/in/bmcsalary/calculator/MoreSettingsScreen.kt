@@ -41,8 +41,8 @@ internal fun MoreSettingsScreen(
                 }
                 Spacer(Modifier.height(14.dp))
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    SegmentedButton(selected = language == "mr", onClick = { onLanguageChange("mr") }, shape = SegmentedButtonDefaults.itemShape(0)) { Text("मराठी") }
-                    SegmentedButton(selected = language == "en", onClick = { onLanguageChange("en") }, shape = SegmentedButtonDefaults.itemShape(1)) { Text("English") }
+                    SegmentedButton(selected = language == "mr", onClick = { onLanguageChange("mr") }, shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)) { Text("मराठी") }
+                    SegmentedButton(selected = language == "en", onClick = { onLanguageChange("en") }, shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)) { Text("English") }
                 }
             }
         }
