@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object TaAndCeaCalculator {
     const val calculatorId = 9
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         require(basic >= 0) { "मूळ वेतन ऋण असू शकत नाही." }
         val ta = if (basic < 24200.0) 1000.0 else 2700.0
