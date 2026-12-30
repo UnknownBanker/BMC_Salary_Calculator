@@ -32,7 +32,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import `in`.bmcsalary.calculator.ui.theme.AppTheme
 
-private val InkNavy = Color(0xFF14264D)
 private val AccentBlue = Color(0xFF356AE6)
 private val SoftBlue = Color(0xFFEAF0FF)
 
@@ -51,8 +50,9 @@ class MainActivity : ComponentActivity() {
             SideEffect {
                 // Keep the Android status bar visible and match its icon contrast to the selected theme.
                 window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
+                window.statusBarColor = if (dark) android.graphics.Color.rgb(15, 23, 42)
+                    else android.graphics.Color.rgb(248, 250, 252)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    window.statusBarColor = android.graphics.Color.TRANSPARENT
                     window.insetsController?.show(WindowInsets.Type.statusBars())
                     window.insetsController?.setSystemBarsAppearance(
                         if (dark) 0 else android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
@@ -61,8 +61,6 @@ class MainActivity : ComponentActivity() {
                 } else {
                     @Suppress("DEPRECATION")
                     run {
-                        window.statusBarColor = if (dark) android.graphics.Color.rgb(15, 23, 42)
-                            else android.graphics.Color.rgb(248, 250, 252)
                         window.decorView.systemUiVisibility = if (dark) 0 else View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
                     }
                 }
