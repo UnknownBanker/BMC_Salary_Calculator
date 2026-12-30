@@ -8,7 +8,7 @@ object BmcPensionersDaCalculator {
     const val calculatorId = 13
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val pension = values["pension"]?.toDoubleOrNull() ?: 0.0
+        val pension = values.requiredDouble("pension")
         require(pension >= 0) { "मूळ निवृत्तीवेतन ऋण असू शकत नाही." }
         val da58 = pension * 0.58
         val da60 = pension * 0.60
