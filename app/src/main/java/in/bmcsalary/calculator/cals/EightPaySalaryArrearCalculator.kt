@@ -44,7 +44,7 @@ object EightPaySalaryArrearCalculator {
         var currentBasic = basic
         val rows = periods.mapIndexed { index, period ->
             if (index > 0 && index % 2 == 1) currentBasic = roundBasic(currentBasic * 1.03)
-            val revisedBasic = currentBasic * factor
+            val revisedBasic = roundBasic(currentBasic * factor)
             val basicDifference = revisedBasic - currentBasic
             val daDifference = revisedBasic * period.newDa / 100.0 - currentBasic * period.oldDa / 100.0
             val monthlyDifference = basicDifference + daDifference
