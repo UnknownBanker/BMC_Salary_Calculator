@@ -41,7 +41,6 @@ data class EmployeeProfile(
                 "basic" -> result[field.key] = basic
                 "ta" -> result[field.key] = ta
                 "wa" -> result[field.key] = if (washingAllowanceApplicable) "230" else "0"
-                "da" -> result[field.key] = "63"
                 "date" -> if (spec.id == 5 || spec.id == 17) result[field.key] = dateOfBirth
                 "years" -> {
                     val start = parseProfileDate(appointmentDate)
@@ -58,7 +57,6 @@ data class EmployeeProfile(
 
 private val profileDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
 private fun parseProfileDate(value: String): LocalDate? = runCatching { LocalDate.parse(value.trim(), profileDateFormatter) }.getOrNull()
-private fun validProfileDate(value: String): Boolean = parseProfileDate(value) != null
 
 internal fun loadEmployeeProfile(prefs: android.content.SharedPreferences) = EmployeeProfile(
     prefs.getString("employee_name_en", "").orEmpty(),
