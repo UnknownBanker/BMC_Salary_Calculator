@@ -50,7 +50,7 @@ class CalculatorEngineTest {
     @Test fun invalidDateProducesHelpfulMessage() {
         val spec=calculatorCatalog.first { it.id==17 }
         val result=calculate(spec,mapOf("date" to "not-a-date","asOf" to "2026-12-29"))
-        assertTrue(result.lines.first().second.contains("YYYY-MM-DD"))
+        assertTrue(result.lines.first().second.contains("DD/MM/YYYY"))
     }
 
     @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
