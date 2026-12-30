@@ -22,6 +22,14 @@ object EightPaySalaryArrearCalculator {
         Period("जुलै २०२८ – डिसेंबर २०२८", 73.0, 13.0)
     )
 
+    private fun fitmentScenario(factor: Double) = when (factor) {
+        1.83 -> "कमी अंदाज (Conservative estimate)"
+        2.28 -> "मध्यम अंदाज (Mid-range estimate)"
+        2.57 -> "७वा वेतन आयोग संदर्भ (7th CPC benchmark)"
+        2.86 -> "उच्च अंदाज (Upper estimate)"
+        else -> "NC-JCM प्रस्ताव"
+    }
+
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
@@ -53,6 +61,7 @@ object EightPaySalaryArrearCalculator {
             "जानेवारी २०२६ सहा महिन्यांचा फरक" to money(first.sixMonthArrear),
             "३६ महिन्यांची एकूण अंदाजित थकबाकी" to money(totalArrear),
             "फिटमेंट गुणक" to if (factor == 3.833) "%.3f".format(java.util.Locale.US, factor) else "%.2f".format(java.util.Locale.US, factor),
+            "फिटमेंट संदर्भ" to fitmentScenario(factor),
             "मूळ वेतन वाढ राउंडिंग" to if (roundingUnit == 100.0) "₹१००" else "अचूक"
         )
         rows.forEachIndexed { index, row ->
