@@ -39,7 +39,7 @@ object EightPaySalaryArrearCalculator {
             "इनपुट तपासा."
         }
         fun roundBasic(value: Double) = round(value / roundingUnit) * roundingUnit
-        fun money(value: Double) = "₹%,.2f".format(java.util.Locale.US, value)
+        fun money(value: Double) = IndianCurrency.format(value)
         fun percent(value: Double) = "%,.0f%%".format(java.util.Locale.US, value)
 
         var currentBasic = basic
