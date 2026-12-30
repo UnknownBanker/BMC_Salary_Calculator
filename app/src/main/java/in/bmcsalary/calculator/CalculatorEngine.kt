@@ -23,7 +23,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(14,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट")),
     CalculatorSpec(15,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","commuted" to "कम्युटेशन केले आहे का? (१ = होय, ० = नाही)")),
     CalculatorSpec(16,"HPL & EL Encashment Calculator","Retirement","रजा रोखीकरण अंदाज",f("basic" to "मूळ वेतन","da" to "DA (%)","elDays" to "EL दिवस","hplDays" to "HPL दिवस")),
-    CalculatorSpec(17,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (YYYY-MM-DD)","asOf" to "दिनांक (YYYY-MM-DD)")),
+    CalculatorSpec(17,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (DD/MM/YYYY)","asOf" to "ज्या दिनांकापर्यंत वय काढायचे (DD/MM/YYYY, ऐच्छिक)")),
     CalculatorSpec(18,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
     CalculatorSpec(19,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("interestPaid" to "वर्षभरात भरलेले एकूण व्याज","rate" to "बँकेचा व्याजदर (%)")),
     CalculatorSpec(20,"BMC ANM Staff Nurse Salary","Salary","ANM / Staff Nurse वेतन",f("da" to "DA (%)")),
