@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** ७वा CPC वेतन अंदाज. */
 object SeventhCpcSalaryCalculator {
-    const val calculatorId = 7
+    const val calculatorId = 6
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
