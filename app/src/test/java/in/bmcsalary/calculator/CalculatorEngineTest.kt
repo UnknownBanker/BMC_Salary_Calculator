@@ -156,4 +156,11 @@ class CalculatorEngineTest {
         assertEquals("₹72,801.04", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
     }
 
+    @Test fun upsLumpSumCountsOnlyCompletedHalfYears() {
+        val spec = calculatorCatalog.first { it.id == 10 }
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30.25"))
+        assertEquals("60", result.lines.first { it.first == "पूर्ण सहामाही सेवा कालखंड" }.second)
+        assertEquals("₹4,50,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
+    }
+
 }
