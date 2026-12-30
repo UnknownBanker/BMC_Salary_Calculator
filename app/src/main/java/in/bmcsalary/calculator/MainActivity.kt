@@ -509,7 +509,7 @@ private fun CalculatorScreen(
                         Column(Modifier.horizontalScroll(rememberScrollState())) {
                             val tableWidth = 560.dp
                             Row(Modifier.width(tableWidth).background(MaterialTheme.colorScheme.secondaryContainer).padding(vertical = 10.dp)) {
-                                listOf("घटक", "सध्याचे", "नवीन", "वाढ").forEachIndexed { index, heading ->
+                                listOf(if (mr) "घटक" else "Component", if (mr) "सध्याचे" else "Current", if (mr) "नवीन" else "New", if (mr) "वाढ" else "Increase").forEachIndexed { index, heading ->
                                     Text(heading, Modifier.weight(listOf(1.25f, 1f, 1f, 1f)[index]).padding(horizontal = 6.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                                 }
                             }
@@ -523,7 +523,7 @@ private fun CalculatorScreen(
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
                             }
                         }
-                        result.lines.filter { it.first.contains("एकूण वेतन") || it.first.contains("एकूण वेतनवाढ") || it.first.contains("Total") }.forEach { (label, value) ->
+                        result.lines.filter { it.first.contains("एकूण वेतन") || it.first.contains("एकूण वेतनवाढ") || it.first.contains("gross salary", true) || it.first.contains("Total salary increase", true) }.forEach { (label, value) ->
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Text(value, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
