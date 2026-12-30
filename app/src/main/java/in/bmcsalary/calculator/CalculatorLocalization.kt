@@ -152,6 +152,7 @@ private val englishResultLabels = mapOf(
     "जानेवारी २०२६ सहा महिन्यांचा फरक" to "January 2026 six-month difference",
     "३६ महिन्यांची एकूण अंदाजित थकबाकी" to "Estimated total 36-month arrears",
     "फिटमेंट गुणक" to "Fitment factor",
+    "फिटमेंट संदर्भ" to "Fitment scenario",
     "मूळ वेतन वाढ राउंडिंग" to "Basic increment rounding",
     "गृहीतके" to "Assumptions",
     "सध्याचे मूळ वेतन" to "Current basic pay", "फिटमेंट गुणक" to "Fitment factor",
