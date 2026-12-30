@@ -87,6 +87,7 @@ class CalculatorEngineTest {
 
     @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDaPrefilledAt63Percent() {
         val spec = calculatorCatalog.first { it.id == 2 }
+        assertEquals(IncrementCalculator.calculatorId, spec.id)
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "60"))
         assertEquals("₹51,500.00", result.lines.first { it.first == "नवीन मूळ वेतन" }.second)
         assertEquals("₹30,000.00", result.lines.first { it.first == "DA" }.second)
