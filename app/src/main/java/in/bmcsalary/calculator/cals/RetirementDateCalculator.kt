@@ -8,7 +8,7 @@ import java.time.format.DateTimeParseException
 
 /** ५८ वर्षे वयाच्या निवृत्तीचा दिनांक. */
 object RetirementDateCalculator {
-    const val calculatorId = 5
+    const val calculatorId = 4
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val raw = values["date"].orEmpty()
