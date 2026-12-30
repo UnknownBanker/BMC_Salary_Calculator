@@ -10,9 +10,9 @@ object UpsLumpsumCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
-        val daRate = values.requiredDouble("da")
+        val daRate = 63.0
         val years = values.requiredDouble("years")
-        require(basic >= 0 && daRate in 0.0..200.0 && years in 0.0..100.0) { "मूळ वेतन, DA किंवा सेवा वर्षे तपासा." }
+        require(basic >= 0 && years in 0.0..100.0) { "मूळ वेतन किंवा सेवा वर्षे तपासा." }
         val emoluments = basic * (1 + daRate / 100.0)
         val completedHalfYears = floor(years * 2.0)
         val lumpSum = emoluments * 0.1 * completedHalfYears
