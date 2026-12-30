@@ -12,7 +12,7 @@ private fun inputLabel(key: String): String = mapOf(
         "elDays" to "EL दिवस", "hplDays" to "HPL दिवस",
         "rate" to "दर", "months" to "महिने", "claim" to "दावा रक्कम",
         "interestPaid" to "भरलेले व्याज", "commuted" to "कम्युटेशन पर्याय",
-        "fitment" to "फिटमेंट गुणक", "rounding" to "राउंडिंग युनिट",
+        "fitment" to "फिटमेंट गुणक",
         "commutationFactor" to "कम्युटेशन फॅक्टर",
         "bp7j16" to "जानेवारी २०१६ चे ७वे मूळ वेतन",
         "bp6j16" to "जानेवारी २०१६ चे ६वे मूळ वेतन",
