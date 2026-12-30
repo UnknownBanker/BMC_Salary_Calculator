@@ -224,7 +224,7 @@ private fun HomeScreen(
         (category == "सर्व" || original.category == category) && (shown.name.contains(query, true) || shown.description.contains(query, true))
     }.let { items ->
         if (category == "Salary" && query.isBlank()) {
-            val salaryOrder = listOf(3, 7, 18, 1, 4)
+            val salaryOrder = listOf(7, 18, 3, 4, 1)
             items.sortedBy { salaryOrder.indexOf(it.id).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         } else items
     }
