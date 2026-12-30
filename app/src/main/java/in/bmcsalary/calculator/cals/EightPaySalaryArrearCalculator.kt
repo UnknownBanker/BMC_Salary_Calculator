@@ -10,9 +10,9 @@ object EightPaySalaryArrearCalculator {
     private val periods = listOf(60.0 to 0.0, 63.0 to 3.0, 66.0 to 6.0, 69.0 to 9.0, 71.0 to 11.0, 73.0 to 13.0)
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
-        val factor = values["fitment"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 2.10
-        val unit = values["rounding"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 100.0
+        val basic = values.requiredDouble("basic")
+        val factor = values.optionalDouble("fitment", 2.10)
+        val unit = values.optionalDouble("rounding", 100.0)
         require(basic >= 0 && factor in 1.0..5.0 && unit in 1.0..1000.0) { "इनपुट तपासा." }
         var oldBasic = basic
         var arrears = 0.0
