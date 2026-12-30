@@ -8,7 +8,6 @@ import kotlin.math.floor
 object UpsLumpsumCalculator {
     const val calculatorId = 8
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         val daRate = 63.0
         val years = values.requiredDouble("years")
