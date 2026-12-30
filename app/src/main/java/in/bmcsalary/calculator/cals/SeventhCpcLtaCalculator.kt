@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** BMC 7th CPC LTA amount based on the official calculator's Basic Pay slabs. */
 object SeventhCpcLtaCalculator {
-    const val calculatorId = 6
+    const val calculatorId = 5
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
