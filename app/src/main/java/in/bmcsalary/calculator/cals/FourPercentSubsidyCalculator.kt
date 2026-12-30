@@ -7,7 +7,6 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 object FourPercentSubsidyCalculator {
     const val calculatorId = 16
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        require(spec.id == calculatorId)
         val interestPaid = values.requiredDouble("interestPaid")
         val rate = values.requiredDouble("rate")
         require(interestPaid >= 0 && rate > 0.0 && rate <= 100.0) { "व्याजाची रक्कम आणि व्याजदर तपासा." }
