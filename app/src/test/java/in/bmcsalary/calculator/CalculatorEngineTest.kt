@@ -114,23 +114,23 @@ class CalculatorEngineTest {
         assertTrue(!beforeBirth.isValid())
     }
 
-    @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDaPrefilledAt63Percent() {
+    @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDa() {
         val spec = calculatorCatalog.first { it.id == 2 }
         assertEquals(IncrementCalculator.calculatorId, spec.id)
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "60"))
-        assertEquals("₹51,500.00", result.lines.first { it.first == "नवीन मूळ वेतन" }.second)
-        assertEquals("₹30,000.00", result.lines.first { it.first == "DA" }.second)
-        assertEquals("₹30,900.00", result.lines.first { it.first == "DA — नवीन" }.second)
-        assertEquals("₹15,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
-        assertEquals("₹15,450.00", result.lines.first { it.first == "HRA (३०%) — नवीन" }.second)
-        assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
-        assertEquals("₹97,700.00", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
-        assertEquals("₹1,00,550.00", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
-        assertEquals("₹2,850.00", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
+        assertEquals("₹51,500", result.lines.first { it.first == "मूळ वेतन — नवीन" }.second)
+        assertEquals("₹30,000", result.lines.first { it.first == "DA" }.second)
+        assertEquals("₹30,900", result.lines.first { it.first == "DA — नवीन" }.second)
+        assertEquals("₹15,000", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹15,450", result.lines.first { it.first == "HRA (३०%) — नवीन" }.second)
+        assertEquals("₹2,700", result.lines.first { it.first == "TA" }.second)
+        assertEquals("₹97,700", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
+        assertEquals("₹1,00,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹2,850", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
 
         val defaultDa = calculate(spec, mapOf("basic" to "50000"))
         assertEquals("63%", defaultDa.lines.first { it.first == "DA दर" }.second)
-        assertEquals("₹1,02,095.00", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹1,02,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
         assertThrows(IllegalArgumentException::class.java) {
             calculate(spec, mapOf("basic" to "50000", "da" to "101"))
         }
