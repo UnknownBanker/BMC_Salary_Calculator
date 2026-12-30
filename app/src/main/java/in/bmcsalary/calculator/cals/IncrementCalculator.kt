@@ -2,9 +2,11 @@ package `in`.bmcsalary.calculator.cals
 
 import `in`.bmcsalary.calculator.CalcResult
 import `in`.bmcsalary.calculator.CalculatorSpec
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.roundToLong
 
-/** जुलै २०२६ वेतनवाढ — दिलेल्या BMC HTML मधील गणिताप्रमाणे. */
+/** July 2026 increment calculation based on the supplied BMC HTML. */
 object IncrementCalculator {
     const val calculatorId = 2
 
@@ -30,13 +32,16 @@ object IncrementCalculator {
         val totalOld = basicPay + daOld + hraOld + taOld
         val totalNew = newBasicPay + daNew + hraNew + taNew
 
-        fun money(value: Double) = IndianCurrency.format(value)
+        val formatter = NumberFormat.getNumberInstance(Locale("en", "IN")).apply {
+            minimumFractionDigits = 0
+            maximumFractionDigits = 0
+        }
+        fun money(value: Double) = "₹" + formatter.format(value)
         fun row(label: String, old: Double, new: Double) =
             listOf(label to money(old), "${label} — नवीन" to money(new), "${label} — वाढ" to money(new - old))
 
         return CalcResult(spec.name, buildList {
             add("DA दर" to "${daPercent.toInt()}%")
-            add("नवीन मूळ वेतन" to money(newBasicPay))
             addAll(row("मूळ वेतन", basicPay, newBasicPay))
             addAll(row("DA", daOld, daNew))
             addAll(row("HRA (३०%)", hraOld, hraNew))
