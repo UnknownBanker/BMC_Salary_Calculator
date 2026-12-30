@@ -8,8 +8,8 @@ object UdtDeductionCalculator {
     const val calculatorId = 18
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = v["basic"]?.toDoubleOrNull() ?: 0.0
-        val rate = v["rate"]?.toDoubleOrNull() ?: 0.0
+        val basic = v.requiredDouble("basic")
+        val rate = v.requiredDouble("rate")
         require(basic >= 0 && rate in 0.0..100.0) { "मूळ वेतन किंवा कपात दर तपासा." }
         val deduction = basic * rate / 100.0
         fun money(x: Double) = "₹%,.2f".format(x)
