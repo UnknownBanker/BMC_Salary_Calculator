@@ -9,9 +9,9 @@ object EightPaySalaryCalculator {
     const val calculatorId = 4
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = values["basic"]?.toDoubleOrNull() ?: 0.0
-        val factor = values["fitment"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 2.10
-        val unit = values["rounding"]?.toDoubleOrNull()?.takeIf { it > 0 } ?: 100.0
+        val basic = values.requiredDouble("basic")
+        val factor = values.optionalDouble("fitment", 2.10)
+        val unit = values.optionalDouble("rounding", 100.0)
         require(basic >= 0 && factor in 1.0..5.0 && unit in 1.0..1000.0) { "इनपुट तपासा." }
         val raw = basic * factor
         val revised = round(raw / unit) * unit
