@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** ६३% DA सह कम्युटेशनपूर्व व कम्युटेशननंतरचे पेन्शन मॉडेल. */
 object DaWithCommutationCalculator {
-    const val calculatorId = 15
+    const val calculatorId = 12
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val pension = v.requiredDouble("pension")
