@@ -25,7 +25,7 @@ class CalculatorEngineTest {
 
     @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
         val spec = calculatorCatalog.first { it.id == 1 }
-        val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.10", "rounding" to "100"))
+        val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.57", "rounding" to "100"))
         assertEquals("₹37,800.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
         assertEquals("₹9,000.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
         assertEquals("₹54,000.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
