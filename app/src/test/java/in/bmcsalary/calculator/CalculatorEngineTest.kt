@@ -26,15 +26,30 @@ class CalculatorEngineTest {
     @Test fun eighthPayArrearCalculatorMatchesSuppliedThirtySixMonthModel() {
         val spec = calculatorCatalog.first { it.id == 1 }
         val result = calculate(spec, mapOf("basic" to "18000", "fitment" to "2.57", "rounding" to "100"))
-        assertEquals("₹37,800.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
-        assertEquals("₹9,000.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
-        assertEquals("₹54,000.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
-        assertEquals("₹3,91,803.60", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
+        assertEquals("₹46,260.00", result.lines.first { it.first == "८व्या वेतनानुसार नवीन मूळ वेतन" }.second)
+        assertEquals("₹17,460.00", result.lines.first { it.first == "जानेवारी २०२६ मासिक एकूण फरक" }.second)
+        assertEquals("₹1,04,760.00", result.lines.first { it.first == "जानेवारी २०२६ सहा महिन्यांचा फरक" }.second)
+        assertEquals("₹7,32,871.32", result.lines.first { it.first == "३६ महिन्यांची एकूण अंदाजित थकबाकी" }.second)
         assertTrue(result.lines.any { it.first.startsWith("कालखंड 6") })
         assertTrue(result.lines.any { it.first == "गृहीतके" })
         assertThrows(IllegalArgumentException::class.java) {
             calculate(spec, mapOf("basic" to "18000", "fitment" to "2.30", "rounding" to "100"))
         }
+    }
+
+    @Test fun eighthPayCalculatorsAcceptOnlyTheFiveSpecifiedFitmentScenarios() {
+        val allowed = listOf("1.83", "2.28", "2.57", "2.86", "3.833")
+        val arrearsSpec = calculatorCatalog.first { it.id == 1 }
+        val salarySpec = calculatorCatalog.first { it.id == 4 }
+        allowed.forEach { factor ->
+            calculate(arrearsSpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
+            calculate(salarySpec, mapOf("basic" to "18000", "fitment" to factor, "rounding" to "100"))
+        }
+        assertEquals("3.833", calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "3.833", "rounding" to "100")).lines.first { it.first == "फिटमेंट गुणक" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(salarySpec, mapOf("basic" to "18000", "fitment" to "2.10", "rounding" to "100"))
+        }
+        assertTrue(arrearsSpec.fields.first { it.key == "fitment" }.label.contains("३.८३३"))
     }
 
     @Test fun bmcLtaUsesOfficialBasicPaySlabsWithoutDurationOrClaimInputs() {
@@ -169,8 +184,8 @@ class CalculatorEngineTest {
 
     @Test fun eighthPaySalaryShowsEstimateAndRounding() {
         val spec = calculatorCatalog.first { it.id == 4 }
-        val result = calculate(spec, mapOf("basic" to "50000", "fitment" to "2.10", "rounding" to "100"))
-        assertEquals("₹1,05,000.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
+        val result = calculate(spec, mapOf("basic" to "50000", "fitment" to "2.57", "rounding" to "100"))
+        assertEquals("₹1,28,500.00", result.lines.first { it.first == "गणनेतील नवीन मूळ वेतन" }.second)
         assertTrue(result.lines.last().second.contains("अधिकृत"))
     }
 
