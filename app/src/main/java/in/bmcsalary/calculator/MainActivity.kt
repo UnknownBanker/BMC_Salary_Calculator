@@ -414,7 +414,7 @@ private fun CalculatorScreen(
     val values = remember(spec.id, profile) {
         mutableStateMapOf<String, String>().apply {
             spec.fields.forEach {
-                put(it.key, if (it.key == "fitment") "2.10"
+                put(it.key, if (it.key == "fitment") "2.57"
                 else if (it.key == "rate" && spec.id == 3) "3"
                 else if (it.key == "retAge") "58"
                 else if (it.key == "date" || it.key == "asOf") ""
