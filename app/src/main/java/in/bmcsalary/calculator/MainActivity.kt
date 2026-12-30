@@ -222,6 +222,11 @@ private fun HomeScreen(
     val filtered = calculatorCatalog.filter { original ->
         val shown = localizedCalculatorSpec(original, language)
         (category == "सर्व" || original.category == category) && (shown.name.contains(query, true) || shown.description.contains(query, true))
+    }.let { items ->
+        if (category == "Salary" && query.isBlank()) {
+            val salaryOrder = listOf(3, 7, 18, 1, 4)
+            items.sortedBy { salaryOrder.indexOf(it.id).let { index -> if (index < 0) Int.MAX_VALUE else index } }
+        } else items
     }
     val popular = listOf(7, 8, 14).mapNotNull { id -> calculatorCatalog.find { it.id == id } }
 
