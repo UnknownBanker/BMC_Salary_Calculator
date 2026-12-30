@@ -8,11 +8,11 @@ object RetirementBenefit2026Calculator {
     const val calculatorId = 8
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val basic = v["basic"]?.toDoubleOrNull() ?: 0.0
-        val daRate = v["da"]?.toDoubleOrNull() ?: 0.0
-        val years = v["years"]?.toDoubleOrNull() ?: 0.0
-        val elDays = v["elDays"]?.toDoubleOrNull() ?: 0.0
-        val factor = v["commutationFactor"]?.toDoubleOrNull() ?: 0.0
+        val basic = v.requiredDouble("basic")
+        val daRate = v.requiredDouble("da")
+        val years = v.requiredDouble("years")
+        val elDays = v.requiredDouble("elDays")
+        val factor = v.requiredDouble("commutationFactor")
         require(basic >= 0 && daRate in 0.0..200.0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
         val da = basic * daRate / 100.0
         val pensionablePay = basic * 0.50
