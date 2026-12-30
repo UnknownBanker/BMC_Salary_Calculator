@@ -6,7 +6,7 @@ import kotlin.math.roundToLong
 
 /** जुलै २०२६ वेतनवाढ — दिलेल्या BMC HTML मधील गणिताप्रमाणे. */
 object IncrementCalculator {
-    const val calculatorId = 3
+    const val calculatorId = 2
 
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
