@@ -2,6 +2,7 @@ package `in`.bmcsalary.calculator
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class CalculatorEngineTest {
@@ -140,6 +141,19 @@ class CalculatorEngineTest {
     @Test fun calculationHistoryReadsLegacySeparator() {
         val legacy = "पहिला निकाल\\n<<<ENTRY>>>\\nदुसरा निकाल"
         assertEquals(listOf("पहिला निकाल", "दुसरा निकाल"), CalculationHistory.decode(legacy))
+    }
+
+    @Test fun requiredNumericInputsRejectBlankValues() {
+        val spec = calculatorCatalog.first { it.id == 2 }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "", "ta" to "500"))
+        }
+    }
+
+    @Test fun newRegimeMarginalReliefContinuesImmediatelyAboveTwelvePointSevenLakh() {
+        val spec = calculatorCatalog.first { it.id == 22 }
+        val result = calculate(spec, mapOf("income" to "1270001", "deduction" to "0"))
+        assertEquals("₹72,801.04", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
     }
 
 }
