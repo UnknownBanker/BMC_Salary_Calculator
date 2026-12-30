@@ -114,7 +114,7 @@ class CalculatorEngineTest {
 
     @Test fun namedCalculatorModulesDoNotCallLegacyEngineForVerifiedCalculators() {
         val spec = calculatorCatalog.first { it.id == 6 }
-        val result = calculate(spec, mapOf("basic" to "30000", "da" to "50", "ta" to "2700", "wa" to "0"))
+        val result = calculate(spec, mapOf("basic" to "30000", "da" to "63", "ta" to "2700", "wa" to "0"))
         assertEquals("₹18,900.00", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
