@@ -8,8 +8,8 @@ object FourPercentSubsidyCalculator {
     const val calculatorId = 19
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val interestPaid = values["interestPaid"]?.toDoubleOrNull() ?: 0.0
-        val rate = values["rate"]?.toDoubleOrNull() ?: 0.0
+        val interestPaid = values.requiredDouble("interestPaid")
+        val rate = values.requiredDouble("rate")
         require(interestPaid >= 0 && rate > 0.0 && rate <= 100.0) { "व्याजाची रक्कम आणि व्याजदर तपासा." }
         val eligibleInterest = interestPaid / 3_000_000.0 * 1_000_000.0
         val subsidy = eligibleInterest * 4.0 / rate
