@@ -34,11 +34,11 @@ object EightPaySalaryArrearCalculator {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
         val factor = values.optionalDouble("fitment", 2.57)
-        val roundingUnit = values.optionalDouble("rounding", 100.0)
-        require(basic > 0.0 && factor in listOf(1.83, 2.28, 2.57, 2.86, 3.833) && roundingUnit in listOf(1.0, 100.0)) {
+        val roundingUnit = 100.0
+        require(basic > 0.0 && factor in listOf(1.83, 2.28, 2.57, 2.86, 3.833)) {
             "इनपुट तपासा."
         }
-        fun roundBasic(value: Double) = if (roundingUnit == 100.0) round(value / 100.0) * 100.0 else value
+        fun roundBasic(value: Double) = round(value / roundingUnit) * roundingUnit
         fun money(value: Double) = "₹%,.2f".format(java.util.Locale.US, value)
         fun percent(value: Double) = "%,.0f%%".format(java.util.Locale.US, value)
 
@@ -62,7 +62,7 @@ object EightPaySalaryArrearCalculator {
             "३६ महिन्यांची एकूण अंदाजित थकबाकी" to money(totalArrear),
             "फिटमेंट गुणक" to if (factor == 3.833) "%.3f".format(java.util.Locale.US, factor) else "%.2f".format(java.util.Locale.US, factor),
             "फिटमेंट संदर्भ" to fitmentScenario(factor),
-            "मूळ वेतन वाढ राउंडिंग" to if (roundingUnit == 100.0) "₹१००" else "अचूक"
+            "मूळ वेतन वाढ राउंडिंग" to "₹१००"
         )
         rows.forEachIndexed { index, row ->
             val prefix = "कालखंड ${index + 1} – ${row.period.name}"
