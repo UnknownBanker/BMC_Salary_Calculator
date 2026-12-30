@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** BMC pension claim मार्गदर्शिकेतील सूत्रांवर आधारित प्राथमिक निवृत्ती लाभ. */
 object RetirementBenefit2026Calculator {
-    const val calculatorId = 8
+    const val calculatorId = 7
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = v.requiredDouble("basic")
