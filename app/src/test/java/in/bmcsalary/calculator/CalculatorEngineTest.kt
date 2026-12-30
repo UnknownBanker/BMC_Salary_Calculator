@@ -83,11 +83,19 @@ class CalculatorEngineTest {
         assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
     }
 
-    @Test fun pensionerDaCompares58And60Percent() {
+    @Test fun pensionerDaUsesFixed63Percent() {
         val spec = calculatorCatalog.first { it.id == 13 }
         val result = calculate(spec, mapOf("pension" to "20000"))
-        assertEquals("₹31,600.00", result.lines.first { it.first == "५८% DA सह निवृत्तीवेतन" }.second)
-        assertEquals("₹32,000.00", result.lines.first { it.first == "६०% DA सह निवृत्तीवेतन" }.second)
+        assertEquals("₹12,600.00", result.lines.first { it.first == "DA (६३%)" }.second)
+        assertEquals("₹32,600.00", result.lines.first { it.first == "६३% DA सह मासिक निवृत्तीवेतन" }.second)
+    }
+
+    @Test fun commutationCalculatorUsesFixed63PercentDa() {
+        val spec = calculatorCatalog.first { it.id == 15 }
+        val result = calculate(spec, mapOf("pension" to "20000", "commuted" to "1"))
+        assertEquals("₹12,600.00", result.lines.first { it.first == "DA (६३%)" }.second)
+        assertEquals("₹32,600.00", result.lines.first { it.first == "कम्युटेशनपूर्व मासिक पेन्शन + DA" }.second)
+        assertEquals("₹24,600.00", result.lines.first { it.first == "कम्युटेशननंतर मासिक पेन्शन + DA" }.second)
     }
 
     @Test fun anmSalaryUsesFixedBasicPay() {
