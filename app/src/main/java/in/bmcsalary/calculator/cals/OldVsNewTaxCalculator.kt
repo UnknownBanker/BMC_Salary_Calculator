@@ -8,9 +8,9 @@ object OldVsNewTaxCalculator {
     const val calculatorId = 14
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
-        val income = values["income"]?.toDoubleOrNull() ?: 0.0
-        val oldDeduction = values["oldDed"]?.toDoubleOrNull() ?: 0.0
-        val newDeduction = values["newDed"]?.toDoubleOrNull() ?: 0.0
+        val income = values.requiredDouble("income")
+        val oldDeduction = values.requiredDouble("oldDed")
+        val newDeduction = values.requiredDouble("newDed")
         require(income >= 0 && oldDeduction >= 0 && newDeduction >= 0) { "उत्पन्न आणि वजावट ऋण असू शकत नाही." }
         val oldTaxable = TaxCalculatorSupport.taxable(income, oldDeduction)
         val newTaxable = TaxCalculatorSupport.taxable(income, newDeduction)
