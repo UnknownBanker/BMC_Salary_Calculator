@@ -10,10 +10,10 @@ object BmcAnmStaffNurseCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val basic = values.requiredDouble("basic")
-        val daRate = values.requiredDouble("da")
+        val daRate = 63.0
         val ta = values.requiredDouble("ta")
         val wa = values.requiredDouble("wa")
-        require(basic >= 0 && daRate in 0.0..200.0 && ta >= 0 && wa >= 0) { "वेतन आणि भत्ते तपासा." }
+        require(basic >= 0 && ta >= 0 && wa >= 0) { "वेतन आणि भत्ते तपासा." }
         val da = floor(basic * daRate / 100.0)
         val hra = floor(basic * 0.30)
         val gross = basic + da + hra + ta + wa
