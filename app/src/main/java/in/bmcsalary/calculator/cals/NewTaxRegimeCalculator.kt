@@ -5,7 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 
 /** Tax Year 2026-27 नवीन करपद्धतीचा प्राथमिक अंदाज. */
 object NewTaxRegimeCalculator {
-    const val calculatorId = 22
+    const val calculatorId = 18
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         require(spec.id == calculatorId)
         val income = values.requiredDouble("income")
