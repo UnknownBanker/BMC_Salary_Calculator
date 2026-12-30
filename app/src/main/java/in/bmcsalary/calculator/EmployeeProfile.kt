@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.time.format.ResolverStyle
 
 data class EmployeeProfile(
     val englishName: String = "",
@@ -22,9 +23,16 @@ data class EmployeeProfile(
     val ta: String = "",
     val washingAllowanceApplicable: Boolean = false
 ) {
-    fun isValid(): Boolean = englishName.isNotBlank() && marathiName.isNotBlank() &&
-        validProfileDate(dateOfBirth) && validProfileDate(appointmentDate) &&
-        basic.toDoubleOrNull()?.let { it >= 0 } == true && ta.toDoubleOrNull()?.let { it >= 0 } == true
+    fun isValid(): Boolean {
+        val birth = parseProfileDate(dateOfBirth)
+        val joined = parseProfileDate(appointmentDate)
+        return englishName.isNotBlank() && marathiName.isNotBlank() &&
+            birth != null && joined != null &&
+            !birth.isAfter(LocalDate.now()) && !joined.isAfter(LocalDate.now()) &&
+            !joined.isBefore(birth) &&
+            basic.toDoubleOrNull()?.let { it >= 0 } == true &&
+            ta.toDoubleOrNull()?.let { it >= 0 } == true
+    }
 
     fun calculatorDefaults(spec: CalculatorSpec): Map<String, String> {
         val result = mutableMapOf<String, String>()
@@ -48,7 +56,7 @@ data class EmployeeProfile(
     }
 }
 
-private val profileDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+private val profileDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
 private fun parseProfileDate(value: String): LocalDate? = runCatching { LocalDate.parse(value.trim(), profileDateFormatter) }.getOrNull()
 private fun validProfileDate(value: String): Boolean = parseProfileDate(value) != null
 
