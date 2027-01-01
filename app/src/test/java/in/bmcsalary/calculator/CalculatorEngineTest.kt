@@ -101,6 +101,8 @@ class CalculatorEngineTest {
         assertEquals("63", salaryDefaults["da"])
         val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
         assertEquals("63", incrementDefaults["da"])
+        val serviceYears = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })["years"]!!.toDouble()
+        assertEquals(0.0, serviceYears % 0.5, 0.000001)
         assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
         assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
     }
