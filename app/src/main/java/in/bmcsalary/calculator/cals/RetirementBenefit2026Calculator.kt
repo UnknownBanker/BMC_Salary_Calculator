@@ -9,15 +9,15 @@ object RetirementBenefit2026Calculator {
     const val calculatorId = 7
     fun calculate(spec: CalculatorSpec, v: Map<String, String>): CalcResult {
         val basic = v.requiredDouble("basic")
-        val averageBasic10Months = v.optionalDouble("avg10Basic", 0.0)
+        val averagePay10Months = v.optionalDouble("avg10Basic", 0.0)
         val daRate = 63.0
         val years = v.requiredDouble("years")
         val elDays = v.requiredDouble("elDays")
         val factor = v.requiredDouble("commutationFactor")
-        require(basic >= 0 && averageBasic10Months >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
+        require(basic >= 0 && averagePay10Months >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
         val da = basic * daRate / 100.0
         // BMC guidance: choose the more beneficial of last pay and 10-month average pay.
-        val pensionablePay = maxOf(basic, averageBasic10Months) * 0.50
+        val pensionablePay = maxOf(basic, averagePay10Months) * 0.50
         val pensionDa = pensionablePay * daRate / 100.0
         val fullPension = pensionablePay + pensionDa
         val pensionAfterCommutation = pensionablePay * 0.60 + pensionDa
