@@ -112,6 +112,8 @@ class CalculatorEngineTest {
         assertTrue(!invalid.isValid())
         val beforeBirth = valid.copy(appointmentDate = "01/01/1970")
         assertTrue(!beforeBirth.isValid())
+        assertTrue(!valid.copy(basic = "Infinity").isValid())
+        assertTrue(!valid.copy(ta = "NaN").isValid())
     }
 
     @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDa() {
@@ -148,6 +150,7 @@ class CalculatorEngineTest {
         assertEquals("₹18,900.00", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
+        assertTrue(result.lines.none { it.first == "हातात मिळणारे वेतन" })
     }
 
     @Test fun upsLumpSumUsesOneTenthTimesServiceYearsTimesTwo() {
