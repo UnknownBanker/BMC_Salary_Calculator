@@ -15,6 +15,7 @@ private fun inputLabel(key: String): String = mapOf(
         "fitment" to "फिटमेंट गुणक",
         "commutationFactor" to "कम्युटेशन फॅक्टर",
         "avg10Basic" to "१० महिन्यांचे सरासरी मूळ वेतन",
+        "resident" to "निवासी करदाता स्थिती",
         "bp7j16" to "जानेवारी २०१६ चे ७वे मूळ वेतन",
         "bp6j16" to "जानेवारी २०१६ चे ६वे मूळ वेतन",
         "grpJ16" to "जानेवारी २०१६ ग्रेड पे",
