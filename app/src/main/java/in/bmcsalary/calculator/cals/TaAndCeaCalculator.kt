@@ -8,8 +8,9 @@ object TaAndCeaCalculator {
     const val calculatorId = 9
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         val basic = values.requiredDouble("basic")
-        require(basic >= 0) { "मूळ वेतन ऋण असू शकत नाही." }
-        val ta = if (basic < 24200.0) 1000.0 else 2700.0
+        val payLevelValue = values.requiredDouble("payLevel")
+        require(basic >= 0 && payLevelValue % 1.0 == 0.0) { "मूळ वेतन किंवा पे-लेव्हल तपासा." }
+        val ta = transportAllowance(basic, payLevelValue.toInt())
         val cea = 13500.0
         fun money(v: Double) = "₹%,.2f".format(v)
         return CalcResult(spec.name, listOf(
