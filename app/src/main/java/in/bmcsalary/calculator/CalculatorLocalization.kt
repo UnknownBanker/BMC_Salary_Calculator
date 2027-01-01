@@ -148,7 +148,7 @@ private val englishResultLabels = mapOf(
     "एकूण व्याज" to "Total interest", "अनुदान रक्कम" to "Subsidy amount",
     "DA (६३%)" to "DA (63%)",
     "पेन्शनपात्र वेतन (अंतिम वेतन / १० महिन्यांची सरासरी यांपैकी लाभदायक ५०%)" to "Pensionable pay (50% of the more beneficial last pay or 10-month average)",
-    "DCRG साठी पूर्ण सहामाही सेवा" to "Completed half-year periods for DCRG",
+    "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" to "Eligible completed half-year periods for DCRG",
     "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to "Payment of Gratuity Act gratuity (maximum ₹2 million)",
     "नियमांनुसार अधिक देय ग्रॅच्युइटी" to "Higher gratuity payable under applicable BMC rules", "६३% DA सह मासिक निवृत्तीवेतन" to "Monthly pension with 63% DA",
     "कम्युटेशनपूर्व मासिक पेन्शन + DA" to "Monthly pension + DA before commutation",
