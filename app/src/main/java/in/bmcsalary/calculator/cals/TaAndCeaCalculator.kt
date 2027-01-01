@@ -12,7 +12,7 @@ object TaAndCeaCalculator {
         require(basic >= 0 && payLevelValue % 1.0 == 0.0) { "मूळ वेतन किंवा पे-लेव्हल तपासा." }
         val ta = transportAllowance(basic, payLevelValue.toInt())
         val cea = 13500.0
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "प्रवास भत्ता (TA)" to money(ta),
             "बाल शिक्षण भत्ता (CEA)" to money(cea),
