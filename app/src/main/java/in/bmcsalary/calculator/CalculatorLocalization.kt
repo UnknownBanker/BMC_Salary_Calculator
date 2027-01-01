@@ -115,7 +115,7 @@ private val englishResultLabels = mapOf(
     "जन्मदिनांक" to "Date of birth", "गणना दिनांक" to "Calculation date", "वय" to "Age",
     "सूचना" to "Notice", "६०% DA एकूण वेतन" to "Gross salary at 60% DA",
     "६३% DA एकूण वेतन" to "Gross salary at 63% DA", "मासिक वाढ" to "Monthly increase",
-    "४ महिन्यांची थकबाकी" to "Four-month arrears", "TA" to "Travel allowance", "धुलाई भत्ता (WA)" to "Washing allowance (WA)", "मासिक वाढ (६०% ते ६३% DA)" to "Monthly increase (60% to 63% DA)", "६३% DA सह एकूण वेतन" to "Gross salary with 63% DA", "मूळ वेतन" to "Basic pay",
+    "४ महिन्यांची थकबाकी" to "Four-month arrears", "TA" to "Travel allowance", "प्रवास भत्ता (TA)" to "Travel allowance (TA)", "बाल शिक्षण भत्ता (CEA)" to "Children Education Allowance (CEA)", "TA वार्षिक अंदाज (१२ महिने)" to "Estimated annual TA (12 months)", "CEA वार्षिक रक्कम" to "Annual CEA amount", "एकूण वार्षिक अंदाज" to "Estimated annual total", "धुलाई भत्ता (WA)" to "Washing allowance (WA)", "मासिक वाढ (६०% ते ६३% DA)" to "Monthly increase (60% to 63% DA)", "६३% DA सह एकूण वेतन" to "Gross salary with 63% DA", "मूळ वेतन" to "Basic pay",
     "HRA (३०%)" to "HRA (30%)", "एकूण वेतन" to "Gross salary",
     "कपात (१०%)" to "Deduction (10%)", "DC1/NPS कपात (१०%)" to "DC1/NPS deduction (10%)", "DC1/NPS कपात" to "DC1/NPS deduction",
     "हातात मिळणारे वेतन" to "Net salary", "DA" to "Dearness allowance",
