@@ -22,8 +22,7 @@ data class EmployeeProfile(
     val appointmentDate: String = "",
     val basic: String = "",
     val ta: String = "",
-    val washingAllowanceApplicable: Boolean = false,
-    val payLevel: String = ""
+    val washingAllowanceApplicable: Boolean = false
 ) {
     fun isValid(): Boolean {
         val birth = parseProfileDate(dateOfBirth)
@@ -33,8 +32,7 @@ data class EmployeeProfile(
             !birth.isAfter(LocalDate.now()) && !joined.isAfter(LocalDate.now()) &&
             !joined.isBefore(birth) &&
             basic.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true &&
-            ta.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true &&
-            (payLevel.isBlank() || payLevel.trim().toIntOrNull()?.let { it in 1..33 } == true)
+            ta.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true
     }
 
     fun calculatorDefaults(spec: CalculatorSpec): Map<String, String> {
@@ -43,7 +41,6 @@ data class EmployeeProfile(
             when (field.key) {
                 "basic" -> result[field.key] = basic
                 "ta" -> result[field.key] = ta
-                "payLevel" -> if (payLevel.isNotBlank()) result[field.key] = payLevel.trim()
                 "wa" -> result[field.key] = if (washingAllowanceApplicable) "230" else "0"
                 "da" -> if (spec.id == 2 || spec.id == 6) result[field.key] = "63"
                 "date" -> if (spec.id == 4 || spec.id == 14) result[field.key] = dateOfBirth
@@ -83,8 +80,7 @@ internal fun loadEmployeeProfile(prefs: android.content.SharedPreferences) = Emp
     prefs.getString("employee_appointment", "").orEmpty(),
     prefs.getString("employee_basic", "").orEmpty(),
     prefs.getString("employee_ta", "").orEmpty(),
-    prefs.getBoolean("employee_wa", false),
-    prefs.getString("employee_pay_level", "").orEmpty()
+    prefs.getBoolean("employee_wa", false)
 )
 
 internal fun saveEmployeeProfile(prefs: android.content.SharedPreferences, profile: EmployeeProfile) {
@@ -95,7 +91,6 @@ internal fun saveEmployeeProfile(prefs: android.content.SharedPreferences, profi
         .putString("employee_basic", profile.basic)
         .putString("employee_ta", profile.ta)
         .putBoolean("employee_wa", profile.washingAllowanceApplicable)
-        .putString("employee_pay_level", profile.payLevel.trim())
         .putBoolean("employee_profile_saved", true).apply()
 }
 
@@ -109,8 +104,7 @@ internal fun EmployeeProfileDialog(initial: EmployeeProfile, language: String, f
     var basic by remember(initial) { mutableStateOf(initial.basic) }
     var ta by remember(initial) { mutableStateOf(initial.ta) }
     var wa by remember(initial) { mutableStateOf(initial.washingAllowanceApplicable) }
-    var payLevel by remember(initial) { mutableStateOf(initial.payLevel) }
-    val profile = EmployeeProfile(en, mrName, dob, appointment, basic, ta, wa, payLevel)
+    val profile = EmployeeProfile(en, mrName, dob, appointment, basic, ta, wa)
     AlertDialog(
         onDismissRequest = { if (!firstRun) onDismiss() },
         title = { Text(if (mr) "कर्मचारी माहिती" else "Employee profile") },
@@ -123,7 +117,6 @@ internal fun EmployeeProfileDialog(initial: EmployeeProfile, language: String, f
                 OutlinedTextField(appointment, { appointment = it }, Modifier.fillMaxWidth(), label = { Text(if (mr) "नियुक्ती दिनांक" else "Date of appointment") }, placeholder = { Text("DD/MM/YYYY") }, singleLine = true)
                 OutlinedTextField(basic, { basic = it }, Modifier.fillMaxWidth(), label = { Text(if (mr) "चालू महिन्याचे मूळ वेतन" else "Current month basic") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                 OutlinedTextField(ta, { ta = it }, Modifier.fillMaxWidth(), label = { Text(if (mr) "चालू प्रवास भत्ता (TA)" else "Current TA") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
-                OutlinedTextField(payLevel, { payLevel = it }, Modifier.fillMaxWidth(), label = { Text(if (mr) "पे-लेव्हल (M-1 ते M-33, ऐच्छिक)" else "Pay level (M-1 to M-33, optional)") }, placeholder = { Text("12") }, supportingText = { Text(if (mr) "TA आणि वेतनवाढ कॅल्क्युलेटरसाठी आवश्यक." else "Used by TA and increment calculators.") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Column(Modifier.weight(1f)) {
                         Text(if (mr) "धुलाई भत्ता लागू आहे का?" else "Washing allowance applicable?")
