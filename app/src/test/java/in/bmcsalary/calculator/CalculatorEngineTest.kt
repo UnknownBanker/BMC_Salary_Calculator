@@ -126,11 +126,12 @@ class CalculatorEngineTest {
         val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
         assertEquals("63", incrementDefaults["da"])
         assertEquals("2700", incrementDefaults["ta"])
+        assertEquals("2700", profile.calculatorDefaults(calculatorCatalog.first { it.id == 9 })["ta"])
         val serviceYears = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })["years"]!!.toDouble()
         assertEquals(0.0, serviceYears % 0.5, 0.000001)
-        assertEquals(listOf("basic", "da", "ta"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
-        assertEquals(listOf("basic", "ta"), calculatorCatalog.first { it.id == 9 }.fields.map { it.key })
-        assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
+        assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
+        assertTrue(calculatorCatalog.first { it.id == 9 }.fields.isEmpty())
+        assertEquals(listOf("basic", "da", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
     }
 
     @Test fun qualifyingServiceCountsHalfYearsUsingCalendarAnniversaries() {
