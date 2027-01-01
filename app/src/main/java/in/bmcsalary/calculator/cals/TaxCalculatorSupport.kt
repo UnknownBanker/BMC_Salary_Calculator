@@ -34,5 +34,5 @@ internal object TaxCalculatorSupport {
         return afterRebate * 1.04
     }
 
-    fun money(value: Double) = "₹%,.2f".format(value)
+    fun money(value: Double) = IndianCurrency.format(value)
 }
