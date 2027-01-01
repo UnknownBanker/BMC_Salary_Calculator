@@ -308,7 +308,8 @@ private fun HomeScreen(
                         )
                     }
                     Spacer(Modifier.weight(1f))
-                }            }
+                }
+            }
         }
         item {
             OutlinedTextField(
