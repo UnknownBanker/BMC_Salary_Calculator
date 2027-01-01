@@ -27,6 +27,20 @@ private val marathiNames = mapOf(
 )
 
 private val englishText = mapOf(
+"मासिक गुंतवणूक" to "Monthly investment",
+"अपेक्षित वार्षिक परतावा (%)" to "Expected annual return (%)",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
+"सुरुवातीची गुंतवणूक" to "Initial investment",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"वार्षिक वाढ (%)" to "Annual increase (%)",
+"सध्याचा मासिक घरखर्च" to "Current monthly household expenses",
+"सध्याची निवृत्ती बचत" to "Current retirement savings",
+"निवृत्तीपूर्व अपेक्षित परतावा (%)" to "Expected pre-retirement return (%)",
+"निवृत्तीनंतर अपेक्षित परतावा (%)" to "Expected post-retirement return (%)",
+"महागाई दर (%)" to "Inflation rate (%)",
+"अपेक्षित आयुर्मान (वर्षे)" to "Life expectancy (years)",
+"अपेक्षित लक्ष्य रक्कम" to "Target amount",
+"कालावधी (वर्षे)" to "Investment period (years)",
 "नवीन वेतन आणि थकबाकीचा अंदाज" to "New pay and arrears estimate",
 "६३% महागाई भत्त्यासह वेतन" to "Salary with 63% dearness allowance",
 "वार्षिक वेतनवाढ" to "Annual increment",
@@ -106,6 +120,11 @@ internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): Ca
 }
 
 private val marathiResultLabels = mapOf(
+"SIP Calculator" to "एसआयपी कॅल्क्युलेटर",
+"Lump Sum Investment Calculator" to "एकरकमी गुंतवणूक कॅल्क्युलेटर",
+"Step-up SIP Calculator" to "स्टेप-अप एसआयपी कॅल्क्युलेटर",
+"Retirement Planning Calculator" to "निवृत्ती नियोजन कॅल्क्युलेटर",
+"Goal-based SIP Calculator" to "ध्येयासाठी एसआयपी कॅल्क्युलेटर",
     "New basic pay" to "नवीन मूळ वेतन",
     "Increment amount" to "वाढीची रक्कम",
     "Gross salary" to "एकूण वेतन",
