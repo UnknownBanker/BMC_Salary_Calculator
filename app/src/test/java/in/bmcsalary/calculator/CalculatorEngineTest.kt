@@ -266,6 +266,9 @@ class CalculatorEngineTest {
         assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
         assertEquals("60", result.lines.first { it.first == "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" }.second)
         assertEquals("₹14,10,576.92", result.lines.first { it.first == "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" }.second)
+        val adjustedWage = calculate(spec, mapOf("basic" to "50000", "gratuityWage" to "90000", "years" to "30", "elDays" to "0", "commutationFactor" to "8.194"))
+        assertEquals("₹90,000.00", adjustedWage.lines.first { it.first == "PG Act साठी वापरलेले पात्र वेतन" }.second)
+        assertEquals("₹15,57,692.31", adjustedWage.lines.first { it.first == "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" }.second)
         assertEquals("₹14,10,576.92", result.lines.first { it.first == "नियमांनुसार अधिक देय ग्रॅच्युइटी" }.second)
 
         val averagePayResult = calculate(spec, mapOf("basic" to "50000", "avg10Basic" to "60000", "years" to "30", "elDays" to "0", "commutationFactor" to "8.194"))
