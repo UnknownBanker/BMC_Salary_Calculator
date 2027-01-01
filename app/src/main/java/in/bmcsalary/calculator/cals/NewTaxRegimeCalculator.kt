@@ -10,7 +10,7 @@ object NewTaxRegimeCalculator {
         val income = values.requiredDouble("income")
         val deductions = values.requiredDouble("deduction")
         val resident = values.optionalDouble("resident", 1.0)
-        require(income >= 0 && deductions >= 0 && resident in 0.0..1.0) { "उत्पन्न, वजावट किंवा निवासी स्थिती तपासा." }
+        require(income >= 0 && deductions >= 0 && (resident == 0.0 || resident == 1.0)) { "उत्पन्न, वजावट किंवा निवासी स्थिती तपासा." }
         val taxable = TaxCalculatorSupport.taxable(income, deductions)
         val tax = TaxCalculatorSupport.tax(taxable, newRegime = true, resident = resident == 1.0)
         return CalcResult(spec.name, listOf(
