@@ -258,10 +258,20 @@ class CalculatorEngineTest {
         assertEquals("₹1,040.00", result.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
     }
 
-    @Test fun oldRegimeRebateAppliesAtFiveLakh() {
+    @Test fun oldRegimeRebateAppliesOnlyToResidentIndividuals() {
         val spec = calculatorCatalog.first { it.id == 17 }
-        val result = calculate(spec, mapOf("income" to "500000", "deduction" to "0"))
-        assertEquals("₹0.00", result.lines.first { it.first == "अंदाजित कर (४% उपकरासह)" }.second)
+        val resident = calculate(spec, mapOf("income" to "500000", "deduction" to "0", "resident" to "1"))
+        assertEquals("₹0.00", resident.lines.first { it.first == "अंदाजित कर (४% उपकरासह)" }.second)
+        val nonResident = calculate(spec, mapOf("income" to "500000", "deduction" to "0", "resident" to "0"))
+        assertEquals("₹13,000.00", nonResident.lines.first { it.first == "अंदाजित कर (४% उपकरासह)" }.second)
+    }
+
+    @Test fun newRegimeRebateAppliesOnlyToResidentIndividuals() {
+        val spec = calculatorCatalog.first { it.id == 18 }
+        val resident = calculate(spec, mapOf("income" to "1200000", "deduction" to "0", "resident" to "1"))
+        assertEquals("₹0.00", resident.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
+        val nonResident = calculate(spec, mapOf("income" to "1200000", "deduction" to "0", "resident" to "0"))
+        assertEquals("₹62,400.00", nonResident.lines.first { it.first == "अंदाजित कर (रिबेट व ४% उपकरासह)" }.second)
     }
 
     @Test fun oldVsNewComparisonReportsLowerTaxRegime() {
