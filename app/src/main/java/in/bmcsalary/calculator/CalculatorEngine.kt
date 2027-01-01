@@ -8,14 +8,14 @@ private fun f(vararg pairs: Pair<String, String>) = pairs.map { CalcField(it.fir
 
 val calculatorCatalog = listOf(
     CalculatorSpec(1,"8th Pay Salary & Arrear Calculator","Salary","नवीन वेतन आणि थकबाकीचा अंदाज",f("basic" to "सध्याचे मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)")),
-    CalculatorSpec(2,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","da" to "DA (%)","payLevel" to "पे-लेव्हल (M-1 ते M-31)")),
+    CalculatorSpec(2,"Increment Calculator July 2026","Salary","वार्षिक वेतनवाढ",f("basic" to "मूळ वेतन","da" to "DA (%)","payLevel" to "पे-लेव्हल (M-1 ते M-33)")),
     CalculatorSpec(3,"8th Pay Salary Calculator","Salary","फिटमेंट गुणकानुसार अंदाजित वेतन",f("basic" to "७वा वेतन आयोग मूळ वेतन","fitment" to "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)")),
     CalculatorSpec(4,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
     CalculatorSpec(5,"7th CPC LTA Calculator","Allowance","मूळ वेतनानुसार बीएमसी एलटीए रक्कम",f("basic" to "मूळ वेतन")),
     CalculatorSpec(6,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
     CalculatorSpec(7,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "शेवटचे मूळ वेतन","avg10Basic" to "मागील १० महिन्यांचे सरासरी पात्र वेतन (ऐच्छिक)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस","commutationFactor" to "कम्युटेशन फॅक्टर")),
     CalculatorSpec(8,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "मूळ वेतन","years" to "एकूण सेवा वर्षे")),
-    CalculatorSpec(9,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन","payLevel" to "पे-लेव्हल (M-1 ते M-31)")),
+    CalculatorSpec(9,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन","payLevel" to "पे-लेव्हल (M-1 ते M-33)")),
     CalculatorSpec(10,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन")),
     CalculatorSpec(11,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)")),
     CalculatorSpec(12,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","commuted" to "कम्युटेशन केले आहे का? (१ = होय, ० = नाही)")),
