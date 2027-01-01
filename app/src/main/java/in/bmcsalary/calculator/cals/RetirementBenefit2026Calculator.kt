@@ -25,7 +25,8 @@ object RetirementBenefit2026Calculator {
         // DCRG: 1/4 last basic per completed half-year; min 5 years,
         // max 66 half-years and ₹14 lakh under the BMC circular.
         val completedHalfYears = floor(years * 2.0).toInt()
-        val dcrgRaw = if (completedHalfYears >= 10) basic * completedHalfYears / 4.0 else 0.0
+        val dcrgHalfYears = completedHalfYears.coerceAtMost(66)
+        val dcrgRaw = if (completedHalfYears >= 10) basic * dcrgHalfYears / 4.0 else 0.0
         val dcrg = minOf(dcrgRaw, basic * 16.5, 1_400_000.0)
         // Payment of Gratuity Act: service fraction counts as a year only
         // when it exceeds six months; BMC ceiling is ₹20 lakh.
@@ -42,7 +43,7 @@ object RetirementBenefit2026Calculator {
             "पूर्ण मासिक पेन्शन + DA" to money(fullPension),
             "कम्युटेशननंतरचे मासिक पेन्शन + DA" to money(pensionAfterCommutation),
             "कम्युटेशन रक्कम (४०% × १२ × फॅक्टर)" to money(commutationValue),
-            "DCRG साठी पूर्ण सहामाही सेवा" to completedHalfYears.toString(),
+            "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" to dcrgHalfYears.toString(),
             "DCRG ग्रॅच्युइटीचा अंदाज" to money(dcrg),
             "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to money(pgGratuity),
             "नियमांनुसार अधिक देय ग्रॅच्युइटी" to money(higherGratuity),
