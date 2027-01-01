@@ -8,14 +8,17 @@ object TaAndCeaCalculator {
     const val calculatorId = 9
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         val basic = values.requiredDouble("basic")
-        require(basic >= 0) { "मूळ वेतन ऋण असू शकत नाही." }
-        val ta = if (basic < 24200.0) 1000.0 else 2700.0
+        val ta = values.requiredDouble("ta")
+        require(basic >= 0 && ta >= 0) { "मूळ वेतन किंवा TA ऋण असू शकत नाही." }
         val cea = 13500.0
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "प्रवास भत्ता (TA)" to money(ta),
             "बाल शिक्षण भत्ता (CEA)" to money(cea),
-            "एकूण" to money(ta + cea)
+            "TA वार्षिक अंदाज (१२ महिने)" to money(ta * 12.0),
+            "CEA वार्षिक रक्कम" to money(cea),
+            "एकूण वार्षिक अंदाज" to money(ta * 12.0 + cea),
+            "टीप" to "TA साठी प्रवास सुविधा, कार्यालयापासूनचे अंतर, पूर्ण महिन्याची अनुपस्थिती आणि विशेष दिव्यांग दरांची पात्रता तपासलेली नाही. CEA पात्रता व मुलांची संख्या स्वतंत्रपणे तपासा."
         ))
     }
 }

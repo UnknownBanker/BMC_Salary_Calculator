@@ -40,7 +40,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+          sdkmanager "platforms;android-37.1" "build-tools;37.0.0"
           yes | sdkmanager --licenses
 
       - name: Set up Gradle 9.9.4
@@ -59,7 +59,6 @@ jobs:
       - name: Run unit tests
         id: unit_tests
         if: ${{ inputs.run_unit_tests }}
-        continue-on-error: true
         run: gradle --no-daemon --stacktrace --console=plain testDebugUnitTest
 
       - name: Print detailed unit test failures
@@ -117,7 +116,7 @@ jobs:
 
       - name: Build debug APK
         id: build_apk
-        if: ${{ always() && steps.checkout.outcome == 'success' && steps.java.outcome == 'success' && steps.android_sdk.outcome == 'success' && steps.gradle.outcome == 'success' }}
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.java.outcome == 'success' && steps.android_sdk.outcome == 'success' && steps.gradle.outcome == 'success' && (!inputs.run_unit_tests || steps.unit_tests.outcome == 'success') }}
         run: gradle --no-daemon --stacktrace --console=plain assembleDebug
 
       - name: Generate and verify SHA-256
@@ -141,8 +140,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Mark workflow failed if unit tests failed
-        if: ${{ always() && inputs.run_unit_tests && steps.unit_tests.outcome == 'failure' }}
-        run: |
-          echo "Unit tests failed. Build and artifact steps were attempted independently."
-          exit 1

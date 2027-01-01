@@ -17,7 +17,7 @@ object HplElEncashmentCalculator {
         val elDa = da / 30.0 * elDays
         val hplPay = basic / 30.0 * hplDays
         val hplDa = da / 30.0 * hplDays
-        fun money(x: Double) = "₹%,.2f".format(x)
+        fun money(x: Double) = IndianCurrency.format(x)
         return CalcResult(spec.name, listOf(
             "EL वेतन घटक" to money(elPay),
             "EL DA घटक" to money(elDa),

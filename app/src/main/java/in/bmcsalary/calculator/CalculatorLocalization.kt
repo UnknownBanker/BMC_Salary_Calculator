@@ -18,11 +18,49 @@ private val marathiNames = mapOf(
 15 to "यूडीटी कपात कॅल्क्युलेटर",
 16 to "४% अनुदान कॅल्क्युलेटर",
 17 to "आयकर कॅल्क्युलेटर",
-18 to "नवी करपद्धती कॅल्क्युलेटर"
+18 to "नवी करपद्धती कॅल्क्युलेटर",
+19 to "एसआयपी कॅल्क्युलेटर",
+20 to "एकरकमी गुंतवणूक कॅल्क्युलेटर",
+21 to "स्टेप-अप एसआयपी कॅल्क्युलेटर",
+22 to "निवृत्ती नियोजन कॅल्क्युलेटर",
+23 to "ध्येयासाठी एसआयपी कॅल्क्युलेटर",
+24 to "एफडी कॅल्क्युलेटर",25 to "आरडी कॅल्क्युलेटर",26 to "पीपीएफ कॅल्क्युलेटर",
+27 to "एनपीएस कॅल्क्युलेटर",28 to "चक्रवाढ व्याज कॅल्क्युलेटर",29 to "ईएमआय कॅल्क्युलेटर",30 to "सीएजीआर कॅल्क्युलेटर"
 )
 
 private val englishText = mapOf(
-"नवीन वेतन आणि थकबाकीचा अंदाज" to "New pay and arrears estimate",
+"मासिक गुंतवणूक" to "Monthly investment",
+"अपेक्षित वार्षिक परतावा (%)" to "Expected annual return (%)",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
+"सुरुवातीची गुंतवणूक" to "Initial investment",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"वार्षिक वाढ (%)" to "Annual increase (%)",
+"सध्याचा मासिक घरखर्च" to "Current monthly household expenses",
+"सध्याची निवृत्ती बचत" to "Current retirement savings",
+"निवृत्तीपूर्व अपेक्षित परतावा (%)" to "Expected pre-retirement return (%)",
+"निवृत्तीनंतर अपेक्षित परतावा (%)" to "Expected post-retirement return (%)",
+"महागाई दर (%)" to "Inflation rate (%)",
+"अपेक्षित आयुर्मान (वर्षे)" to "Life expectancy (years)",
+"अपेक्षित लक्ष्य रक्कम" to "Target amount",
+"कालावधी (वर्षे)" to "Investment period (years)",
+"मुदत ठेवीची मॅच्युरिटी रक्कम" to "Fixed deposit maturity estimate",
+"मासिक आवर्ती ठेवीची मॅच्युरिटी रक्कम" to "Recurring deposit maturity estimate",
+"पीपीएफ गुंतवणुकीचा अंदाज" to "PPF investment estimate",
+"एनपीएस निवृत्ती निधी व पेन्शनचा अंदाज" to "NPS retirement corpus and pension estimate",
+"चक्रवाढ व्याज व अंतिम रक्कम" to "Compound interest and final amount",
+"कर्जाचा मासिक हप्ता व एकूण व्याज" to "Monthly loan instalment and total interest",
+"गुंतवणुकीचा वार्षिक चक्रवाढ वाढदर" to "Compound annual growth rate of an investment",
+"ठेव रक्कम" to "Deposit amount","वार्षिक व्याजदर (%)" to "Annual interest rate (%)",
+"चक्रवाढ वारंवारता (१/२/४/१२)" to "Compounding frequency (1/2/4/12)",
+"मासिक हप्ता" to "Monthly instalment","कालावधी (महिने)" to "Period (months)",
+"वार्षिक गुंतवणूक (कमाल ₹१,५०,०००)" to "Annual investment (maximum ₹150,000)",
+"कालावधी (किमान १५ वर्षे)" to "Period (minimum 15 years)",
+"सध्याचे वय" to "Current age","निवृत्तीचे वय" to "Retirement age",
+"अॅन्युइटीसाठी निधी (%)" to "Corpus allocated to annuity (%)",
+"अपेक्षित अॅन्युइटी दर (%)" to "Expected annuity rate (%)",
+"मूळ रक्कम" to "Principal amount","कर्जाची रक्कम" to "Loan amount",
+"कर्जाचा कालावधी (महिने)" to "Loan period (months)",
+"अंतिम गुंतवणूक मूल्य" to "Final investment value","नवीन वेतन आणि थकबाकीचा अंदाज" to "New pay and arrears estimate",
 "६३% महागाई भत्त्यासह वेतन" to "Salary with 63% dearness allowance",
 "वार्षिक वेतनवाढ" to "Annual increment",
 "फिटमेंट गुणकानुसार अंदाजित वेतन" to "Estimated salary using fitment factor",
@@ -44,14 +82,23 @@ private val englishText = mapOf(
 "ANM / Staff Nurse वेतन" to "ANM / Staff Nurse salary",
 "उत्पन्नकराचा प्राथमिक अंदाज" to "Indicative income tax estimate",
 "नवीन करपद्धतीचा प्राथमिक अंदाज" to "Indicative new tax regime estimate",
-"मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay",
+"मासिक गुंतवणुकीचा अंदाज; हप्ता पहिल्या आठवड्यात" to "Monthly investment estimate; instalment in the first week",
+"एकरकमी गुंतवणुकीचे भविष्यातील मूल्य" to "Future value of a lump-sum investment",
+"दरवर्षी वाढणाऱ्या एसआयपीचा अंदाज" to "Estimate for an SIP that increases every year",
+"वय ५८ नुसार निवृत्ती निधीचे नियोजन" to "Retirement corpus planning at age 58",
+"आर्थिक लक्ष्य गाठण्यासाठी आवश्यक मासिक एसआयपी" to "Monthly SIP required to reach a financial goal",
+"मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay", "शेवटचे मूळ वेतन" to "Last drawn basic pay",
+"पे-लेव्हल (M-1 ते M-33)" to "Pay level (M-1 to M-33)",
 "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)" to "Fitment factor (1.83, 2.28, 2.57, 2.86 or 3.833)",
 "मूळ वेतन राउंडिंग (१०० किंवा १)" to "Basic pay rounding (100 or 1)",
 "प्रवास भत्ता" to "Travel allowance", "धुलाई भत्ता" to "Washing allowance", "DA (%)" to "DA (%)",
 "७वा वेतन आयोग मूळ वेतन" to "7th CPC basic pay",
 "जन्मदिनांक (DD/MM/YYYY)" to "Date of birth (DD/MM/YYYY)",
+"ज्या दिनांकापर्यंत वय काढायचे (DD/MM/YYYY, ऐच्छिक)" to "Calculate age as of (DD/MM/YYYY, optional)",
 "DA (%)" to "DA (%)", "पात्र सेवा वर्षे" to "Qualifying service (years)",
 "EL शिल्लक दिवस" to "EL balance (days)", "कम्युटेशन फॅक्टर" to "Commutation factor",
+"मागील १० महिन्यांचे सरासरी पात्र वेतन (ऐच्छिक)" to "Average pensionable pay over the last 10 months (optional)",
+"निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)" to "Resident taxpayer? (1 = Yes, 0 = No; blank = Yes)",
 "एकूण सेवा वर्षे" to "Total service (years)", "मूळ निवृत्तीवेतन" to "Basic pension",
 "वार्षिक उत्पन्न" to "Annual income", "जुन्या पद्धतीतील वजावट" to "Old-regime deductions",
 "नव्या पद्धतीतील वजावट" to "New-regime deductions",
@@ -79,7 +126,7 @@ private val englishText = mapOf(
 
 private val marathiDescriptions = mapOf(
 "Salary" to "वेतन", "Retirement" to "निवृत्ती", "Allowance" to "भत्ते",
-"Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "उपयुक्तता", "Loan" to "कर्ज"
+"Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "उपयुक्तता", "Loan" to "कर्ज", "Investment" to "गुंतवणूक"
 )
 
 internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): CalculatorSpec {
@@ -92,7 +139,19 @@ internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): Ca
 }
 
 private val marathiResultLabels = mapOf(
-    "New basic pay" to "नवीन मूळ वेतन",
+"SIP Calculator" to "एसआयपी कॅल्क्युलेटर",
+"Lump Sum Investment Calculator" to "एकरकमी गुंतवणूक कॅल्क्युलेटर",
+"Step-up SIP Calculator" to "स्टेप-अप एसआयपी कॅल्क्युलेटर",
+"Retirement Planning Calculator" to "निवृत्ती नियोजन कॅल्क्युलेटर",
+"Goal-based SIP Calculator" to "ध्येयासाठी एसआयपी कॅल्क्युलेटर",
+    "Fixed Deposit Calculator" to "एफडी कॅल्क्युलेटर",
+"Recurring Deposit Calculator" to "आरडी कॅल्क्युलेटर",
+"PPF Calculator" to "पीपीएफ कॅल्क्युलेटर",
+"NPS Calculator" to "एनपीएस कॅल्क्युलेटर",
+"Compound Interest Calculator" to "चक्रवाढ व्याज कॅल्क्युलेटर",
+"EMI Calculator" to "ईएमआय कॅल्क्युलेटर",
+"CAGR Calculator" to "सीएजीआर कॅल्क्युलेटर",
+"New basic pay" to "नवीन मूळ वेतन",
     "Increment amount" to "वाढीची रक्कम",
     "Gross salary" to "एकूण वेतन",
     "Dearness allowance" to "महागाई भत्ता",
@@ -112,11 +171,49 @@ private val marathiResultLabels = mapOf(
 )
 
 private val englishResultLabels = mapOf(
+"मूळ ठेव" to "Principal deposit","अंदाजित व्याज" to "Estimated interest",
+"मॅच्युरिटी रक्कम" to "Maturity amount","प्रभावी वार्षिक परतावा" to "Effective annual yield",
+"गृहीतक" to "Assumption","एकूण जमा रक्कम" to "Total deposits",
+"मूळ रक्कम" to "Principal amount","अंतिम रक्कम" to "Final amount",
+"निवृत्तीवेळचा अंदाजित निधी" to "Estimated retirement corpus",
+"अॅन्युइटीसाठी निधी" to "Corpus allocated to annuity","एकरकमी रक्कम" to "Lump-sum amount",
+"अंदाजित मासिक पेन्शन" to "Estimated monthly pension","मासिक ईएमआय" to "Monthly EMI",
+"एकूण परतफेड" to "Total repayment","मूळ कर्ज रक्कम" to "Principal loan amount",
+"वार्षिक चक्रवाढ वाढदर (CAGR)" to "Compound annual growth rate (CAGR)",
+"अंतिम गुंतवणूक मूल्य" to "Final investment value","एकूण वाढ" to "Total growth",
+"एकूण परतावा" to "Total return","एकूण गुंतवणूक" to "Total investment",
+"अंदाजित परतावा" to "Estimated returns",
+"अंतिम अंदाजित रक्कम" to "Estimated future value",
+"सुरुवातीची गुंतवणूक" to "Initial investment",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"आवश्यक मासिक एसआयपी" to "Required monthly SIP",
+"वार्षिक वाढ" to "Annual step-up",
+"लक्ष्य रक्कम" to "Target amount",
+"सध्याचा मासिक घरखर्च" to "Current monthly household expenses",
+"सध्याची निवृत्ती बचत" to "Current retirement savings",
+"निवृत्तीपूर्व अपेक्षित परतावा (%)" to "Expected pre-retirement return (%)",
+"निवृत्तीनंतर अपेक्षित परतावा (%)" to "Expected post-retirement return (%)",
+"महागाई दर (%)" to "Inflation rate (%)",
+"अपेक्षित आयुर्मान (वर्षे)" to "Life expectancy (years)",
+"निवृत्तीपर्यंतचे महिने" to "Months until retirement",
+"निवृत्तीच्या वेळी अपेक्षित मासिक खर्च" to "Expected monthly expenses at retirement",
+"आवश्यक निवृत्ती निधी" to "Required retirement corpus",
+"सध्याच्या बचतीचे निवृत्तीवेळचे मूल्य" to "Future value of current savings",
+"निधीतील तूट" to "Retirement corpus shortfall",
+"अतिरिक्त निधी" to "Retirement corpus surplus",
+"हप्ता भरण्याचे गृहीतक" to "Instalment timing assumption",
+"वर्ष " to "Year ",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
+"अपेक्षित वार्षिक परतावा (%)" to "Expected annual return (%)",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"जन्मदिनांक" to "Date of birth",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
     "जन्मदिनांक" to "Date of birth", "गणना दिनांक" to "Calculation date", "वय" to "Age",
     "सूचना" to "Notice", "६०% DA एकूण वेतन" to "Gross salary at 60% DA",
     "६३% DA एकूण वेतन" to "Gross salary at 63% DA", "मासिक वाढ" to "Monthly increase",
-    "४ महिन्यांची थकबाकी" to "Four-month arrears", "TA" to "Travel allowance", "धुलाई भत्ता (WA)" to "Washing allowance (WA)", "मासिक वाढ (६०% ते ६३% DA)" to "Monthly increase (60% to 63% DA)", "६३% DA सह एकूण वेतन" to "Gross salary with 63% DA", "मूळ वेतन" to "Basic pay",
-    "HRA (३०%)" to "HRA (30%)", "एकूण वेतन" to "Gross salary",
+    "४ महिन्यांची थकबाकी" to "Four-month arrears", "TA" to "Travel allowance", "प्रवास भत्ता (TA)" to "Travel allowance (TA)", "बाल शिक्षण भत्ता (CEA)" to "Children Education Allowance (CEA)", "TA वार्षिक अंदाज (१२ महिने)" to "Estimated annual TA (12 months)", "CEA वार्षिक रक्कम" to "Annual CEA amount", "एकूण वार्षिक अंदाज" to "Estimated annual total", "धुलाई भत्ता (WA)" to "Washing allowance (WA)", "मासिक वाढ (६०% ते ६३% DA)" to "Monthly increase (60% to 63% DA)", "६३% DA सह एकूण वेतन" to "Gross salary with 63% DA", "मूळ वेतन" to "Basic pay",
+    "HRA (३०%)" to "HRA (30%)",
+    "HRA (24%)" to "HRA (24%)", "HRA (27%)" to "HRA (27%)", "HRA (30%)" to "HRA (30%)", "एकूण वेतन" to "Gross salary",
     "कपात (१०%)" to "Deduction (10%)", "DC1/NPS कपात (१०%)" to "DC1/NPS deduction (10%)", "DC1/NPS कपात" to "DC1/NPS deduction",
     "हातात मिळणारे वेतन" to "Net salary", "DA" to "Dearness allowance",
     "TA" to "Travel allowance", "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" to "Pensionable pay (50% of basic)",
@@ -141,7 +238,29 @@ private val englishResultLabels = mapOf(
     "जुन्या करपद्धतीनुसार कर" to "Tax under old regime",
     "नव्या करपद्धतीनुसार कर" to "Tax under new regime",
     "एकूण व्याज" to "Total interest", "अनुदान रक्कम" to "Subsidy amount",
-    "DA (६३%)" to "DA (63%)", "६३% DA सह मासिक निवृत्तीवेतन" to "Monthly pension with 63% DA",
+    "DA (६३%)" to "DA (63%)",
+    "पेन्शनपात्र वेतन (अंतिम वेतन / १० महिन्यांची सरासरी यांपैकी लाभदायक ५०%)" to "Pensionable pay (50% of the more beneficial last pay or 10-month average)",
+    "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" to "Eligible completed half-year periods for DCRG",
+    "पूर्ण सहामाही सेवा कालखंड" to "Completed half-year service periods",
+    "मूळ वेतन राउंडिंग" to "Basic pay rounding",
+    "DA दर" to "DA rate",
+    "एकूण परिलब्धी (Basic + DA)" to "Total emoluments (Basic + DA)",
+    "जुनी पद्धत - करपात्र उत्पन्न" to "Old regime - taxable income",
+    "जुनी पद्धत - कर (४% उपकरासह)" to "Old regime - tax (including 4% cess)",
+    "नवी पद्धत - करपात्र उत्पन्न" to "New regime - taxable income",
+    "नवी पद्धत - कर (४% उपकरासह)" to "New regime - tax (including 4% cess)",
+    "कमी कर असलेली पद्धत" to "Lower-tax regime",
+    "LTA रक्कम" to "LTA amount",
+    "UPS एकरकमी रक्कम" to "UPS lump-sum amount",
+    "४% अनुदान रक्कम" to "4% subsidy amount",
+    "पात्र कर्जावरील व्याज (अनुपाती आधार)" to "Eligible loan interest (proportional basis)",
+    "UDT कपात" to "UDT deduction",
+    "कपातीनंतरची रक्कम" to "Amount after deduction",
+    "निवृत्ती दिनांक (वय ५८)" to "Retirement date (age 58)",
+    "PG Act साठी वापरलेले पात्र वेतन" to "Eligible wages used for PG Act gratuity",
+    "PG Act साठी पात्र मासिक वेतन (ऐच्छिक)" to "Eligible monthly wages for PG Act (optional)",
+    "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to "Payment of Gratuity Act gratuity (maximum ₹2 million)",
+    "नियमांनुसार अधिक देय ग्रॅच्युइटी" to "Higher gratuity payable under applicable BMC rules", "६३% DA सह मासिक निवृत्तीवेतन" to "Monthly pension with 63% DA",
     "कम्युटेशनपूर्व मासिक पेन्शन + DA" to "Monthly pension + DA before commutation",
     "कम्युटेशन कपात (४०% मॉडेल)" to "Commutation deduction (40% model)",
     "कम्युटेशननंतर मासिक पेन्शन + DA" to "Monthly pension + DA after commutation",
@@ -231,7 +350,13 @@ private val englishResultLabels = mapOf(
 )
 
 private val englishResultValues = mapOf(
-    "वेतन आणि TA ऋण असू शकत नाही." to "Salary and travel allowance cannot be negative.",
+"प्रत्येक महिन्याच्या पहिल्या आठवड्यात (५ तारीख)" to "First week of each month (5th)",
+"निवृत्ती दिनांक उलटला; गुंतवणुकीसाठी कालावधी उपलब्ध नाही." to "Retirement date has passed; no investment period remains.",
+    "निश्चित दर व निवडलेल्या वारंवारतेनुसार चक्रवाढ; कर व TDS वगळले." to "Compounded at the selected frequency using a fixed rate; tax and TDS excluded.",
+"मासिक हप्ता महिन्याच्या सुरुवातीला; त्रैमासिक चक्रवाढीचा समतुल्य मासिक दर. प्रत्यक्ष बँक पद्धत वेगळी असू शकते." to "Monthly instalments assumed at the start of each month using a monthly equivalent of quarterly compounding. Actual bank methods may differ.",
+"प्रत्येक आर्थिक वर्षाच्या सुरुवातीला वार्षिक योगदान; स्थिर व्याजदर. प्रत्यक्ष PPF व्याज मासिक किमान शिल्लक व सरकारी दरानुसार." to "Annual contribution assumed at the start of each financial year with a fixed rate. Actual PPF interest depends on monthly minimum balance and notified government rates.",
+"मासिक हप्ता महिन्याच्या सुरुवातीला; स्थिर परतावा. अॅन्युइटी व एकरकमी वाटप हे वापरकर्त्याचे गृहीतक; लागू NPS निर्गमन नियम तपासा." to "Monthly contribution assumed at the start of each month with a fixed return. Annuity and lump-sum allocation are user assumptions; verify applicable NPS exit rules.",
+"स्थिर मासिक व्याजदर व समान मासिक हप्ते; शुल्क, विमा व पूर्वपरतफेड वगळली." to "Fixed monthly interest rate and equal monthly instalments; fees, insurance and prepayments excluded.","वेतन आणि TA ऋण असू शकत नाही." to "Salary and travel allowance cannot be negative.",
     "मूळ वेतन किंवा DA दर तपासा." to "Check the basic pay or DA rate.",
     "इनपुट तपासा." to "Check the input values.",
     "वेतन आणि ग्रेड पे ऋण असू शकत नाही." to "Pay and grade pay cannot be negative.",
@@ -239,6 +364,15 @@ private val englishResultValues = mapOf(
     "दोन्ही दिनांक YYYY-MM-DD स्वरूपात भरा." to "Enter both dates in YYYY-MM-DD format.",
     "गणना दिनांक जन्मदिनांकापूर्वी असू शकत नाही." to "The calculation date cannot be before the date of birth.",
     "जन्मदिनांक DD/MM/YYYY स्वरूपात भरा." to "Enter the date of birth in DD/MM/YYYY format.",
+    "जन्मदिनांक भविष्यातील असू शकत नाही." to "Date of birth cannot be in the future.",
+    "पे-लेव्हल पूर्ण संख्या असावा." to "Pay level must be a whole number.",
+    "मूळ वेतन किंवा पे-लेव्हल तपासा." to "Check the basic pay or pay level.",
+    "उत्पन्न, वजावट किंवा निवासी स्थिती तपासा." to "Check income, deductions or residential status.",
+    "८७अ रिबेट फक्त निवासी व्यक्तीस लागू. वयाधारित सवलती, विशेष दराचे उत्पन्न व अधिभार समाविष्ट नाहीत." to "Section 87A rebate applies only to resident individuals. Age-based concessions, special-rate income and surcharge are excluded.",
+    "८७अ रिबेट फक्त निवासी व्यक्तीस लागू. पात्र वजावटच इनपुटमध्ये द्या; अधिभार व विशेष दराचे उत्पन्न समाविष्ट नाही." to "Section 87A rebate applies only to resident individuals. Enter only eligible deductions; surcharge and special-rate income are excluded.",
+    "HRA दर DA नुसार आहे; महापालिका निवासस्थानधारकांसाठी स्वतंत्र नियम लागू होऊ शकतात. TA साठी प्रवास सुविधा, अंतर, अनुपस्थिती व विशेष दिव्यांग दरांची पात्रता तपासलेली नाही." to "HRA follows the DA threshold; separate rules may apply to employees in municipal quarters. TA exclusions for transport facilities, distance, absence and special disability rates are not evaluated.",
+    "TA साठी प्रवास सुविधा, कार्यालयापासूनचे अंतर, पूर्ण महिन्याची अनुपस्थिती आणि विशेष दिव्यांग दरांची पात्रता तपासलेली नाही. CEA पात्रता व मुलांची संख्या स्वतंत्रपणे तपासा." to "TA eligibility exclusions for transport facilities, workplace distance, full-month absence and special disability rates are not evaluated. Verify CEA eligibility and number of children separately.",
+    "DCRG व Payment of Gratuity Act यांपैकी अधिक रक्कम दाखवली आहे. PG Act पात्रता सर्व कर्मचारी गटांना लागू असेलच असे नाही; संबंधित सेवा नियम तपासा. DCRG: किमान ५ वर्षे, कमाल ६६ सहामाही व ₹१४ लाख. PG Act: सहा महिन्यांपेक्षा जास्त अपूर्ण सेवा पुढील वर्ष म्हणून आणि कमाल ₹२० लाख." to "The higher of DCRG and Payment of Gratuity Act gratuity is shown. PG Act eligibility may not apply to every employee group; verify the applicable service rules. DCRG: minimum 5 years, maximum 66 half-years and ₹1.4 million. PG Act: a service fraction exceeding six months counts as a full year, with a ₹2 million ceiling.",
     "कालखंड आणि DA दरांच्या गृहीतकांवर आधारित; सेवा नोंदी व अधिकृत आदेशांशी पडताळणी आवश्यक." to "Based on assumed periods and DA rates; verify against service records and official orders.",
     "DCRG आणि PG Act ग्रॅच्युइटी हे पर्यायी नियमाधारित पर्याय आहेत; दोन्ही एकत्रित देय समजू नयेत. पात्र सेवा व कम्युटेशन फॅक्टर सेवा नोंदींनुसार तपासा." to "DCRG and Payment of Gratuity Act gratuity are alternative rule-based methods; do not treat both as payable together. Verify qualifying service and commutation factor against service records.",
     "८व्या वेतन आयोगाचे अधिकृत वेतन मॅट्रिक्स उपलब्ध नसल्याने हा केवळ परिस्थिती-आधारित अंदाज आहे." to "The official 8th Pay Commission pay matrix is not available; this is an illustrative estimate only.",
@@ -287,12 +421,49 @@ internal fun localizedHistoryText(entry: String, language: String): String {
             } else {
                 val label = row.substring(0, separator)
                 val value = row.substring(separator + 2)
-                val localizedLabel = if (language == "en") labelsToEnglish[label] ?: label else labelsToMarathi[label] ?: label
+                val localizedLabel = if (language == "en") englishResultLabel(label) else labelsToMarathi[label] ?: label
                 val localizedValue = if (language == "en") englishResultValues[value] ?: value else value
                 "$localizedLabel: $localizedValue"
             }
         }
     }.joinToString("\n")
+}
+
+private fun englishResultLabel(label: String): String {
+    val suffixes = listOf(" — नवीन" to " — New", " — वाढ" to " — Increase")
+    suffixes.forEach { (marathiSuffix, englishSuffix) ->
+        if (label.endsWith(marathiSuffix)) {
+            val base = label.removeSuffix(marathiSuffix)
+            return (englishResultLabels[base] ?: base) + englishSuffix
+        }
+    }
+    if (label.startsWith("कालखंड ")) {
+        val parts = label.split(" – ")
+        if (parts.size == 4) {
+            val monthNames = mapOf(
+                "जानेवारी २०२६" to "Jan 2026", "जून २०२६" to "Jun 2026",
+                "जुलै २०२६" to "Jul 2026", "डिसेंबर २०२६" to "Dec 2026",
+                "जानेवारी २०२७" to "Jan 2027", "जून २०२७" to "Jun 2027",
+                "जुलै २०२७" to "Jul 2027", "डिसेंबर २०२७" to "Dec 2027",
+                "जानेवारी २०२८" to "Jan 2028", "जून २०२८" to "Jun 2028",
+                "जुलै २०२८" to "Jul 2028", "डिसेंबर २०२८" to "Dec 2028"
+            )
+            val tailNames = mapOf(
+                "जुने मूळ वेतन" to "Old basic pay",
+                "नवीन मूळ वेतन" to "Revised basic pay",
+                "जुना DA दर" to "Old DA rate",
+                "नवीन DA दर" to "New DA rate",
+                "मूळ वेतन फरक" to "Basic pay difference",
+                "DA फरक" to "DA difference",
+                "मासिक एकूण फरक" to "Total monthly difference",
+                "सहा महिन्यांची थकबाकी" to "Six-month arrears"
+            )
+            val period = "Period " + parts[0].removePrefix("कालखंड ")
+            return "$period – ${monthNames[parts[1]] ?: parts[1]} – ${monthNames[parts[2]] ?: parts[2]} – ${tailNames[parts[3]] ?: parts[3]}"
+        }
+    }
+    if (label.startsWith("वर्ष ") && label.endsWith(" गुंतवणूक")) return "Year " + label.removePrefix("वर्ष ").removeSuffix(" गुंतवणूक") + " investment"
+    return englishResultLabels[label] ?: label
 }
 
 internal fun localizedResult(result: CalcResult, language: String): CalcResult {
@@ -304,7 +475,7 @@ internal fun localizedResult(result: CalcResult, language: String): CalcResult {
     } else {
         result.copy(
             title = result.title,
-            lines = result.lines.map { (label, value) -> (englishResultLabels[label] ?: label) to (englishResultValues[value] ?: value) }
+            lines = result.lines.map { (label, value) -> englishResultLabel(label) to (englishResultValues[value] ?: value) }
         )
     }
 }

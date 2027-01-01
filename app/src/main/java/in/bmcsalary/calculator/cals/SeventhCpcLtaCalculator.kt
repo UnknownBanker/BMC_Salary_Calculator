@@ -19,7 +19,7 @@ object SeventhCpcLtaCalculator {
             basic <= 59600.0 -> 14625.0
             else -> 15750.0
         }
-        fun money(value: Double) = "₹%,.2f".format(value)
+        fun money(value: Double) = IndianCurrency.format(value)
 
         return CalcResult(spec.name, listOf(
             "मूळ वेतन" to money(basic),

@@ -98,7 +98,7 @@ private fun SalaryCalculatorApp(
     var tab by remember { mutableIntStateOf(0) }
     var previousTab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("सर्व") }
+    var category by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<CalcResult?>(null) }
     val historyPreferences = remember(context) { context.getSharedPreferences("calc_history", 0) }
     var history by remember {
@@ -165,7 +165,8 @@ private fun SalaryCalculatorApp(
                     spec = localizedCalculatorSpec(selected!!, language), language = language, result = result,
                     profile = employeeProfile,
                     onCalculate = { values ->
-                        val attempt = runCatching { calculate(selected!!, values) }
+                        val calculationValues = employeeProfile.calculatorDefaults(selected!!).toMutableMap().apply { if (selected!!.id == 22) put("dob", employeeProfile.dateOfBirth); putAll(values) }
+                        val attempt = runCatching { calculate(selected!!, calculationValues) }
                         val rawResult = attempt.getOrElse { error -> CalcResult(selected!!.name, listOf("सूचना" to (error.message ?: "इनपुट तपासा."))) }
                         result = localizedResult(rawResult, language)
                         if (attempt.isSuccess) {
@@ -178,10 +179,10 @@ private fun SalaryCalculatorApp(
                     onShare = {
                         result?.let {
                             val csv = buildString {
-                                append("Field,Value\\r\\n")
+                                append("Field,Value\r\n")
                                 it.lines.forEach { (label, value) ->
                                     fun quote(cell: String) = "\"" + cell.replace("\"", "\"\"") + "\""
-                                    append(quote(label)).append(',').append(quote(value)).append("\\r\\n")
+                                    append(quote(label)).append(',').append(quote(value)).append("\r\n")
                                 }
                             }
                             val exportDir = java.io.File(context.cacheDir, "shared_results").apply { mkdirs() }
@@ -238,19 +239,19 @@ private fun HomeScreen(
         Triple("Tax", if (mr) "कर" else "Tax", Icons.Rounded.ReceiptLong),
         Triple("Pension", if (mr) "निवृत्तीवेतन" else "Pension", Icons.Rounded.Savings),
         Triple("Loan", if (mr) "कर्ज" else "Loan", Icons.Rounded.RequestQuote),
+        Triple("Investment", if (mr) "गुंतवणूक" else "Investments", Icons.Rounded.TrendingUp),
         Triple("Utility", if (mr) "इतर" else "Other", Icons.Rounded.Calculate)
     )
     val filtered = calculatorCatalog.filter { original ->
         val shown = localizedCalculatorSpec(original, language)
-        (category == "सर्व" || original.category == category) && (shown.name.contains(query, true) || shown.description.contains(query, true))
+        category.isNotBlank() && original.category == category && (shown.name.contains(query, true) || shown.description.contains(query, true))
     }.let { items ->
         if (category == "Salary" && query.isBlank()) {
             val salaryOrder = listOf(6, 15, 2, 3, 1)
             items.sortedBy { salaryOrder.indexOf(it.id).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         } else items
     }
-    val popular = listOf(6, 7, 11).mapNotNull { id -> calculatorCatalog.find { it.id == id } }
-
+    
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
             Surface(
@@ -260,36 +261,67 @@ private fun HomeScreen(
                 color = MaterialTheme.colorScheme.surface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-                            Icon(Icons.Rounded.Badge, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(22.dp))
-                        }
-                        Spacer(Modifier.width(9.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(if (mr) "कर्मचारी माहिती" else "EMPLOYEE PROFILE", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                            Text(if (mr) "माहिती बदलण्यासाठी टॅप करा" else "Tap to edit profile", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
-                        }
-                        Icon(Icons.Rounded.Edit, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text(if (mr) profile.marathiName else profile.englishName, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Column(
+                    Modifier.fillMaxWidth().height(243.dp).padding(20.dp),
+                    verticalArrangement = Arrangement.Top
+                ) {
                     val dob = homeProfileDate(profile.dateOfBirth)
                     val age = dob?.let { Period.between(it, LocalDate.now()) }
                     val retirement = dob?.let { retirementDateForProfile(it) }
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ProfileInfoCell(if (mr) "जन्मतारीख" else "DATE OF BIRTH", dob?.format(homeDateFormatter) ?: "—", Modifier.weight(1f))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Icon(
+                                Icons.Rounded.Badge,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(8.dp).size(22.dp)
+                            )
+                        }
+                        Text(
+                            if (mr) profile.marathiName else profile.englishName,
+                            modifier = Modifier.weight(1f),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
                         ProfileInfoCell(
                             if (mr) "सध्याचे वय" else "CURRENT AGE",
                             age?.let { if (mr) "${it.years} वर्षे ${it.months} महिने" else "${it.years}y ${it.months}m" } ?: "—",
                             Modifier.weight(1f)
                         )
+                        Icon(
+                            Icons.Rounded.Edit,
+                            contentDescription = if (mr) "माहिती बदला" else "Edit profile",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
-                    ProfileInfoCell(
-                        if (mr) "निवृत्ती दिनांक (वय ५८)" else "DATE OF RETIREMENT (AGE 58)",
-                        retirement?.format(homeDateFormatter) ?: "—",
-                        Modifier.fillMaxWidth()
-                    )
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        ProfileInfoCell(
+                            if (mr) "निवृत्ती दिनांक (वय ५८)" else "DATE OF RETIREMENT (AGE 58)",
+                            retirement?.format(homeDateFormatter) ?: "—",
+                            Modifier.weight(1f)
+                        )
+                        ProfileInfoCell(
+                            if (mr) "जन्मतारीख" else "DATE OF BIRTH",
+                            dob?.format(homeDateFormatter) ?: "—",
+                            Modifier.weight(1f)
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -315,7 +347,7 @@ private fun HomeScreen(
                         rowItems.forEach { (key, label, icon) ->
                             val isSelected = category == key
                             Surface(
-                                onClick = { onCategoryChange(if (isSelected) "सर्व" else key) },
+                                onClick = { onCategoryChange(if (isSelected) "" else key) },
                                 modifier = Modifier.weight(1f), shape = RoundedCornerShape(17.dp),
                                 color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant)
@@ -332,35 +364,49 @@ private fun HomeScreen(
                 }
             }
         }
-        if (query.isBlank() && category == "सर्व") {
+        if (category.isBlank()) {
             item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (mr) "लोकप्रिय कॅल्क्युलेटर्स" else "Popular calculators", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.weight(1f))
-                    Text(if (mr) "निवडक" else "QUICK PICKS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            items(popular, key = { "popular-${it.id}" }) { spec -> CalculatorRow(spec, language, onSelect) }
-        }
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (mr) "सर्व कॅल्क्युलेटर्स" else "All calculators", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.weight(1f))
-                Text("${filtered.size} ${if (mr) "उपलब्ध" else "available"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        if (filtered.isEmpty()) {
-            item {
-                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
+                Surface(
+                    Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                ) {
                     Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Rounded.SearchOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Rounded.Category, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
                         Spacer(Modifier.height(8.dp))
-                        Text(if (mr) "कॅल्क्युलेटर सापडला नाही." else "No calculator found.")
+                        Text(
+                            if (mr) "कॅल्क्युलेटर पाहण्यासाठी आधी कॅटेगरी निवडा." else "Select a category to view its calculators.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
         } else {
-            items(filtered, key = { it.id }) { spec -> CalculatorRow(spec, language, onSelect) }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        categories.firstOrNull { it.first == category }?.second ?: category,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Text("${filtered.size} ${if (mr) "उपलब्ध" else "available"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (filtered.isEmpty()) {
+                item {
+                    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
+                        Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Rounded.SearchOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(30.dp))
+                            Spacer(Modifier.height(8.dp))
+                            Text(if (mr) "या कॅटेगरीत कॅल्क्युलेटर सापडला नाही." else "No calculator found in this category.")
+                        }
+                    }
+                }
+            } else {
+                items(filtered, key = { it.id }) { spec -> CalculatorRow(spec, language, onSelect) }
+            }
         }
     }
 }
@@ -442,6 +488,7 @@ private fun CalculatorScreen(
             spec.fields.forEach {
                 put(it.key, if (it.key == "fitment") "2.57"
                 else if (it.key == "rate" && spec.id == 15) "3"
+                else if (it.key == "resident") "1"
                 else if (it.key == "retAge") "58"
                 else if (it.key == "date" || it.key == "asOf") ""
                 else "")

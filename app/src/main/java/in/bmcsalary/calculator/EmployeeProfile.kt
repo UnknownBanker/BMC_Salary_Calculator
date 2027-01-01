@@ -31,12 +31,13 @@ data class EmployeeProfile(
             birth != null && joined != null &&
             !birth.isAfter(LocalDate.now()) && !joined.isAfter(LocalDate.now()) &&
             !joined.isBefore(birth) &&
-            basic.toDoubleOrNull()?.let { it >= 0 } == true &&
-            ta.toDoubleOrNull()?.let { it >= 0 } == true
+            basic.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true &&
+            ta.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true
     }
 
     fun calculatorDefaults(spec: CalculatorSpec): Map<String, String> {
         val result = mutableMapOf<String, String>()
+        if (spec.id == 2 || spec.id == 6 || spec.id == 9) result["ta"] = ta
         spec.fields.forEach { field ->
             when (field.key) {
                 "basic" -> result[field.key] = basic
@@ -47,14 +48,22 @@ data class EmployeeProfile(
                 "years" -> {
                     val start = parseProfileDate(appointmentDate)
                     if (start != null && !start.isAfter(LocalDate.now())) {
-                        val days = ChronoUnit.DAYS.between(start, LocalDate.now())
-                        result[field.key] = String.format(java.util.Locale.US, "%.2f", days / 365.25)
+                        val completedHalfYears = completedQualifyingHalfYears(start, LocalDate.now())
+                        result[field.key] = String.format(java.util.Locale.US, "%.1f", completedHalfYears / 2.0)
                     }
                 }
             }
         }
         return result
     }
+}
+
+internal fun completedQualifyingHalfYears(start: LocalDate, end: LocalDate): Long {
+    if (end.isBefore(start)) return 0L
+    var periods = (ChronoUnit.MONTHS.between(start, end).coerceAtLeast(0) / 6L)
+    while (!start.plusMonths((periods + 1L) * 6L).isAfter(end)) periods++
+    while (start.plusMonths(periods * 6L).isAfter(end)) periods--
+    return periods
 }
 
 private val profileDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
