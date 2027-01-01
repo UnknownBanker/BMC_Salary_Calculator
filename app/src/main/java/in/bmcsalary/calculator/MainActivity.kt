@@ -178,10 +178,10 @@ private fun SalaryCalculatorApp(
                     onShare = {
                         result?.let {
                             val csv = buildString {
-                                append("Field,Value\\r\\n")
+                                append("Field,Value\r\n")
                                 it.lines.forEach { (label, value) ->
                                     fun quote(cell: String) = "\"" + cell.replace("\"", "\"\"") + "\""
-                                    append(quote(label)).append(',').append(quote(value)).append("\\r\\n")
+                                    append(quote(label)).append(',').append(quote(value)).append("\r\n")
                                 }
                             }
                             val exportDir = java.io.File(context.cacheDir, "shared_results").apply { mkdirs() }
