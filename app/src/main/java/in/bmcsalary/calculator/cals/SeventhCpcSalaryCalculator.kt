@@ -29,7 +29,6 @@ object SeventhCpcSalaryCalculator {
             add("TA" to money(ta))
             if (wa > 0.0) add("धुलाई भत्ता (WA)" to money(wa))
             add("एकूण वेतन" to money(gross))
-            add("हातात मिळणारे वेतन" to money(gross))
         }
 
         return CalcResult(spec.name, resultLines)
