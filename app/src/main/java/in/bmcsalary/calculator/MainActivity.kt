@@ -263,16 +263,27 @@ private fun HomeScreen(
             ) {
                 Column(
                     Modifier.fillMaxWidth().height(243.dp).padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.Top
                 ) {
                     val dob = homeProfileDate(profile.dateOfBirth)
                     val age = dob?.let { Period.between(it, LocalDate.now()) }
                     val retirement = dob?.let { retirementDateForProfile(it) }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Top,
+                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Icon(
+                                Icons.Rounded.Badge,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(8.dp).size(22.dp)
+                            )
+                        }
                         Text(
                             if (mr) profile.marathiName else profile.englishName,
                             modifier = Modifier.weight(1f),
@@ -291,7 +302,7 @@ private fun HomeScreen(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Spacer(Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -308,6 +319,9 @@ private fun HomeScreen(
                             Modifier.weight(1f)
                         )
                     }
+                    Spacer(Modifier.height(4.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Spacer(Modifier.weight(1f))
                 }
             }
         }
