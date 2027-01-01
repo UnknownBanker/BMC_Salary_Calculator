@@ -47,8 +47,9 @@ data class EmployeeProfile(
                 "years" -> {
                     val start = parseProfileDate(appointmentDate)
                     if (start != null && !start.isAfter(LocalDate.now())) {
-                        val days = ChronoUnit.DAYS.between(start, LocalDate.now())
-                        result[field.key] = String.format(java.util.Locale.US, "%.2f", days / 365.25)
+                        val completedMonths = ChronoUnit.MONTHS.between(start, LocalDate.now()).coerceAtLeast(0)
+                        val completedHalfYears = completedMonths / 6
+                        result[field.key] = String.format(java.util.Locale.US, "%.1f", completedHalfYears / 2.0)
                     }
                 }
             }
