@@ -47,8 +47,7 @@ data class EmployeeProfile(
                 "years" -> {
                     val start = parseProfileDate(appointmentDate)
                     if (start != null && !start.isAfter(LocalDate.now())) {
-                        val completedMonths = ChronoUnit.MONTHS.between(start, LocalDate.now()).coerceAtLeast(0)
-                        val completedHalfYears = completedMonths / 6
+                        val completedHalfYears = completedQualifyingHalfYears(start, LocalDate.now())
                         result[field.key] = String.format(java.util.Locale.US, "%.1f", completedHalfYears / 2.0)
                     }
                 }
@@ -56,6 +55,14 @@ data class EmployeeProfile(
         }
         return result
     }
+}
+
+internal fun completedQualifyingHalfYears(start: LocalDate, end: LocalDate): Long {
+    if (end.isBefore(start)) return 0L
+    var periods = (ChronoUnit.MONTHS.between(start, end).coerceAtLeast(0) / 6L)
+    while (!start.plusMonths((periods + 1L) * 6L).isAfter(end)) periods++
+    while (start.plusMonths(periods * 6L).isAfter(end)) periods--
+    return periods
 }
 
 private val profileDateFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)
