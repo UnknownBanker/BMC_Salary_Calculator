@@ -10,7 +10,7 @@ object BmcPensionersDaCalculator {
         val pension = values.requiredDouble("pension")
         require(pension >= 0) { "मूळ निवृत्तीवेतन ऋण असू शकत नाही." }
         val da = pension * 0.63
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
         return CalcResult(spec.name, listOf(
             "DA (६३%)" to money(da),
             "६३% DA सह मासिक निवृत्तीवेतन" to money(pension + da)
