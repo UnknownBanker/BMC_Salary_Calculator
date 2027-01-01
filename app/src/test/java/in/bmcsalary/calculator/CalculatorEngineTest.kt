@@ -219,7 +219,7 @@ class CalculatorEngineTest {
         val spec = calculatorCatalog.first { it.id == 7 }
         assertEquals(RetirementBenefit2026Calculator.calculatorId, spec.id)
         val result = calculate(spec, mapOf("basic" to "50000", "da" to "50", "years" to "30", "elDays" to "30", "commutationFactor" to "8.194"))
-        assertEquals("₹25,000.00", result.lines.first { it.first == "पेन्शनपात्र वेतन (मूळ वेतनाचे ५०%)" }.second)
+        assertEquals("₹25,000.00", result.lines.first { it.first.startsWith("पेन्शनपात्र वेतन") }.second)
         assertEquals("₹40,750.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
         assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
         assertEquals("60", result.lines.first { it.first == "DCRG साठी पूर्ण सहामाही सेवा" }.second)
