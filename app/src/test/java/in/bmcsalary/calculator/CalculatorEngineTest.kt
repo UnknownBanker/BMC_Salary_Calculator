@@ -273,6 +273,8 @@ class CalculatorEngineTest {
 
         val belowMinimumService = calculate(spec, mapOf("basic" to "50000", "years" to "4.5", "elDays" to "0", "commutationFactor" to "8.194"))
         assertEquals("₹0.00", belowMinimumService.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
+        assertEquals("₹0.00", belowMinimumService.lines.first { it.first == "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" }.second)
+        assertEquals("₹0.00", belowMinimumService.lines.first { it.first == "नियमांनुसार अधिक देय ग्रॅच्युइटी" }.second)
 
         val cappedGratuity = calculate(spec, mapOf("basic" to "100000", "years" to "40", "elDays" to "0", "commutationFactor" to "8.194"))
         assertEquals("₹14,00,000.00", cappedGratuity.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
