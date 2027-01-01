@@ -25,8 +25,9 @@ object IncrementCalculator {
 
         val daOld = roundRupee(basicPay * daPercent / 100.0)
         val daNew = roundRupee(newBasicPay * daPercent / 100.0)
-        val hraOld = roundRupee(basicPay * 0.30)
-        val hraNew = roundRupee(newBasicPay * 0.30)
+        val hraRate = hraRateForDa(daPercent)
+        val hraOld = roundRupee(basicPay * hraRate / 100.0)
+        val hraNew = roundRupee(newBasicPay * hraRate / 100.0)
         val taOld = transportAllowance(basicPay, payLevel)
         val taNew = transportAllowance(newBasicPay, payLevel)
 
@@ -41,7 +42,7 @@ object IncrementCalculator {
             add("DA दर" to "${daPercent}%")
             addAll(row("मूळ वेतन", basicPay, newBasicPay))
             addAll(row("DA", daOld, daNew))
-            addAll(row("HRA (३०%)", hraOld, hraNew))
+            addAll(row("HRA (${hraRate.toInt()}%)", hraOld, hraNew))
             addAll(row("TA", taOld, taNew))
             add("सध्याचे एकूण वेतन" to money(totalOld))
             add("नवीन एकूण वेतन" to money(totalNew))
