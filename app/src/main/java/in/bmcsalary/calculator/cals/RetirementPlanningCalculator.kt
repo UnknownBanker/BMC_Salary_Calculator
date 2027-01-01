@@ -58,7 +58,7 @@ object RetirementPlanningCalculator {
             "आवश्यक निवृत्ती निधी" to IndianCurrency.format(requiredAtRetirement),
             "सध्याच्या बचतीचे निवृत्तीवेळचे मूल्य" to IndianCurrency.format(futureSavings),
             (if (gap > 0.0) "निधीतील तूट" else "अतिरिक्त निधी") to IndianCurrency.format(kotlin.math.abs(gap)),
-            "आवश्यक मासिक एसआयपी" to IndianCurrency.format(requiredSip),
+            "आवश्यक मासिक एसआयपी" to if (monthsToRetirement == 0 && gap > 0.0) "निवृत्ती दिनांक उलटला; गुंतवणुकीसाठी कालावधी उपलब्ध नाही." else IndianCurrency.format(requiredSip),
             "गृहीतके" to "निवृत्ती वय ५८; मासिक पैसे काढणे; महागाई व परतावा स्थिर; कर व फंड खर्च वगळले."
         ))
     }
