@@ -9,8 +9,7 @@ object RecurringDepositCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         val monthly = values.requiredPositive("monthly")
         val annualRate = values.requiredRate("rate") / 100.0
-        val months = values.requiredPositive("months").toInt()
-        require(months in 1..1200) { "कालावधी १ ते १२०० महिन्यांदरम्यान असावा." }
+        val months = values.requiredWholePositive("months", 1, 1200)
         // त्रैमासिक चक्रवाढीचा समतुल्य मासिक दर; हप्ता प्रत्येक महिन्याच्या सुरुवातीला.
         val monthlyRate = (1.0 + annualRate / 4.0).pow(1.0 / 3.0) - 1.0
         val maturity = if (monthlyRate == 0.0) monthly * months else
