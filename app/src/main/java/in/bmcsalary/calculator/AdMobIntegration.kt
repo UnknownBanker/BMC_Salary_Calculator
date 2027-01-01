@@ -21,12 +21,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.viewinterop.AndroidView
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.MobileAds
+import com.google.android.libraries.ads.mobile.sdk.MobileAds
+import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
+import com.google.android.libraries.ads.mobile.sdk.banner.AdView
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
@@ -126,21 +128,21 @@ internal object AdMobConsentManager {
             return
         }
 
-        Log.i(TAG, "Starting Legacy Google Mobile Ads initialization on background thread")
+        Log.i(TAG, "Starting Next-Gen Google Mobile Ads initialization on background thread")
         Thread {
             try {
-                MobileAds.initialize(activity) { initializationStatus ->
-                    Log.i(
-                        TAG,
-                        "Legacy Google Mobile Ads initialization completed: $initializationStatus"
-                    )
+                MobileAds.initialize(
+                    activity,
+                    InitializationConfig.Builder(AdMobConfig.TEST_APP_ID).build()
+                ) {
+                    Log.i(TAG, "Next-Gen Google Mobile Ads initialization completed")
                     Handler(Looper.getMainLooper()).post {
                         AdMobRuntime.markInitialized()
                     }
                 }
             } catch (error: Exception) {
                 initializationStarted.set(false)
-                Log.e(TAG, "Legacy Google Mobile Ads initialization failed", error)
+                Log.e(TAG, "Next-Gen Google Mobile Ads initialization failed", error)
             }
         }.start()
     }
@@ -151,7 +153,7 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
     if (LocalInspectionMode.current) return
     if (!AdMobRuntime.isInitialized) {
         LaunchedEffect(Unit) {
-            Log.d("AdMobBanner", "Banner waiting for Legacy Mobile Ads initialization")
+            Log.d("AdMobBanner", "Banner waiting for Next-Gen Mobile Ads initialization")
         }
         return
     }
@@ -166,25 +168,31 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val adWidthDp = maxWidth.value.toInt().coerceAtLeast(1)
         val adView = remember(activity, adWidthDp, configuration.orientation) {
-            Log.d("AdMobBanner", "Creating Legacy banner AdView")
-            AdView(activity).apply {
-                adUnitId = AdMobConfig.TEST_BANNER_AD_UNIT_ID
-                setAdSize(AdSize.getLargeAnchoredAdaptiveBannerAdSize(activity, adWidthDp))
-                adListener = object : AdListener() {
-                    override fun onAdLoaded() {
-                        Log.i("AdMobBanner", "Test banner loaded successfully")
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        Log.e("AdMobBanner", "Test banner failed to load: $error")
-                    }
-                }
-            }
+            Log.d("AdMobBanner", "Creating Next-Gen banner AdView")
+            AdView(activity)
+        }
+        val adSize = remember(activity, adWidthDp, configuration.orientation) {
+            AdSize.getLargeAnchoredAdaptiveBannerAdSize(activity, adWidthDp)
         }
 
-        LaunchedEffect(adView) {
-            Log.i(TAG_BANNER, "Loading Legacy test banner: widthDp=$adWidthDp")
-            adView.loadAd(AdRequest.Builder().build())
+        LaunchedEffect(adView, adSize) {
+            Log.i(TAG_BANNER, "Loading Next-Gen test banner: widthDp=$adWidthDp")
+            val request = BannerAdRequest.Builder(
+                AdMobConfig.TEST_BANNER_AD_UNIT_ID,
+                adSize
+            ).build()
+            adView.loadAd(
+                request,
+                object : AdLoadCallback<BannerAd> {
+                    override fun onAdLoaded(ad: BannerAd) {
+                        Log.i("AdMobBanner", "Next-Gen test banner loaded successfully")
+                    }
+
+                    override fun onAdFailedToLoad(adError: LoadAdError) {
+                        Log.e("AdMobBanner", "Next-Gen test banner failed to load: $adError")
+                    }
+                }
+            )
         }
 
         AndroidView(
