@@ -11,9 +11,9 @@ import `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator
 import `in`.bmcsalary.calculator.cals.hraRateForDa
 
 class CalculatorEngineTest {
-    @Test fun catalogContainsTwentyThreeCalculatorsWithSequentialIds() {
-        assertEquals(23, calculatorCatalog.size)
-        assertEquals((1..23).toList(), calculatorCatalog.map { it.id }.sorted())
+    @Test fun catalogContainsThirtyCalculatorsWithSequentialIds() {
+        assertEquals(30, calculatorCatalog.size)
+        assertEquals((1..30).toList(), calculatorCatalog.map { it.id }.sorted())
     }
 
     @Test fun everyCalculatorCatalogIdMatchesItsDedicatedModule() {
@@ -42,7 +42,14 @@ class CalculatorEngineTest {
                 `in`.bmcsalary.calculator.cals.LumpsumInvestmentCalculator.calculatorId,
                 `in`.bmcsalary.calculator.cals.StepUpSipCalculator.calculatorId,
                 `in`.bmcsalary.calculator.cals.RetirementPlanningCalculator.calculatorId,
-                `in`.bmcsalary.calculator.cals.GoalSipCalculator.calculatorId
+                `in`.bmcsalary.calculator.cals.GoalSipCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.FixedDepositCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RecurringDepositCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.PpfCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.NpsCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.CompoundInterestCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.EmiCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.CagrCalculator.calculatorId
             )
         )
     }
@@ -440,4 +447,39 @@ class CalculatorEngineTest {
         assertEquals("एसआयपी कॅल्क्युलेटर", localizedResult(result, "mr").title)
     }
 
+
+    @Test fun newSavingsAndLoanCalculatorsReturnExpectedResults() {
+        val fd = calculate(calculatorCatalog.first { it.id == 24 }, mapOf("principal" to "100000", "rate" to "8", "years" to "5", "frequency" to "4"))
+        assertEquals("₹1,48,594.74", fd.lines.first { it.first == "मॅच्युरिटी रक्कम" }.second)
+        val rd = calculate(calculatorCatalog.first { it.id == 25 }, mapOf("monthly" to "1000", "rate" to "6", "months" to "12"))
+        assertEquals("₹12,000.00", rd.lines.first { it.first == "एकूण जमा रक्कम" }.second)
+        assertTrue(rd.lines.first { it.first == "मॅच्युरिटी रक्कम" }.second.startsWith("₹12,"))
+        val ppf = calculate(calculatorCatalog.first { it.id == 26 }, mapOf("annual" to "50000", "rate" to "7.1", "years" to "15"))
+        assertEquals("₹7,50,000.00", ppf.lines.first { it.first == "एकूण गुंतवणूक" }.second)
+        assertTrue(ppf.lines.any { it.first == "मॅच्युरिटी रक्कम" })
+        val nps = calculate(calculatorCatalog.first { it.id == 27 }, mapOf("age" to "30", "retirementAge" to "60", "monthly" to "5000", "rate" to "10", "annuity" to "40", "annuityRate" to "6"))
+        assertTrue(nps.lines.any { it.first == "अंदाजित मासिक पेन्शन" })
+        val compound = calculate(calculatorCatalog.first { it.id == 28 }, mapOf("principal" to "100000", "rate" to "8", "years" to "5", "frequency" to "4"))
+        assertEquals("₹1,48,594.74", compound.lines.first { it.first == "अंतिम रक्कम" }.second)
+        val emi = calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "1000000", "rate" to "12", "months" to "120"))
+        assertEquals("₹14,347.09", emi.lines.first { it.first == "मासिक ईएमआय" }.second)
+        val cagr = calculate(calculatorCatalog.first { it.id == 30 }, mapOf("initial" to "100000", "final" to "200000", "years" to "5"))
+        assertEquals("14.87%", cagr.lines.first { it.first == "वार्षिक चक्रवाढ वाढदर (CAGR)" }.second)
+    }
+
+    @Test fun newCalculatorsValidateBoundariesAndLocalize() {
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 26 }, mapOf("annual" to "150001", "rate" to "7.1", "years" to "15"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 27 }, mapOf("age" to "60", "retirementAge" to "60", "monthly" to "5000", "rate" to "10", "annuity" to "40", "annuityRate" to "6"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "12", "months" to "0"))
+        }
+        assertEquals("Investment", localizedCalculatorSpec(calculatorCatalog.first { it.id == 24 }, "en").category)
+        assertEquals("एफडी कॅल्क्युलेटर", localizedCalculatorSpec(calculatorCatalog.first { it.id == 24 }, "mr").name)
+        val emi = calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "0", "months" to "10"))
+        assertEquals("₹10,000.00", emi.lines.first { it.first == "मासिक ईएमआय" }.second)
+    }
 }
