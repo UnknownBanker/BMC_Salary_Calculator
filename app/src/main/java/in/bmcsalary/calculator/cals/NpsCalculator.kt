@@ -7,8 +7,8 @@ import kotlin.math.pow
 object NpsCalculator {
     const val calculatorId = 27
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
-        val age = values.requiredPositive("age")
-        val retirementAge = values.requiredPositive("retirementAge")
+        val age = values.requiredWholePositive("age", 18, 74)
+        val retirementAge = values.requiredWholePositive("retirementAge", 19, 75)
         val monthly = values.requiredPositive("monthly")
         val annualRate = values.requiredRate("rate") / 100.0
         val annuityPercent = values.requiredRate("annuity") / 100.0
@@ -20,7 +20,7 @@ object NpsCalculator {
         val corpus = if (monthlyRate == 0.0) monthly * months else
             monthly * ((1.0 + monthlyRate).pow(months) - 1.0) / monthlyRate * (1.0 + monthlyRate)
         val invested = monthly * months
-        val annuityCorpus = corpus * annuityPercent / 100.0
+        val annuityCorpus = corpus * annuityPercent
         val lumpSum = corpus - annuityCorpus
         val monthlyPension = annuityCorpus * annuityRate / 12.0
         return CalcResult(spec.name, listOf(
