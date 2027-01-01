@@ -166,6 +166,7 @@ private val englishResultLabels = mapOf(
 "निधीतील तूट" to "Retirement corpus shortfall",
 "अतिरिक्त निधी" to "Retirement corpus surplus",
 "हप्ता भरण्याचे गृहीतक" to "Instalment timing assumption",
+"वर्ष " to "Year ",
 "गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
 "अपेक्षित वार्षिक परतावा (%)" to "Expected annual return (%)",
 "सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
@@ -314,6 +315,7 @@ private val englishResultLabels = mapOf(
 
 private val englishResultValues = mapOf(
 "प्रत्येक महिन्याच्या पहिल्या आठवड्यात (५ तारीख)" to "First week of each month (5th)",
+"निवृत्ती दिनांक उलटला; गुंतवणुकीसाठी कालावधी उपलब्ध नाही." to "Retirement date has passed; no investment period remains.",
     "वेतन आणि TA ऋण असू शकत नाही." to "Salary and travel allowance cannot be negative.",
     "मूळ वेतन किंवा DA दर तपासा." to "Check the basic pay or DA rate.",
     "इनपुट तपासा." to "Check the input values.",
@@ -420,6 +422,7 @@ private fun englishResultLabel(label: String): String {
             return "$period – ${monthNames[parts[1]] ?: parts[1]} – ${monthNames[parts[2]] ?: parts[2]} – ${tailNames[parts[3]] ?: parts[3]}"
         }
     }
+    if (label.startsWith("वर्ष ") && label.endsWith(" गुंतवणूक")) return "Year " + label.removePrefix("वर्ष ").removeSuffix(" गुंतवणूक") + " investment"
     return englishResultLabels[label] ?: label
 }
 
