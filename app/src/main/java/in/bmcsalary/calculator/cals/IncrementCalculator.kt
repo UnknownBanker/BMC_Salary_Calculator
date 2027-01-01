@@ -47,6 +47,7 @@ object IncrementCalculator {
             add("सध्याचे एकूण वेतन" to money(totalOld))
             add("नवीन एकूण वेतन" to money(totalNew))
             add("एकूण वेतनवाढ" to money(totalNew - totalOld))
+            add("टीप" to "HRA दर DA नुसार आहे; महापालिका निवासस्थानधारकांसाठी स्वतंत्र पात्रता नियम लागू होऊ शकतात.")
         })
     }
 }
