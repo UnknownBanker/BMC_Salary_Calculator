@@ -10,7 +10,7 @@ object FixedDepositCalculator {
         val principal = values.requiredPositive("principal")
         val annualRate = values.requiredRate("rate") / 100.0
         val years = values.requiredPositive("years")
-        val frequency = values["frequency"]?.trim()?.toIntOrNull() ?: 4
+        val frequency = if (values["frequency"].isNullOrBlank()) 4 else values.requiredWholePositive("frequency", 1, 12)
         require(frequency in listOf(1, 2, 4, 12)) { "चक्रवाढ वारंवारता निवडा." }
         require(years <= 100.0) { "कालावधी १०० वर्षांपेक्षा जास्त असू शकत नाही." }
         val maturity = principal * (1.0 + annualRate / frequency).pow(frequency * years)
