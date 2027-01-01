@@ -11,6 +11,9 @@ object IncrementCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         val basicPay = values.requiredDouble("basic")
         val daPercent = values.optionalDouble("da", 63.0)
+        val payLevelValue = values.requiredDouble("payLevel")
+        require(payLevelValue % 1.0 == 0.0) { "पे-लेव्हल पूर्ण संख्या असावा." }
+        val payLevel = payLevelValue.toInt()
 
         require(basicPay > 0.0 && daPercent in 0.0..100.0) {
             "मूळ वेतन किंवा DA टक्केवारी तपासा."
@@ -24,8 +27,8 @@ object IncrementCalculator {
         val daNew = roundRupee(newBasicPay * daPercent / 100.0)
         val hraOld = roundRupee(basicPay * 0.30)
         val hraNew = roundRupee(newBasicPay * 0.30)
-        val taOld = if (basicPay < 24200.0) 1000.0 else 2700.0
-        val taNew = if (newBasicPay < 24200.0) 1000.0 else 2700.0
+        val taOld = transportAllowance(basicPay, payLevel)
+        val taNew = transportAllowance(newBasicPay, payLevel)
 
         val totalOld = basicPay + daOld + hraOld + taOld
         val totalNew = newBasicPay + daNew + hraNew + taNew
