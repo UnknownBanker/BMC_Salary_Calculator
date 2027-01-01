@@ -150,6 +150,22 @@ class CalculatorEngineTest {
         }
     }
 
+    @Test fun ageCalculatorComputesCompletedYearsMonthsAndDays() {
+        val spec = calculatorCatalog.first { it.id == 14 }
+        val result = calculate(spec, mapOf("date" to "25/12/1990", "asOf" to "01/01/2027"))
+        assertEquals("36 वर्षे, 0 महिने, 7 दिवस", result.lines.first { it.first == "वय" }.second)
+    }
+
+    @Test fun udtDeductionUsesEnteredRateAndRejectsOutOfRangeRates() {
+        val spec = calculatorCatalog.first { it.id == 15 }
+        val result = calculate(spec, mapOf("basic" to "50000", "rate" to "3"))
+        assertEquals("₹1,500.00", result.lines.first { it.first == "UDT कपात" }.second)
+        assertEquals("₹48,500.00", result.lines.first { it.first == "कपातीनंतरची रक्कम" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("basic" to "50000", "rate" to "101"))
+        }
+    }
+
     @Test fun invalidDateProducesHelpfulMessage() {
         val spec=calculatorCatalog.first { it.id==14 }
         val result=calculate(spec,mapOf("date" to "not-a-date","asOf" to "2026-12-29"))
