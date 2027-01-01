@@ -239,6 +239,7 @@ private fun HomeScreen(
         Triple("Tax", if (mr) "कर" else "Tax", Icons.Rounded.ReceiptLong),
         Triple("Pension", if (mr) "निवृत्तीवेतन" else "Pension", Icons.Rounded.Savings),
         Triple("Loan", if (mr) "कर्ज" else "Loan", Icons.Rounded.RequestQuote),
+        Triple("Investment", if (mr) "गुंतवणूक" else "Investments", Icons.Rounded.TrendingUp),
         Triple("Utility", if (mr) "इतर" else "Other", Icons.Rounded.Calculate)
     )
     val filtered = calculatorCatalog.filter { original ->
