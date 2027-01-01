@@ -93,6 +93,13 @@ class CalculatorEngineTest {
         }
     }
 
+    @Test fun bmcHraRateFollowsDaThresholds() {
+        assertEquals(24.0, hraRateForDa(25.0), 0.0)
+        assertEquals(27.0, hraRateForDa(25.01), 0.0)
+        assertEquals(27.0, hraRateForDa(50.0), 0.0)
+        assertEquals(30.0, hraRateForDa(50.01), 0.0)
+    }
+
     @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
         val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
         val salaryDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 6 })
@@ -133,8 +140,8 @@ class CalculatorEngineTest {
         assertEquals("₹51,500", result.lines.first { it.first == "मूळ वेतन — नवीन" }.second)
         assertEquals("₹30,000", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹30,900", result.lines.first { it.first == "DA — नवीन" }.second)
-        assertEquals("₹15,000", result.lines.first { it.first == "HRA (३०%)" }.second)
-        assertEquals("₹15,450", result.lines.first { it.first == "HRA (३०%) — नवीन" }.second)
+        assertEquals("₹15,000", result.lines.first { it.first == "HRA (30%)" }.second)
+        assertEquals("₹15,450", result.lines.first { it.first == "HRA (30%) — नवीन" }.second)
         assertEquals("₹2,700", result.lines.first { it.first == "TA" }.second)
         assertEquals("₹97,700", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
         assertEquals("₹100,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
@@ -176,7 +183,7 @@ class CalculatorEngineTest {
         val spec = calculatorCatalog.first { it.id == 6 }
         val result = calculate(spec, mapOf("basic" to "30000", "da" to "63", "ta" to "2700", "wa" to "0"))
         assertEquals("₹18,900.00", result.lines.first { it.first == "DA" }.second)
-        assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (३०%)" }.second)
+        assertEquals("₹9,000.00", result.lines.first { it.first == "HRA (30%)" }.second)
         assertEquals("₹2,700.00", result.lines.first { it.first == "TA" }.second)
         assertTrue(result.lines.none { it.first == "हातात मिळणारे वेतन" })
     }
