@@ -458,7 +458,8 @@ class CalculatorEngineTest {
         assertEquals("₹7,50,000.00", ppf.lines.first { it.first == "एकूण गुंतवणूक" }.second)
         assertTrue(ppf.lines.any { it.first == "मॅच्युरिटी रक्कम" })
         val nps = calculate(calculatorCatalog.first { it.id == 27 }, mapOf("age" to "30", "retirementAge" to "60", "monthly" to "5000", "rate" to "10", "annuity" to "40", "annuityRate" to "6"))
-        assertTrue(nps.lines.any { it.first == "अंदाजित मासिक पेन्शन" })
+        assertEquals("₹41,58,585.43", nps.lines.first { it.first == "अॅन्युइटीसाठी निधी" }.second)
+        assertEquals("₹20,792.93", nps.lines.first { it.first == "अंदाजित मासिक पेन्शन" }.second)
         val compound = calculate(calculatorCatalog.first { it.id == 28 }, mapOf("principal" to "100000", "rate" to "8", "years" to "5", "frequency" to "4"))
         assertEquals("₹1,48,594.74", compound.lines.first { it.first == "अंतिम रक्कम" }.second)
         val emi = calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "1000000", "rate" to "12", "months" to "120"))
@@ -485,6 +486,12 @@ class CalculatorEngineTest {
         }
         assertThrows(IllegalArgumentException::class.java) {
             calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "12", "months" to "10.5"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 27 }, mapOf("age" to "30.5", "retirementAge" to "60", "monthly" to "5000", "rate" to "10", "annuity" to "40", "annuityRate" to "6"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 24 }, mapOf("principal" to "100000", "rate" to "8", "years" to "5", "frequency" to "3"))
         }
         assertEquals(listOf("initial", "final", "years"), calculatorCatalog.first { it.id == 30 }.fields.map { it.key })
         assertEquals("Investment", localizedCalculatorSpec(calculatorCatalog.first { it.id == 24 }, "en").category)
