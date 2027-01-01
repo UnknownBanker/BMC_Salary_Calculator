@@ -11,7 +11,7 @@ import `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator
 import `in`.bmcsalary.calculator.cals.hraRateForDa
 
 class CalculatorEngineTest {
-    @Test fun catalogContainsEighteenCalculatorsWithSequentialIds() {
+    @Test fun catalogContainsTwentyThreeCalculatorsWithSequentialIds() {
         assertEquals(23, calculatorCatalog.size)
         assertEquals((1..23).toList(), calculatorCatalog.map { it.id }.sorted())
     }
