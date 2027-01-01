@@ -3,6 +3,33 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val releaseStoreFile = providers.gradleProperty("BMC_RELEASE_STORE_FILE").orNull
+    ?: System.getenv("BMC_RELEASE_STORE_FILE")
+val releaseStorePassword = providers.gradleProperty("BMC_RELEASE_STORE_PASSWORD").orNull
+    ?: System.getenv("BMC_RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = providers.gradleProperty("BMC_RELEASE_KEY_ALIAS").orNull
+    ?: System.getenv("BMC_RELEASE_KEY_ALIAS")
+val releaseKeyPassword = providers.gradleProperty("BMC_RELEASE_KEY_PASSWORD").orNull
+    ?: System.getenv("BMC_RELEASE_KEY_PASSWORD")
+
+val releaseSigningConfigured = listOf(
+    releaseStoreFile,
+    releaseStorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword
+).all { !it.isNullOrBlank() }
+
+val releaseTaskRequested = gradle.startParameter.taskNames.any {
+    it.contains("release", ignoreCase = true)
+}
+
+if (releaseTaskRequested && !releaseSigningConfigured) {
+    throw GradleException(
+        "Release signing is not configured. Set BMC_RELEASE_STORE_FILE, " +
+            "BMC_RELEASE_STORE_PASSWORD, BMC_RELEASE_KEY_ALIAS and BMC_RELEASE_KEY_PASSWORD."
+    )
+}
+
 android {
     namespace = "in.bmcsalary.calculator"
     compileSdk = 37
@@ -16,6 +43,23 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            if (releaseSigningConfigured) {
+                storeFile = file(requireNotNull(releaseStoreFile))
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+        }
     }
 
     buildFeatures {

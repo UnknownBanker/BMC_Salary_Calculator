@@ -1,0 +1,12 @@
+# Gradle and Android build outputs
+.gradle/
+**/build/
+local.properties
+
+# Android signing material - never commit these files
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+upload-keystore*
