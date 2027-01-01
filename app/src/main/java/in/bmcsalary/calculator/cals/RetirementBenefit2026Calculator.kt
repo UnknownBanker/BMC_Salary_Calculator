@@ -14,8 +14,9 @@ object RetirementBenefit2026Calculator {
         val years = v.requiredDouble("years")
         val elDays = v.requiredDouble("elDays")
         val factor = v.requiredDouble("commutationFactor")
-        require(basic >= 0 && averagePay10Months >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
+        require(basic >= 0 && averagePay10Months >= 0 && gratuityWage >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
         val da = basic * daRate / 100.0
+        val gratuityWage = v.optionalDouble("gratuityWage", basic + da)
         // BMC guidance: choose the more beneficial of last pay and 10-month average pay.
         val pensionablePay = maxOf(basic, averagePay10Months) * 0.50
         val pensionDa = pensionablePay * daRate / 100.0
@@ -33,7 +34,7 @@ object RetirementBenefit2026Calculator {
         val wholeServiceYears = floor(years).toInt()
         val serviceRemainder = years - wholeServiceYears
         val pgServiceYears = wholeServiceYears + if (serviceRemainder > 0.5) 1 else 0
-        val pgGratuityRaw = if (years >= 5.0) (basic + da) / 26.0 * 15.0 * pgServiceYears else 0.0
+        val pgGratuityRaw = if (years >= 5.0) gratuityWage / 26.0 * 15.0 * pgServiceYears else 0.0
         val pgGratuity = minOf(pgGratuityRaw, 2_000_000.0)
         val higherGratuity = maxOf(dcrg, pgGratuity)
         val elEncashment = (basic + da) / 30.0 * elDays
@@ -45,6 +46,7 @@ object RetirementBenefit2026Calculator {
             "कम्युटेशन रक्कम (४०% × १२ × फॅक्टर)" to money(commutationValue),
             "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" to dcrgHalfYears.toString(),
             "DCRG ग्रॅच्युइटीचा अंदाज" to money(dcrg),
+            "PG Act साठी वापरलेले पात्र वेतन" to money(gratuityWage),
             "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to money(pgGratuity),
             "नियमांनुसार अधिक देय ग्रॅच्युइटी" to money(higherGratuity),
             "EL रोखीकरण" to money(elEncashment),
