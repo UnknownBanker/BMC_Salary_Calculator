@@ -9,8 +9,7 @@ object PpfCalculator {
         val annual = values.requiredPositive("annual")
         require(annual <= 150000.0) { "वार्षिक गुंतवणूक ₹१,५०,००० पेक्षा जास्त असू शकत नाही." }
         val rate = values.requiredRate("rate") / 100.0
-        val years = values.requiredPositive("years").toInt()
-        require(years in 15..50) { "या अंदाजासाठी कालावधी १५ ते ५० वर्षांदरम्यान असावा." }
+        val years = values.requiredWholePositive("years", 15, 50)
         var balance = 0.0
         var invested = 0.0
         repeat(years) {
