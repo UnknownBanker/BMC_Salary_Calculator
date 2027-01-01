@@ -5,6 +5,7 @@ import `in`.bmcsalary.calculator.CalculatorSpec
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 /** ५८ वर्षे वयाच्या निवृत्तीचा दिनांक. */
 object RetirementDateCalculator {
@@ -13,7 +14,7 @@ object RetirementDateCalculator {
         val raw = values["date"].orEmpty()
         val dob = try {
             try { LocalDate.parse(raw) }
-            catch (_: DateTimeParseException) { LocalDate.parse(raw, DateTimeFormatter.ofPattern("dd/MM/uuuu")) }
+            catch (_: DateTimeParseException) { LocalDate.parse(raw, DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT)) }
         } catch (_: DateTimeParseException) {
             return CalcResult(spec.name, listOf("सूचना" to "जन्मदिनांक DD/MM/YYYY स्वरूपात भरा."))
         }
