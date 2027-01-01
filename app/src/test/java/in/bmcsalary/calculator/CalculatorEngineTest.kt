@@ -198,6 +198,9 @@ class CalculatorEngineTest {
         assertEquals("₹12,600.00", result.lines.first { it.first == "DA (६३%)" }.second)
         assertEquals("₹32,600.00", result.lines.first { it.first == "कम्युटेशनपूर्व मासिक पेन्शन + DA" }.second)
         assertEquals("₹24,600.00", result.lines.first { it.first == "कम्युटेशननंतर मासिक पेन्शन + DA" }.second)
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            calculate(spec, mapOf("pension" to "20000", "commuted" to "0.5"))
+        }
     }
 
     @Test fun fourPercentSubsidyUsesProportionalEligibleInterest() {
@@ -225,6 +228,8 @@ class CalculatorEngineTest {
         assertEquals("31/01/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
         val invalidDate = calculate(spec, mapOf("date" to "31/02/1968"))
         assertTrue(invalidDate.lines.first().second.contains("DD/MM/YYYY"))
+        val futureDate = calculate(spec, mapOf("date" to "01/01/2100"))
+        assertTrue(futureDate.lines.first().second.contains("भविष्यातील"))
     }
 
     @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
