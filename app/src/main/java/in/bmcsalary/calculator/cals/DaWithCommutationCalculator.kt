@@ -12,7 +12,7 @@ object DaWithCommutationCalculator {
         require(pension >= 0 && (commutedFlag == 0.0 || commutedFlag == 1.0)) { "निवृत्तीवेतन किंवा कम्युटेशन पर्याय तपासा." }
         val da = pension * 0.63
         val commuted = if (commutedFlag >= 1) pension * 0.40 else 0.0
-        fun money(x: Double) = "₹%,.2f".format(x)
+        fun money(x: Double) = IndianCurrency.format(x)
         return CalcResult(spec.name, listOf(
             "DA (६३%)" to money(da),
             "कम्युटेशनपूर्व मासिक पेन्शन + DA" to money(pension + da),
