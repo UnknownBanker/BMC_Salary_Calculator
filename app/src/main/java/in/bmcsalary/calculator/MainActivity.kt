@@ -261,38 +261,54 @@ private fun HomeScreen(
                 color = MaterialTheme.colorScheme.surface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-                            Icon(Icons.Rounded.Badge, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(22.dp))
-                        }
-                        Spacer(Modifier.width(9.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(if (mr) "कर्मचारी माहिती" else "EMPLOYEE PROFILE", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                            Text(if (mr) "माहिती बदलण्यासाठी टॅप करा" else "Tap to edit profile", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
-                        }
-                        Icon(Icons.Rounded.Edit, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text(if (mr) profile.marathiName else profile.englishName, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Column(
+                    Modifier.fillMaxWidth().heightIn(min = 230.dp).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     val dob = homeProfileDate(profile.dateOfBirth)
                     val age = dob?.let { Period.between(it, LocalDate.now()) }
                     val retirement = dob?.let { retirementDateForProfile(it) }
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ProfileInfoCell(if (mr) "जन्मतारीख" else "DATE OF BIRTH", dob?.format(homeDateFormatter) ?: "—", Modifier.weight(1f))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            if (mr) profile.marathiName else profile.englishName,
+                            modifier = Modifier.weight(1f),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
                         ProfileInfoCell(
                             if (mr) "सध्याचे वय" else "CURRENT AGE",
                             age?.let { if (mr) "${it.years} वर्षे ${it.months} महिने" else "${it.years}y ${it.months}m" } ?: "—",
                             Modifier.weight(1f)
                         )
+                        Icon(
+                            Icons.Rounded.Edit,
+                            contentDescription = if (mr) "माहिती बदला" else "Edit profile",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
-                    ProfileInfoCell(
-                        if (mr) "निवृत्ती दिनांक (वय ५८)" else "DATE OF RETIREMENT (AGE 58)",
-                        retirement?.format(homeDateFormatter) ?: "—",
-                        Modifier.fillMaxWidth()
-                    )
-                }
-            }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        ProfileInfoCell(
+                            if (mr) "निवृत्ती दिनांक (वय ५८)" else "DATE OF RETIREMENT (AGE 58)",
+                            retirement?.format(homeDateFormatter) ?: "—",
+                            Modifier.weight(1f)
+                        )
+                        ProfileInfoCell(
+                            if (mr) "जन्मतारीख" else "DATE OF BIRTH",
+                            dob?.format(homeDateFormatter) ?: "—",
+                            Modifier.weight(1f)
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                }            }
         }
         item {
             OutlinedTextField(
