@@ -477,6 +477,16 @@ class CalculatorEngineTest {
         assertThrows(IllegalArgumentException::class.java) {
             calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "12", "months" to "0"))
         }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 25 }, mapOf("monthly" to "1000", "rate" to "6", "months" to "12.5"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 26 }, mapOf("annual" to "50000", "rate" to "7.1", "years" to "15.5"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "12", "months" to "10.5"))
+        }
+        assertEquals(listOf("initial", "final", "years"), calculatorCatalog.first { it.id == 30 }.fields.map { it.key })
         assertEquals("Investment", localizedCalculatorSpec(calculatorCatalog.first { it.id == 24 }, "en").category)
         assertEquals("एफडी कॅल्क्युलेटर", localizedCalculatorSpec(calculatorCatalog.first { it.id == 24 }, "mr").name)
         val emi = calculate(calculatorCatalog.first { it.id == 29 }, mapOf("principal" to "100000", "rate" to "0", "months" to "10"))
