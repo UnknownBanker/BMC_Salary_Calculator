@@ -51,6 +51,7 @@ private val englishText = mapOf(
 "प्रवास भत्ता" to "Travel allowance", "धुलाई भत्ता" to "Washing allowance", "DA (%)" to "DA (%)",
 "७वा वेतन आयोग मूळ वेतन" to "7th CPC basic pay",
 "जन्मदिनांक (DD/MM/YYYY)" to "Date of birth (DD/MM/YYYY)",
+"ज्या दिनांकापर्यंत वय काढायचे (DD/MM/YYYY, ऐच्छिक)" to "Calculate age as of (DD/MM/YYYY, optional)",
 "DA (%)" to "DA (%)", "पात्र सेवा वर्षे" to "Qualifying service (years)",
 "EL शिल्लक दिवस" to "EL balance (days)", "कम्युटेशन फॅक्टर" to "Commutation factor",
 "मागील १० महिन्यांचे सरासरी पात्र वेतन (ऐच्छिक)" to "Average pensionable pay over the last 10 months (optional)",
