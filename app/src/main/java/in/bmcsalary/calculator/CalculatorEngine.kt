@@ -17,14 +17,14 @@ val calculatorCatalog = listOf(
     CalculatorSpec(8,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "मूळ वेतन","years" to "एकूण सेवा वर्षे")),
     CalculatorSpec(9,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन")),
     CalculatorSpec(10,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन")),
-    CalculatorSpec(11,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट")),
+    CalculatorSpec(11,"Comparison Old vs New Tax Calculator","Tax","जुन्या व नव्या करपद्धतीची तुलना",f("income" to "वार्षिक उत्पन्न","oldDed" to "जुन्या पद्धतीतील वजावट","newDed" to "नव्या पद्धतीतील वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)")),
     CalculatorSpec(12,"DA Calculator with & without Commutation","Pension","कम्युटेशनसह व विना DA",f("pension" to "मूळ निवृत्तीवेतन","commuted" to "कम्युटेशन केले आहे का? (१ = होय, ० = नाही)")),
     CalculatorSpec(13,"HPL & EL Encashment Calculator","Retirement","रजा रोखीकरण अंदाज",f("basic" to "मूळ वेतन","elDays" to "EL दिवस","hplDays" to "HPL दिवस")),
     CalculatorSpec(14,"Age Calculator","Utility","वय वर्षे, महिने व दिवस",f("date" to "जन्मदिनांक (DD/MM/YYYY)","asOf" to "ज्या दिनांकापर्यंत वय काढायचे (DD/MM/YYYY, ऐच्छिक)")),
     CalculatorSpec(15,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
     CalculatorSpec(16,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("interestPaid" to "वर्षभरात भरलेले एकूण व्याज","rate" to "बँकेचा व्याजदर (%)")),
-    CalculatorSpec(17,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट")),
-    CalculatorSpec(18,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट"))
+    CalculatorSpec(17,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)")),
+    CalculatorSpec(18,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)"))
 )
 
 data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
