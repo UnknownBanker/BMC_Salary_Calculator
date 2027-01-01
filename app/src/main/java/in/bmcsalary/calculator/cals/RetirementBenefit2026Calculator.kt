@@ -14,9 +14,9 @@ object RetirementBenefit2026Calculator {
         val years = v.requiredDouble("years")
         val elDays = v.requiredDouble("elDays")
         val factor = v.requiredDouble("commutationFactor")
-        require(basic >= 0 && averagePay10Months >= 0 && gratuityWage >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
         val da = basic * daRate / 100.0
         val gratuityWage = v.optionalDouble("gratuityWage", basic + da)
+        require(basic >= 0 && averagePay10Months >= 0 && gratuityWage >= 0 && years in 0.0..50.0 && elDays in 0.0..300.0 && factor in 0.0..20.0) { "इनपुट तपासा." }
         // BMC guidance: choose the more beneficial of last pay and 10-month average pay.
         val pensionablePay = maxOf(basic, averagePay10Months) * 0.50
         val pensionDa = pensionablePay * daRate / 100.0
