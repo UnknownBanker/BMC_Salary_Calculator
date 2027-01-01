@@ -262,7 +262,7 @@ private fun HomeScreen(
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 230.dp).padding(20.dp),
+                    Modifier.fillMaxWidth().height(243.dp).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     val dob = homeProfileDate(profile.dateOfBirth)
@@ -291,6 +291,7 @@ private fun HomeScreen(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -307,7 +308,6 @@ private fun HomeScreen(
                             Modifier.weight(1f)
                         )
                     }
-                    Spacer(Modifier.weight(1f))
                 }
             }
         }
