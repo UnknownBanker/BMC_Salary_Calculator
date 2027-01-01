@@ -45,7 +45,7 @@ private val englishText = mapOf(
 "उत्पन्नकराचा प्राथमिक अंदाज" to "Indicative income tax estimate",
 "नवीन करपद्धतीचा प्राथमिक अंदाज" to "Indicative new tax regime estimate",
 "मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay", "शेवटचे मूळ वेतन" to "Last drawn basic pay",
-"पे-लेव्हल (M-1 ते M-31)" to "Pay level (M-1 to M-31)",
+"पे-लेव्हल (M-1 ते M-33)" to "Pay level (M-1 to M-33)",
 "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)" to "Fitment factor (1.83, 2.28, 2.57, 2.86 or 3.833)",
 "मूळ वेतन राउंडिंग (१०० किंवा १)" to "Basic pay rounding (100 or 1)",
 "प्रवास भत्ता" to "Travel allowance", "धुलाई भत्ता" to "Washing allowance", "DA (%)" to "DA (%)",
