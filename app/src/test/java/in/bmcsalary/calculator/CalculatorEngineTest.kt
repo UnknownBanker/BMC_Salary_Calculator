@@ -272,4 +272,11 @@ class CalculatorEngineTest {
         assertEquals("₹4,89,000.00", result.lines.first { it.first == "UPS एकरकमी रक्कम" }.second)
     }
 
+
+    @Test fun indianCurrencyFormattingUsesIndianGroupingAndPreservesPaise() {
+        val currency = `in`.bmcsalary.calculator.cals.IndianCurrency
+        assertEquals("₹1,02,095.50", currency.format(102095.5))
+        assertEquals("₹1,02,095", currency.formatWhole(102095.0))
+        assertEquals("-₹1,02,095.50", currency.format(-102095.5))
+    }
 }
