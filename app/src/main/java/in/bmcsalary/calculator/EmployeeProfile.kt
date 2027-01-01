@@ -31,8 +31,8 @@ data class EmployeeProfile(
             birth != null && joined != null &&
             !birth.isAfter(LocalDate.now()) && !joined.isAfter(LocalDate.now()) &&
             !joined.isBefore(birth) &&
-            basic.toDoubleOrNull()?.let { it >= 0 } == true &&
-            ta.toDoubleOrNull()?.let { it >= 0 } == true
+            basic.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true &&
+            ta.toDoubleOrNull()?.let { it.isFinite() && it >= 0 } == true
     }
 
     fun calculatorDefaults(spec: CalculatorSpec): Map<String, String> {
