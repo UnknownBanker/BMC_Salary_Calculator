@@ -44,6 +44,7 @@ private val SoftBlue = Color(0xFFEAF0FF)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AdMobConsentManager.requestConsentAndInitialize(this)
         setContent {
             val prefs = getSharedPreferences("app_preferences", MODE_PRIVATE)
             var language by remember { mutableStateOf(prefs.getString("language", "mr") ?: "mr") }
@@ -205,7 +206,17 @@ private fun SalaryCalculatorApp(
                 )
             }
             tab == 0 -> HomeScreen(language, query, { query = it }, category, { category = it }, employeeProfile, { showProfileDialog = true }, { selected = it; result = null }, Modifier.padding(padding))
-            tab == 2 -> MoreSettingsScreen(language, themeMode, onLanguageChange, onThemeChange, employeeProfile, { showProfileDialog = true }, Modifier.padding(padding))
+            tab == 2 -> MoreSettingsScreen(
+                language = language,
+                themeMode = themeMode,
+                onLanguageChange = onLanguageChange,
+                onThemeChange = onThemeChange,
+                profile = employeeProfile,
+                onEditProfile = { showProfileDialog = true },
+                privacyOptionsRequired = AdMobRuntime.privacyOptionsRequired,
+                onShowPrivacyOptions = { AdMobConsentManager.showPrivacyOptions(this@MainActivity) },
+                modifier = Modifier.padding(padding)
+            )
             else -> HistoryScreen(history, language, Modifier.padding(padding))
         }
     }
@@ -262,7 +273,7 @@ private fun HomeScreen(
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(
-                    Modifier.fillMaxWidth().height(243.dp).padding(20.dp),
+                    Modifier.fillMaxWidth().height(300.dp).padding(20.dp),
                     verticalArrangement = Arrangement.Top
                 ) {
                     val dob = homeProfileDate(profile.dateOfBirth)
@@ -321,6 +332,8 @@ private fun HomeScreen(
                     }
                     Spacer(Modifier.height(4.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Spacer(Modifier.height(8.dp))
+                    AdMobBanner(modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.weight(1f))
                 }
             }

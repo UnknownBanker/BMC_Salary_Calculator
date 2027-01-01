@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.SettingsBrightness
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ internal fun MoreSettingsScreen(
     onThemeChange: (String) -> Unit,
     profile: EmployeeProfile,
     onEditProfile: () -> Unit,
+    privacyOptionsRequired: Boolean,
+    onShowPrivacyOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val mr = language == "mr"
@@ -43,6 +46,24 @@ internal fun MoreSettingsScreen(
                 val profileSummary = listOf(profile.englishName, profile.basic.takeIf { it.isNotBlank() }?.let { "₹$it" }.orEmpty()).filter { it.isNotBlank() }.joinToString(" • ")
                 Text(profileSummary.ifBlank { if (mr) "माहिती भरा" else "Set up your details" }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(if (mr) "माहिती संपादित करण्यासाठी येथे टॅप करा" else "Tap to view or edit saved details", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+        }
+        if (privacyOptionsRequired) {
+            Surface(
+                onClick = onShowPrivacyOptions,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Row(Modifier.padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(if (mr) "गोपनीयता पर्याय" else "Privacy options", style = MaterialTheme.typography.titleMedium)
+                        Text(if (mr) "जाहिरात संमती व्यवस्थापित करा" else "Manage ad privacy choices", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             }
         }
         Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
