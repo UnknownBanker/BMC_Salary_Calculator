@@ -11,7 +11,7 @@ android {
     defaultConfig {
         applicationId = "in.bmcsalary.calculator"
         minSdk = 24
-        // Keep production target on the latest stable Android API, not preview API 37.
+        // Keep target API 36 until API 37 target-behavior and policy validation is complete.
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
