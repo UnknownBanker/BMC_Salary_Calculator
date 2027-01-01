@@ -165,7 +165,7 @@ private fun SalaryCalculatorApp(
                     spec = localizedCalculatorSpec(selected!!, language), language = language, result = result,
                     profile = employeeProfile,
                     onCalculate = { values ->
-                        val calculationValues = employeeProfile.calculatorDefaults(selected!!).toMutableMap().apply { putAll(values) }
+                        val calculationValues = employeeProfile.calculatorDefaults(selected!!).toMutableMap().apply { if (selected!!.id == 22) put("dob", employeeProfile.dateOfBirth); putAll(values) }
                         val attempt = runCatching { calculate(selected!!, calculationValues) }
                         val rawResult = attempt.getOrElse { error -> CalcResult(selected!!.name, listOf("सूचना" to (error.message ?: "इनपुट तपासा."))) }
                         result = localizedResult(rawResult, language)
