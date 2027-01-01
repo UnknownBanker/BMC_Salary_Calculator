@@ -149,6 +149,15 @@ private val englishResultLabels = mapOf(
     "DA (६३%)" to "DA (63%)",
     "पेन्शनपात्र वेतन (अंतिम वेतन / १० महिन्यांची सरासरी यांपैकी लाभदायक ५०%)" to "Pensionable pay (50% of the more beneficial last pay or 10-month average)",
     "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" to "Eligible completed half-year periods for DCRG",
+    "पूर्ण सहामाही सेवा कालखंड" to "Completed half-year service periods",
+    "मूळ वेतन राउंडिंग" to "Basic pay rounding",
+    "DA दर" to "DA rate",
+    "एकूण परिलब्धी (Basic + DA)" to "Total emoluments (Basic + DA)",
+    "जुनी पद्धत - करपात्र उत्पन्न" to "Old regime - taxable income",
+    "जुनी पद्धत - कर (४% उपकरासह)" to "Old regime - tax (including 4% cess)",
+    "नवी पद्धत - करपात्र उत्पन्न" to "New regime - taxable income",
+    "नवी पद्धत - कर (४% उपकरासह)" to "New regime - tax (including 4% cess)",
+    "कमी कर असलेली पद्धत" to "Lower-tax regime",
     "PG Act साठी वापरलेले पात्र वेतन" to "Eligible wages used for PG Act gratuity",
     "PG Act साठी पात्र मासिक वेतन (ऐच्छिक)" to "Eligible monthly wages for PG Act (optional)",
     "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to "Payment of Gratuity Act gratuity (maximum ₹2 million)",
@@ -306,12 +315,48 @@ internal fun localizedHistoryText(entry: String, language: String): String {
             } else {
                 val label = row.substring(0, separator)
                 val value = row.substring(separator + 2)
-                val localizedLabel = if (language == "en") labelsToEnglish[label] ?: label else labelsToMarathi[label] ?: label
+                val localizedLabel = if (language == "en") englishResultLabel(label) else labelsToMarathi[label] ?: label
                 val localizedValue = if (language == "en") englishResultValues[value] ?: value else value
                 "$localizedLabel: $localizedValue"
             }
         }
     }.joinToString("\n")
+}
+
+private fun englishResultLabel(label: String): String {
+    val suffixes = listOf(" — नवीन" to " — New", " — वाढ" to " — Increase")
+    suffixes.forEach { (marathiSuffix, englishSuffix) ->
+        if (label.endsWith(marathiSuffix)) {
+            val base = label.removeSuffix(marathiSuffix)
+            return (englishResultLabels[base] ?: base) + englishSuffix
+        }
+    }
+    if (label.startsWith("कालखंड ")) {
+        val parts = label.split(" – ")
+        if (parts.size == 4) {
+            val monthNames = mapOf(
+                "जानेवारी २०२६" to "Jan 2026", "जून २०२६" to "Jun 2026",
+                "जुलै २०२६" to "Jul 2026", "डिसेंबर २०२६" to "Dec 2026",
+                "जानेवारी २०२७" to "Jan 2027", "जून २०२७" to "Jun 2027",
+                "जुलै २०२७" to "Jul 2027", "डिसेंबर २०२७" to "Dec 2027",
+                "जानेवारी २०२८" to "Jan 2028", "जून २०२८" to "Jun 2028",
+                "जुलै २०२८" to "Jul 2028", "डिसेंबर २०२८" to "Dec 2028"
+            )
+            val tailNames = mapOf(
+                "जुने मूळ वेतन" to "Old basic pay",
+                "नवीन मूळ वेतन" to "Revised basic pay",
+                "जुना DA दर" to "Old DA rate",
+                "नवीन DA दर" to "New DA rate",
+                "मूळ वेतन फरक" to "Basic pay difference",
+                "DA फरक" to "DA difference",
+                "मासिक एकूण फरक" to "Total monthly difference",
+                "सहा महिन्यांची थकबाकी" to "Six-month arrears"
+            )
+            val period = "Period " + parts[0].removePrefix("कालखंड ")
+            return "$period – ${monthNames[parts[1]] ?: parts[1]} – ${monthNames[parts[2]] ?: parts[2]} – ${tailNames[parts[3]] ?: parts[3]}"
+        }
+    }
+    return englishResultLabels[label] ?: label
 }
 
 internal fun localizedResult(result: CalcResult, language: String): CalcResult {
@@ -323,7 +368,7 @@ internal fun localizedResult(result: CalcResult, language: String): CalcResult {
     } else {
         result.copy(
             title = result.title,
-            lines = result.lines.map { (label, value) -> (englishResultLabels[label] ?: label) to (englishResultValues[value] ?: value) }
+            lines = result.lines.map { (label, value) -> englishResultLabel(label) to (englishResultValues[value] ?: value) }
         )
     }
 }
