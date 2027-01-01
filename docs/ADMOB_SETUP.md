@@ -10,15 +10,19 @@ The app uses Google's Next-Gen Mobile Ads SDK and UMP consent SDK:
 - Google Mobile Ads Next-Gen SDK: `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0`
 - Google User Messaging Platform (UMP): `com.google.android.ump:user-messaging-platform:4.0.0`
 
-## Development configuration / विकासासाठीची मांडणी
+## Production configuration / प्रत्यक्ष वापरासाठीची मांडणी
 
-The app currently uses Google's official Next-Gen test identifiers only:
-- Test AdMob App ID: `ca-app-pub-3940256099942544~3347511713`
-- Test adaptive banner ad unit ID: `ca-app-pub-3940256099942544/9214589741`
+The production AdMob identifiers supplied by the publisher are configured:
+- AdMob App ID: `ca-app-pub-2973661833826220~6306228202`
+- Adaptive Banner Ad Unit ID: `ca-app-pub-2973661833826220/3703582768`
 
-अॅपमध्ये सध्या Google चे अधिकृत Next-Gen टेस्ट आयडीच वापरले आहेत:
-- टेस्ट AdMob App ID: `ca-app-pub-3940256099942544~3347511713`
-- टेस्ट Adaptive Banner Ad Unit ID: `ca-app-pub-3940256099942544/9214589741`
+प्रकाशकाने दिलेले प्रत्यक्ष AdMob आयडी सेट केले आहेत:
+- AdMob App ID: `ca-app-pub-2973661833826220~6306228202`
+- Adaptive Banner Ad Unit ID: `ca-app-pub-2973661833826220/3703582768`
+
+The Native Advanced ad unit is intentionally not used. Production ads must never be clicked during development or testing.
+
+Native Advanced जाहिरात आयडी जाणीवपूर्वक वापरलेला नाही. विकास किंवा चाचणीदरम्यान प्रत्यक्ष जाहिरातींवर कधीही क्लिक करू नये.
 
 ## Placement / जाहिरातीचे स्थान
 
@@ -32,19 +36,15 @@ UMP consent information is refreshed at every app launch. Required consent forms
 
 प्रत्येक अॅप सुरू होताना UMP संमती माहिती अद्ययावत केली जाते. आवश्यक संमती फॉर्म पूर्ण झाल्यानंतरच Next-Gen Mobile Ads SDK सुरू होतो. UMP ने Privacy Options पर्याय आवश्यक ठरवल्यास तो अधिक > सेटिंग्जमध्ये दिसतो.
 
-## Before production release / प्रत्यक्ष प्रकाशनापूर्वी
+## Release verification / प्रकाशनापूर्वीची पडताळणी
 
-1. Register the app in AdMob and replace the sample App ID in `app/src/main/AndroidManifest.xml` and `AdMobConfig.TEST_APP_ID`.
-2. Replace `AdMobConfig.TEST_BANNER_AD_UNIT_ID` with the production banner ad unit ID.
-3. Verify the published privacy messages in AdMob Privacy & messaging.
-4. Keep test IDs during development and device testing. Never click live ads while testing.
-5. Run unit tests and a signed release build after replacing the IDs.
+1. Confirm the app and banner unit are active in the AdMob account.
+2. Verify the published privacy messages in AdMob Privacy & messaging.
+3. Run unit tests and verify a signed release build. Do not click production ads during testing.
 
-1. AdMob मध्ये अॅप नोंदवून `app/src/main/AndroidManifest.xml` आणि `AdMobConfig.TEST_APP_ID` मधील नमुना App ID बदला.
-2. `AdMobConfig.TEST_BANNER_AD_UNIT_ID` मध्ये प्रत्यक्ष Banner Ad Unit ID भरा.
-3. AdMob मधील Privacy & messaging विभागात आवश्यक संदेश प्रकाशित असल्याची खात्री करा.
-4. विकास व डिव्हाइस चाचणीदरम्यान टेस्ट आयडीच ठेवा. चाचणी करताना Live जाहिरातींवर क्लिक करू नका.
-5. आयडी बदलल्यानंतर Unit Tests आणि Signed Release Build तपासा.
+1. AdMob खात्यात अॅप आणि Banner Ad Unit सक्रिय असल्याची खात्री करा.
+2. AdMob मधील Privacy & messaging विभागात आवश्यक संदेश प्रकाशित असल्याची खात्री करा.
+3. Unit Tests आणि Signed Release Build तपासा. चाचणीदरम्यान प्रत्यक्ष जाहिरातींवर क्लिक करू नका.
 
 ## Ad formats / जाहिरात प्रकार
 
