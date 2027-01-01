@@ -19,7 +19,7 @@ object SeventhCpcSalaryCalculator {
         require(ta >= 0 && wa >= 0) { "TA आणि धुलाई भत्ता ऋण असू शकत नाहीत." }
 
         val gross = basic + da + hra + ta + wa
-        fun money(v: Double) = "₹%,.2f".format(v)
+        fun money(v: Double) = IndianCurrency.format(v)
 
         val resultLines = buildList {
             add("मूळ वेतन" to money(basic))
