@@ -214,7 +214,7 @@ private fun SalaryCalculatorApp(
                 profile = employeeProfile,
                 onEditProfile = { showProfileDialog = true },
                 privacyOptionsRequired = AdMobRuntime.privacyOptionsRequired,
-                onShowPrivacyOptions = { AdMobConsentManager.showPrivacyOptions(this@MainActivity) },
+                onShowPrivacyOptions = { AdMobConsentManager.showPrivacyOptions(context) },
                 modifier = Modifier.padding(padding)
             )
             else -> HistoryScreen(history, language, Modifier.padding(padding))
