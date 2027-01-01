@@ -36,7 +36,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(27,"NPS Calculator","Investment","एनपीएस निवृत्ती निधी व पेन्शनचा अंदाज",f("age" to "सध्याचे वय","retirementAge" to "निवृत्तीचे वय","monthly" to "मासिक गुंतवणूक","rate" to "अपेक्षित वार्षिक परतावा (%)","annuity" to "अॅन्युइटीसाठी निधी (%)","annuityRate" to "अपेक्षित अॅन्युइटी दर (%)")),
     CalculatorSpec(28,"Compound Interest Calculator","Investment","चक्रवाढ व्याज व अंतिम रक्कम",f("principal" to "मूळ रक्कम","rate" to "वार्षिक व्याजदर (%)","years" to "कालावधी (वर्षे)","frequency" to "चक्रवाढ वारंवारता (१/२/४/१२)")),
     CalculatorSpec(29,"EMI Calculator","Loan","कर्जाचा मासिक हप्ता व एकूण व्याज",f("principal" to "कर्जाची रक्कम","rate" to "वार्षिक व्याजदर (%)","months" to "कर्जाचा कालावधी (महिने)")),
-    CalculatorSpec(30,"CAGR Calculator","Investment","गुंतवणुकीचा वार्षिक चक्रवाढ वाढदर",f("initial" to "सुरुवातीची गुंतवणूक","final" to "अंतिम गुंतवणूक मूल्य"))
+    CalculatorSpec(30,"CAGR Calculator","Investment","गुंतवणुकीचा वार्षिक चक्रवाढ वाढदर",f("initial" to "सुरुवातीची गुंतवणूक","final" to "अंतिम गुंतवणूक मूल्य","years" to "गुंतवणुकीचा कालावधी (वर्षे)"))
 )
 
 data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
