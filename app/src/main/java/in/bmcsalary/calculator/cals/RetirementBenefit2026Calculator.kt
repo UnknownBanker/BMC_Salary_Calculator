@@ -33,7 +33,7 @@ object RetirementBenefit2026Calculator {
         val wholeServiceYears = floor(years).toInt()
         val serviceRemainder = years - wholeServiceYears
         val pgServiceYears = wholeServiceYears + if (serviceRemainder > 0.5) 1 else 0
-        val pgGratuityRaw = (basic + da) / 26.0 * 15.0 * pgServiceYears
+        val pgGratuityRaw = if (years >= 5.0) (basic + da) / 26.0 * 15.0 * pgServiceYears else 0.0
         val pgGratuity = minOf(pgGratuityRaw, 2_000_000.0)
         val higherGratuity = maxOf(dcrg, pgGratuity)
         val elEncashment = (basic + da) / 30.0 * elDays
