@@ -11,7 +11,7 @@ object OldVsNewTaxCalculator {
         val oldDeduction = values.requiredDouble("oldDed")
         val newDeduction = values.requiredDouble("newDed")
         val resident = values.optionalDouble("resident", 1.0)
-        require(income >= 0 && oldDeduction >= 0 && newDeduction >= 0 && resident in 0.0..1.0) { "उत्पन्न, वजावट किंवा निवासी स्थिती तपासा." }
+        require(income >= 0 && oldDeduction >= 0 && newDeduction >= 0 && (resident == 0.0 || resident == 1.0)) { "उत्पन्न, वजावट किंवा निवासी स्थिती तपासा." }
         val oldTaxable = TaxCalculatorSupport.taxable(income, oldDeduction)
         val newTaxable = TaxCalculatorSupport.taxable(income, newDeduction)
         val oldTax = TaxCalculatorSupport.tax(oldTaxable, newRegime = false, resident = resident == 1.0)
