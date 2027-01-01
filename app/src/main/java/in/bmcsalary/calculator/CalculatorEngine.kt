@@ -24,7 +24,12 @@ val calculatorCatalog = listOf(
     CalculatorSpec(15,"UDT Deduction Calculator","Salary","UDT कपात",f("basic" to "मूळ वेतन","rate" to "कपात दर (%)")),
     CalculatorSpec(16,"4% Subsidy Calculator","Loan","४% अनुदान अंदाज",f("interestPaid" to "वर्षभरात भरलेले एकूण व्याज","rate" to "बँकेचा व्याजदर (%)")),
     CalculatorSpec(17,"Income Tax Calculator","Tax","उत्पन्नकराचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)")),
-    CalculatorSpec(18,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)"))
+    CalculatorSpec(18,"New Tax Regime Calculator","Tax","नवीन करपद्धतीचा प्राथमिक अंदाज",f("income" to "वार्षिक उत्पन्न","deduction" to "वजावट","resident" to "निवासी करदाता? (१ = होय, ० = नाही; रिक्त = होय)")),
+    CalculatorSpec(19,"SIP Calculator","Investment","मासिक गुंतवणुकीचा अंदाज; हप्ता पहिल्या आठवड्यात",f("monthly" to "मासिक गुंतवणूक","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "गुंतवणुकीचा कालावधी (वर्षे)")),
+    CalculatorSpec(20,"Lump Sum Investment Calculator","Investment","एकरकमी गुंतवणुकीचे भविष्यातील मूल्य",f("principal" to "सुरुवातीची गुंतवणूक","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "गुंतवणुकीचा कालावधी (वर्षे)")),
+    CalculatorSpec(21,"Step-up SIP Calculator","Investment","दरवर्षी वाढणाऱ्या एसआयपीचा अंदाज",f("monthly" to "सुरुवातीची मासिक एसआयपी","stepUp" to "वार्षिक वाढ (%)","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "गुंतवणुकीचा कालावधी (वर्षे)")),
+    CalculatorSpec(22,"Retirement Planning Calculator","Investment","वय ५८ नुसार निवृत्ती निधीचे नियोजन",f("monthlyExpense" to "सध्याचा मासिक घरखर्च","currentCorpus" to "सध्याची निवृत्ती बचत","preReturn" to "निवृत्तीपूर्व अपेक्षित परतावा (%)","postReturn" to "निवृत्तीनंतर अपेक्षित परतावा (%)","inflation" to "महागाई दर (%)","lifeExpectancy" to "अपेक्षित आयुर्मान (वर्षे)")),
+    CalculatorSpec(23,"Goal-based SIP Calculator","Investment","आर्थिक लक्ष्य गाठण्यासाठी आवश्यक मासिक एसआयपी",f("target" to "अपेक्षित लक्ष्य रक्कम","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "कालावधी (वर्षे)"))
 )
 
 data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
@@ -52,5 +57,10 @@ fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
         16 -> `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculate(spec, values)
         17 -> `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculate(spec, values)
         18 -> `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculate(spec, values)
+        19 -> `in`.bmcsalary.calculator.cals.SipCalculator.calculate(spec, values)
+        20 -> `in`.bmcsalary.calculator.cals.LumpsumInvestmentCalculator.calculate(spec, values)
+        21 -> `in`.bmcsalary.calculator.cals.StepUpSipCalculator.calculate(spec, values)
+        22 -> `in`.bmcsalary.calculator.cals.RetirementPlanningCalculator.calculate(spec, values)
+        23 -> `in`.bmcsalary.calculator.cals.GoalSipCalculator.calculate(spec, values)
         else -> error("Unknown calculator id: ${spec.id}")
     }
