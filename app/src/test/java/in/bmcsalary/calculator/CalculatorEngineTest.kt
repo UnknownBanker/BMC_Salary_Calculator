@@ -96,7 +96,7 @@ class CalculatorEngineTest {
 
     @Test fun englishLocalizationTranslatesDynamicIncrementAndArrearLabels() {
         val increment = localizedResult(
-            calculate(calculatorCatalog.first { it.id == 2 }, mapOf("basic" to "50000", "da" to "63")),
+            calculate(calculatorCatalog.first { it.id == 2 }, mapOf("basic" to "50000", "da" to "63", "ta" to "2700")),
             "en"
         )
         assertTrue(increment.lines.any { it.first == "Basic pay — New" })
@@ -125,9 +125,11 @@ class CalculatorEngineTest {
         assertEquals("63", salaryDefaults["da"])
         val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
         assertEquals("63", incrementDefaults["da"])
+        assertEquals("2700", incrementDefaults["ta"])
         val serviceYears = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })["years"]!!.toDouble()
         assertEquals(0.0, serviceYears % 0.5, 0.000001)
-        assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
+        assertEquals(listOf("basic", "da", "ta"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
+        assertEquals(listOf("basic", "ta"), calculatorCatalog.first { it.id == 9 }.fields.map { it.key })
         assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
     }
 
