@@ -1,6 +1,8 @@
 package `in`.bmcsalary.calculator
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -83,7 +85,8 @@ internal object AdMobConsentManager {
         )
     }
 
-    fun showPrivacyOptions(activity: Activity) {
+    fun showPrivacyOptions(context: Context) {
+        val activity = context.findActivity() ?: return
         UserMessagingPlatform.showPrivacyOptionsForm(activity) { formError ->
             if (formError != null) {
                 Log.w(TAG, "Privacy options form failed: $formError")
@@ -169,4 +172,11 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
     DisposableEffect(adView) {
         onDispose { adView.destroy() }
     }
+}
+
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
