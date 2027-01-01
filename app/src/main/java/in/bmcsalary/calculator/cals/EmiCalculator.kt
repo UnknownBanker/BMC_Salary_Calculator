@@ -9,8 +9,7 @@ object EmiCalculator {
     fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult {
         val principal = values.requiredPositive("principal")
         val annualRate = values.requiredRate("rate") / 100.0
-        val months = values.requiredPositive("months").toInt()
-        require(months in 1..600) { "कर्जाचा कालावधी १ ते ६०० महिन्यांदरम्यान असावा." }
+        val months = values.requiredWholePositive("months", 1, 600)
         val monthlyRate = annualRate / 12.0
         val emi = if (monthlyRate == 0.0) principal / months else {
             val factor = (1.0 + monthlyRate).pow(months)
