@@ -15,7 +15,9 @@ object TaAndCeaCalculator {
         return CalcResult(spec.name, listOf(
             "प्रवास भत्ता (TA)" to money(ta),
             "बाल शिक्षण भत्ता (CEA)" to money(cea),
-            "एकूण" to money(ta + cea)
+            "TA वार्षिक अंदाज (१२ महिने)" to money(ta * 12.0),
+            "CEA वार्षिक रक्कम" to money(cea),
+            "एकूण वार्षिक अंदाज" to money(ta * 12.0 + cea)
         ))
     }
 }
