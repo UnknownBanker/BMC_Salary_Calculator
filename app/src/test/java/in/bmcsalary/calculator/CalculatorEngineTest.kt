@@ -205,6 +205,8 @@ class CalculatorEngineTest {
         assertEquals("01/01/2026", firstDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
         val otherDay = calculate(spec, mapOf("date" to "15/01/1968"))
         assertEquals("01/02/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        val invalidDate = calculate(spec, mapOf("date" to "31/02/1968"))
+        assertTrue(invalidDate.lines.first().second.contains("DD/MM/YYYY"))
     }
 
     @Test fun retirementBenefitCalculatesPensionAndGratuityAlternatives() {
