@@ -162,7 +162,7 @@ class CalculatorEngineTest {
         assertEquals("₹15,450", result.lines.first { it.first == "HRA (30%) — नवीन" }.second)
         assertEquals("₹2,700", result.lines.first { it.first == "TA" }.second)
         assertEquals("₹97,700", result.lines.first { it.first == "सध्याचे एकूण वेतन" }.second)
-        assertEquals("₹100,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        assertEquals("₹1,00,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
         assertEquals("₹2,850", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
 
         val defaultDa = calculate(spec, mapOf("basic" to "50000", "payLevel" to "13"))
