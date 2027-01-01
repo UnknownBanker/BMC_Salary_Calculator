@@ -199,6 +199,8 @@ class CalculatorEngineTest {
         assertEquals("₹2,700.00", level13.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
         val level31 = calculate(spec, mapOf("basic" to "18000", "payLevel" to "31"))
         assertEquals("₹5,400.00", level31.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
+        val level33 = calculate(spec, mapOf("basic" to "18000", "payLevel" to "33"))
+        assertEquals("₹5,400.00", level33.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
     }
 
     @Test fun pensionerDaUsesFixed63Percent() {
