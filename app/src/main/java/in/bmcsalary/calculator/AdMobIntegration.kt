@@ -66,14 +66,26 @@ internal object AdMobConsentManager {
     fun requestConsentAndInitialize(activity: Activity) {
         val consentInformation = UserMessagingPlatform.getConsentInformation(activity)
         val requestParameters = ConsentRequestParameters.Builder().build()
+        Log.i(TAG, "Requesting UMP consent information")
 
         consentInformation.requestConsentInfoUpdate(
             activity,
             requestParameters,
             {
+                Log.i(
+                    TAG,
+                    "Consent info updated: canRequestAds=${consentInformation.canRequestAds()}, " +
+                        "privacyOptions=${consentInformation.privacyOptionsRequirementStatus}"
+                )
                 updatePrivacyOptionsState(consentInformation)
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) {
+                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
+                    if (formError != null) {
+                        Log.w(TAG, "Consent form failed: $formError")
+                    } else {
+                        Log.i(TAG, "Consent form flow completed")
+                    }
                     updatePrivacyOptionsState(consentInformation)
+                    Log.i(TAG, "Consent after form: canRequestAds=${consentInformation.canRequestAds()}")
                     initializeIfAllowed(activity, consentInformation)
                 }
             },
@@ -107,16 +119,23 @@ internal object AdMobConsentManager {
         activity: Activity,
         consentInformation: ConsentInformation
     ) {
-        if (!consentInformation.canRequestAds() || !initializationStarted.compareAndSet(false, true)) {
+        if (!consentInformation.canRequestAds()) {
+            Log.w(TAG, "Mobile Ads initialization skipped: UMP does not allow ad requests")
+            return
+        }
+        if (!initializationStarted.compareAndSet(false, true)) {
+            Log.d(TAG, "Mobile Ads initialization already started")
             return
         }
 
+        Log.i(TAG, "Starting Google Mobile Ads initialization on background thread")
         Thread {
             try {
                 MobileAds.initialize(
                     activity,
                     InitializationConfig.Builder(AdMobConfig.TEST_APP_ID).build()
                 ) {
+                    Log.i(TAG, "Google Mobile Ads initialization callback completed")
                     Handler(Looper.getMainLooper()).post {
                         AdMobRuntime.markInitialized()
                     }
@@ -131,7 +150,13 @@ internal object AdMobConsentManager {
 
 @Composable
 internal fun AdMobBanner(modifier: Modifier = Modifier) {
-    if (!AdMobRuntime.isInitialized || LocalInspectionMode.current) return
+    if (LocalInspectionMode.current) return
+    if (!AdMobRuntime.isInitialized) {
+        LaunchedEffect(Unit) {
+            Log.d("AdMobBanner", "Banner waiting for Mobile Ads initialization")
+        }
+        return
+    }
 
     val context = LocalContext.current
     val activity = context.findActivity() ?: run {
@@ -139,7 +164,10 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
         return
     }
     val configuration = LocalConfiguration.current
-    val adView = remember(activity) { AdView(activity) }
+    val adView = remember(activity) {
+        Log.d("AdMobBanner", "Creating banner AdView")
+        AdView(activity)
+    }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val adWidthDp = maxWidth.value.toInt().coerceAtLeast(1)
@@ -148,6 +176,7 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
         }
 
         LaunchedEffect(adView, adSize) {
+            Log.i("AdMobBanner", "Loading test banner: widthDp=$adWidthDp")
             val request = BannerAdRequest.Builder(
                 AdMobConfig.TEST_BANNER_AD_UNIT_ID,
                 adSize
@@ -156,11 +185,11 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
                 request,
                 object : AdLoadCallback<BannerAd> {
                     override fun onAdLoaded(ad: BannerAd) {
-                        Log.d("AdMobBanner", "Test banner loaded")
+                        Log.i("AdMobBanner", "Test banner loaded successfully")
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
-                        Log.w("AdMobBanner", "Test banner failed to load: $adError")
+                        Log.e("AdMobBanner", "Test banner failed to load: $adError")
                     }
                 }
             )
