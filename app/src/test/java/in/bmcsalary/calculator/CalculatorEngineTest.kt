@@ -12,8 +12,8 @@ import `in`.bmcsalary.calculator.cals.hraRateForDa
 
 class CalculatorEngineTest {
     @Test fun catalogContainsEighteenCalculatorsWithSequentialIds() {
-        assertEquals(18, calculatorCatalog.size)
-        assertEquals((1..18).toList(), calculatorCatalog.map { it.id }.sorted())
+        assertEquals(23, calculatorCatalog.size)
+        assertEquals((1..23).toList(), calculatorCatalog.map { it.id }.sorted())
     }
 
     @Test fun everyCalculatorCatalogIdMatchesItsDedicatedModule() {
@@ -37,7 +37,12 @@ class CalculatorEngineTest {
                 `in`.bmcsalary.calculator.cals.UdtDeductionCalculator.calculatorId,
                 `in`.bmcsalary.calculator.cals.FourPercentSubsidyCalculator.calculatorId,
                 `in`.bmcsalary.calculator.cals.IncomeTaxCalculator.calculatorId,
-                `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculatorId
+                `in`.bmcsalary.calculator.cals.NewTaxRegimeCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.SipCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.LumpsumInvestmentCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.StepUpSipCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.RetirementPlanningCalculator.calculatorId,
+                `in`.bmcsalary.calculator.cals.GoalSipCalculator.calculatorId
             )
         )
     }
@@ -376,4 +381,52 @@ class CalculatorEngineTest {
         assertEquals("₹1,02,095", currency.formatWhole(102095.0))
         assertEquals("-₹1,02,095.50", currency.format(-102095.5))
     }
+    @Test fun investmentCalculatorsAreRegisteredAndUseFirstWeekSipTiming() {
+        val sip = calculate(calculatorCatalog.first { it.id == 19 }, mapOf("monthly" to "5000", "returnRate" to "12", "years" to "10"))
+        assertEquals("₹6,00,000.00", sip.lines.first { it.first == "एकूण गुंतवणूक" }.second)
+        assertEquals("₹11,20,179.45", sip.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
+
+        val lumpsum = calculate(calculatorCatalog.first { it.id == 20 }, mapOf("principal" to "100000", "returnRate" to "8", "years" to "5"))
+        assertEquals("₹1,46,932.81", lumpsum.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
+
+        val stepUp = calculate(calculatorCatalog.first { it.id == 21 }, mapOf("monthly" to "5000", "stepUp" to "10", "returnRate" to "12", "years" to "3"))
+        assertEquals("₹1,98,600.00", stepUp.lines.first { it.first == "एकूण गुंतवणूक" }.second)
+        val flatStepUp = calculate(calculatorCatalog.first { it.id == 21 }, mapOf("monthly" to "5000", "stepUp" to "0", "returnRate" to "12", "years" to "3"))
+        val plainSip = calculate(calculatorCatalog.first { it.id == 19 }, mapOf("monthly" to "5000", "returnRate" to "12", "years" to "3"))
+        assertEquals(plainSip.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second, flatStepUp.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
+
+        val goal = calculate(calculatorCatalog.first { it.id == 23 }, mapOf("target" to "1000000", "returnRate" to "10", "years" to "5"))
+        assertEquals("₹12,958.11", goal.lines.first { it.first == "आवश्यक मासिक एसआयपी" }.second)
+    }
+
+    @Test fun investmentCalculatorsRejectInvalidInputsAndHandleZeroReturn() {
+        val zeroSip = calculate(calculatorCatalog.first { it.id == 19 }, mapOf("monthly" to "5000", "returnRate" to "0", "years" to "1"))
+        assertEquals("₹60,000.00", zeroSip.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 19 }, mapOf("monthly" to "-1", "returnRate" to "12", "years" to "1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 20 }, mapOf("principal" to "1000", "returnRate" to "101", "years" to "1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            calculate(calculatorCatalog.first { it.id == 23 }, mapOf("target" to "1000", "returnRate" to "10", "years" to "0"))
+        }
+    }
+
+    @Test fun retirementPlanningUsesEmployeeBirthDateAndAge58RetirementRule() {
+        val spec = calculatorCatalog.first { it.id == 22 }
+        val result = calculate(spec, mapOf(
+            "dob" to "01/01/1979",
+            "monthlyExpense" to "30000",
+            "currentCorpus" to "1000000",
+            "preReturn" to "10",
+            "postReturn" to "8",
+            "inflation" to "6",
+            "lifeExpectancy" to "85"
+        ))
+        assertEquals("31/12/2036", result.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        assertTrue(result.lines.any { it.first == "आवश्यक निवृत्ती निधी" })
+        assertTrue(result.lines.any { it.first == "आवश्यक मासिक एसआयपी" })
+    }
+
 }
