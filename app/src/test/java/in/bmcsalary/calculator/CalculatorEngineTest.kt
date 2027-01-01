@@ -101,11 +101,13 @@ class CalculatorEngineTest {
     }
 
     @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
-        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
+        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true, "12")
         val salaryDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 6 })
         assertEquals("42000", salaryDefaults["basic"])
         assertEquals("2700", salaryDefaults["ta"])
         assertEquals("230", salaryDefaults["wa"])
+        assertEquals("12", profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })["payLevel"])
+        assertEquals("12", profile.calculatorDefaults(calculatorCatalog.first { it.id == 9 })["payLevel"])
         assertEquals("63", salaryDefaults["da"])
         val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
         assertEquals("63", incrementDefaults["da"])
