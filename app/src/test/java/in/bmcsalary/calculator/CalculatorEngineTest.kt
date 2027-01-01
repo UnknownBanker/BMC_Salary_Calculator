@@ -391,6 +391,7 @@ class CalculatorEngineTest {
 
         val stepUp = calculate(calculatorCatalog.first { it.id == 21 }, mapOf("monthly" to "5000", "stepUp" to "10", "returnRate" to "12", "years" to "3"))
         assertEquals("₹1,98,600.00", stepUp.lines.first { it.first == "एकूण गुंतवणूक" }.second)
+        assertEquals("₹2,35,950.41", stepUp.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
         val flatStepUp = calculate(calculatorCatalog.first { it.id == 21 }, mapOf("monthly" to "5000", "stepUp" to "0", "returnRate" to "12", "years" to "3"))
         val plainSip = calculate(calculatorCatalog.first { it.id == 19 }, mapOf("monthly" to "5000", "returnRate" to "12", "years" to "3"))
         assertEquals(plainSip.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second, flatStepUp.lines.first { it.first == "अंतिम अंदाजित रक्कम" }.second)
