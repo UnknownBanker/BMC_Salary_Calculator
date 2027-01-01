@@ -29,7 +29,14 @@ val calculatorCatalog = listOf(
     CalculatorSpec(20,"Lump Sum Investment Calculator","Investment","एकरकमी गुंतवणुकीचे भविष्यातील मूल्य",f("principal" to "सुरुवातीची गुंतवणूक","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "गुंतवणुकीचा कालावधी (वर्षे)")),
     CalculatorSpec(21,"Step-up SIP Calculator","Investment","दरवर्षी वाढणाऱ्या एसआयपीचा अंदाज",f("monthly" to "सुरुवातीची मासिक एसआयपी","stepUp" to "वार्षिक वाढ (%)","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "गुंतवणुकीचा कालावधी (वर्षे)")),
     CalculatorSpec(22,"Retirement Planning Calculator","Investment","वय ५८ नुसार निवृत्ती निधीचे नियोजन",f("monthlyExpense" to "सध्याचा मासिक घरखर्च","currentCorpus" to "सध्याची निवृत्ती बचत","preReturn" to "निवृत्तीपूर्व अपेक्षित परतावा (%)","postReturn" to "निवृत्तीनंतर अपेक्षित परतावा (%)","inflation" to "महागाई दर (%)","lifeExpectancy" to "अपेक्षित आयुर्मान (वर्षे)")),
-    CalculatorSpec(23,"Goal-based SIP Calculator","Investment","आर्थिक लक्ष्य गाठण्यासाठी आवश्यक मासिक एसआयपी",f("target" to "अपेक्षित लक्ष्य रक्कम","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "कालावधी (वर्षे)"))
+    CalculatorSpec(23,"Goal-based SIP Calculator","Investment","आर्थिक लक्ष्य गाठण्यासाठी आवश्यक मासिक एसआयपी",f("target" to "अपेक्षित लक्ष्य रक्कम","returnRate" to "अपेक्षित वार्षिक परतावा (%)","years" to "कालावधी (वर्षे)")),
+    CalculatorSpec(24,"Fixed Deposit Calculator","Investment","मुदत ठेवीची मॅच्युरिटी रक्कम",f("principal" to "ठेव रक्कम","rate" to "वार्षिक व्याजदर (%)","years" to "कालावधी (वर्षे)","frequency" to "चक्रवाढ वारंवारता (१/२/४/१२)")),
+    CalculatorSpec(25,"Recurring Deposit Calculator","Investment","मासिक आवर्ती ठेवीची मॅच्युरिटी रक्कम",f("monthly" to "मासिक हप्ता","rate" to "वार्षिक व्याजदर (%)","months" to "कालावधी (महिने)")),
+    CalculatorSpec(26,"PPF Calculator","Investment","पीपीएफ गुंतवणुकीचा अंदाज",f("annual" to "वार्षिक गुंतवणूक (कमाल ₹१,५०,०००)","rate" to "वार्षिक व्याजदर (%)","years" to "कालावधी (किमान १५ वर्षे)")),
+    CalculatorSpec(27,"NPS Calculator","Investment","एनपीएस निवृत्ती निधी व पेन्शनचा अंदाज",f("age" to "सध्याचे वय","retirementAge" to "निवृत्तीचे वय","monthly" to "मासिक गुंतवणूक","rate" to "अपेक्षित वार्षिक परतावा (%)","annuity" to "अॅन्युइटीसाठी निधी (%)","annuityRate" to "अपेक्षित अॅन्युइटी दर (%)")),
+    CalculatorSpec(28,"Compound Interest Calculator","Investment","चक्रवाढ व्याज व अंतिम रक्कम",f("principal" to "मूळ रक्कम","rate" to "वार्षिक व्याजदर (%)","years" to "कालावधी (वर्षे)","frequency" to "चक्रवाढ वारंवारता (१/२/४/१२)")),
+    CalculatorSpec(29,"EMI Calculator","Loan","कर्जाचा मासिक हप्ता व एकूण व्याज",f("principal" to "कर्जाची रक्कम","rate" to "वार्षिक व्याजदर (%)","months" to "कर्जाचा कालावधी (महिने)")),
+    CalculatorSpec(30,"CAGR Calculator","Investment","गुंतवणुकीचा वार्षिक चक्रवाढ वाढदर",f("initial" to "सुरुवातीची गुंतवणूक","final" to "अंतिम गुंतवणूक मूल्य"))
 )
 
 data class CalcResult(val title: String, val lines: List<Pair<String,String>>) {
@@ -62,5 +69,12 @@ fun calculate(spec: CalculatorSpec, values: Map<String, String>): CalcResult =
         21 -> `in`.bmcsalary.calculator.cals.StepUpSipCalculator.calculate(spec, values)
         22 -> `in`.bmcsalary.calculator.cals.RetirementPlanningCalculator.calculate(spec, values)
         23 -> `in`.bmcsalary.calculator.cals.GoalSipCalculator.calculate(spec, values)
+        24 -> `in`.bmcsalary.calculator.cals.FixedDepositCalculator.calculate(spec, values)
+        25 -> `in`.bmcsalary.calculator.cals.RecurringDepositCalculator.calculate(spec, values)
+        26 -> `in`.bmcsalary.calculator.cals.PpfCalculator.calculate(spec, values)
+        27 -> `in`.bmcsalary.calculator.cals.NpsCalculator.calculate(spec, values)
+        28 -> `in`.bmcsalary.calculator.cals.CompoundInterestCalculator.calculate(spec, values)
+        29 -> `in`.bmcsalary.calculator.cals.EmiCalculator.calculate(spec, values)
+        30 -> `in`.bmcsalary.calculator.cals.CagrCalculator.calculate(spec, values)
         else -> error("Unknown calculator id: ${spec.id}")
     }
