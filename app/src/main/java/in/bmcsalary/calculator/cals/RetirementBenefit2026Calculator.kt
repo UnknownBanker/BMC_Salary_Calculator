@@ -27,7 +27,14 @@ object RetirementBenefit2026Calculator {
         val completedHalfYears = floor(years * 2.0).toInt()
         val dcrgRaw = if (completedHalfYears >= 10) basic * completedHalfYears / 4.0 else 0.0
         val dcrg = minOf(dcrgRaw, basic * 16.5, 1_400_000.0)
-        val pgGratuity = (basic + da) / 26.0 * 15.0 * years
+        // Payment of Gratuity Act: service fraction counts as a year only
+        // when it exceeds six months; BMC ceiling is ₹20 lakh.
+        val wholeServiceYears = floor(years).toInt()
+        val serviceRemainder = years - wholeServiceYears
+        val pgServiceYears = wholeServiceYears + if (serviceRemainder > 0.5) 1 else 0
+        val pgGratuityRaw = (basic + da) / 26.0 * 15.0 * pgServiceYears
+        val pgGratuity = minOf(pgGratuityRaw, 2_000_000.0)
+        val higherGratuity = maxOf(dcrg, pgGratuity)
         val elEncashment = (basic + da) / 30.0 * elDays
         fun money(x: Double) = IndianCurrency.format(x)
         return CalcResult(spec.name, listOf(
@@ -37,9 +44,10 @@ object RetirementBenefit2026Calculator {
             "कम्युटेशन रक्कम (४०% × १२ × फॅक्टर)" to money(commutationValue),
             "DCRG साठी पूर्ण सहामाही सेवा" to completedHalfYears.toString(),
             "DCRG ग्रॅच्युइटीचा अंदाज" to money(dcrg),
-            "Payment of Gratuity Act पर्याय" to money(pgGratuity),
+            "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" to money(pgGratuity),
+            "नियमांनुसार अधिक देय ग्रॅच्युइटी" to money(higherGratuity),
             "EL रोखीकरण" to money(elEncashment),
-            "टीप" to "DCRG साठी किमान ५ वर्षे, पूर्ण सहामाही कालखंड, कमाल ६६ कालखंड आणि ₹१४ लाख मर्यादा लागू केली आहे. १० महिन्यांची सरासरी वेतन नोंद उपलब्ध असल्यास भरा. PG Act ग्रॅच्युइटी हा स्वतंत्र पर्याय आहे."
+            "टीप" to "DCRG व Payment of Gratuity Act यांपैकी अधिक रक्कम दाखवली आहे. PG Act पात्रता सर्व कर्मचारी गटांना लागू असेलच असे नाही; संबंधित सेवा नियम तपासा. DCRG: किमान ५ वर्षे, कमाल ६६ सहामाही व ₹१४ लाख. PG Act: सहा महिन्यांपेक्षा जास्त अपूर्ण सेवा पुढील वर्ष म्हणून आणि कमाल ₹२० लाख."
         ))
     }
 }
