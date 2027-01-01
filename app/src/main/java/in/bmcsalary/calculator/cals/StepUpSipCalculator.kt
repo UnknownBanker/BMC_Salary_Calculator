@@ -23,7 +23,7 @@ object StepUpSipCalculator {
         var invested = 0.0
         var future = 0.0
         val rows = mutableListOf<Pair<String, String>>()
-        for (year in 0 until years.toInt()) {
+        for (year in 0 until ((months + 11) / 12)) {
             val annualMonthly = monthly * (1.0 + stepUp / 100.0).pow(year)
             val yearMonths = minOf(12, months - year * 12)
             if (yearMonths <= 0) break
