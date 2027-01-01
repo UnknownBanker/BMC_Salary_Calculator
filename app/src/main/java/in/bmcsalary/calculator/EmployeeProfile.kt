@@ -37,6 +37,7 @@ data class EmployeeProfile(
 
     fun calculatorDefaults(spec: CalculatorSpec): Map<String, String> {
         val result = mutableMapOf<String, String>()
+        if (spec.id == 2 || spec.id == 6 || spec.id == 9) result["ta"] = ta
         spec.fields.forEach { field ->
             when (field.key) {
                 "basic" -> result[field.key] = basic
