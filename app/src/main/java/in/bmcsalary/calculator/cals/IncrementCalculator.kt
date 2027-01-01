@@ -35,7 +35,7 @@ object IncrementCalculator {
             listOf(label to money(old), "${label} — नवीन" to money(new), "${label} — वाढ" to money(new - old))
 
         return CalcResult(spec.name, buildList {
-            add("DA दर" to "${daPercent.toInt()}%")
+            add("DA दर" to "${daPercent}%")
             addAll(row("मूळ वेतन", basicPay, newBasicPay))
             addAll(row("DA", daOld, daNew))
             addAll(row("HRA (३०%)", hraOld, hraNew))
