@@ -2,23 +2,23 @@
 
 ## SDK versions / SDK आवृत्त्या
 
-The app uses Google's Legacy Mobile Ads SDK and UMP consent SDK:
-- Google Mobile Ads SDK (Legacy): `com.google.android.gms:play-services-ads:25.6.0`
+The app uses Google's Next-Gen Mobile Ads SDK and UMP consent SDK:
+- Google Mobile Ads Next-Gen SDK: `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0`
 - Google User Messaging Platform (UMP): `com.google.android.ump:user-messaging-platform:4.0.0`
 
-अॅपमध्ये Google चे Legacy Mobile Ads SDK आणि UMP संमती SDK वापरले आहेत:
-- Google Mobile Ads SDK (Legacy): `com.google.android.gms:play-services-ads:25.6.0`
+अॅपमध्ये Google चे Next-Gen Mobile Ads SDK आणि UMP संमती SDK वापरले आहेत:
+- Google Mobile Ads Next-Gen SDK: `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0`
 - Google User Messaging Platform (UMP): `com.google.android.ump:user-messaging-platform:4.0.0`
 
 ## Development configuration / विकासासाठीची मांडणी
 
-The app currently uses Google's official Legacy test identifiers only:
+The app currently uses Google's official Next-Gen test identifiers only:
 - Test AdMob App ID: `ca-app-pub-3940256099942544~3347511713`
-- Test banner ad unit ID: `ca-app-pub-3940256099942544/9214589741`
+- Test adaptive banner ad unit ID: `ca-app-pub-3940256099942544/9214589741`
 
-अॅपमध्ये सध्या Google चे अधिकृत Legacy टेस्ट आयडीच वापरले आहेत:
+अॅपमध्ये सध्या Google चे अधिकृत Next-Gen टेस्ट आयडीच वापरले आहेत:
 - टेस्ट AdMob App ID: `ca-app-pub-3940256099942544~3347511713`
-- टेस्ट Banner Ad Unit ID: `ca-app-pub-3940256099942544/9214589741`
+- टेस्ट Adaptive Banner Ad Unit ID: `ca-app-pub-3940256099942544/9214589741`
 
 ## Placement / जाहिरातीचे स्थान
 
@@ -28,9 +28,9 @@ Exactly one adaptive banner is placed inside the employee profile tile, immediat
 
 ## Consent / संमती
 
-UMP consent information is refreshed at every app launch. Required consent forms are shown before the Legacy Mobile Ads SDK is initialized. If UMP requires a privacy-options entry point, it appears in More > Settings.
+UMP consent information is refreshed at every app launch. Required consent forms are shown before the Next-Gen Mobile Ads SDK is initialized. If UMP requires a privacy-options entry point, it appears in More > Settings.
 
-प्रत्येक अॅप सुरू होताना UMP संमती माहिती अद्ययावत केली जाते. आवश्यक संमती फॉर्म पूर्ण झाल्यानंतरच Legacy Mobile Ads SDK सुरू होतो. UMP ने Privacy Options पर्याय आवश्यक ठरवल्यास तो अधिक > सेटिंग्जमध्ये दिसतो.
+प्रत्येक अॅप सुरू होताना UMP संमती माहिती अद्ययावत केली जाते. आवश्यक संमती फॉर्म पूर्ण झाल्यानंतरच Next-Gen Mobile Ads SDK सुरू होतो. UMP ने Privacy Options पर्याय आवश्यक ठरवल्यास तो अधिक > सेटिंग्जमध्ये दिसतो.
 
 ## Before production release / प्रत्यक्ष प्रकाशनापूर्वी
 
