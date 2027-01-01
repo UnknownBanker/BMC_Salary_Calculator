@@ -98,7 +98,7 @@ private fun SalaryCalculatorApp(
     var tab by remember { mutableIntStateOf(0) }
     var previousTab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("सर्व") }
+    var category by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<CalcResult?>(null) }
     val historyPreferences = remember(context) { context.getSharedPreferences("calc_history", 0) }
     var history by remember {
@@ -244,15 +244,14 @@ private fun HomeScreen(
     )
     val filtered = calculatorCatalog.filter { original ->
         val shown = localizedCalculatorSpec(original, language)
-        (category == "सर्व" || original.category == category) && (shown.name.contains(query, true) || shown.description.contains(query, true))
+        category.isNotBlank() && original.category == category && (shown.name.contains(query, true) || shown.description.contains(query, true))
     }.let { items ->
         if (category == "Salary" && query.isBlank()) {
             val salaryOrder = listOf(6, 15, 2, 3, 1)
             items.sortedBy { salaryOrder.indexOf(it.id).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         } else items
     }
-    val popular = listOf(6, 7, 11).mapNotNull { id -> calculatorCatalog.find { it.id == id } }
-
+    
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
             Surface(
@@ -348,7 +347,7 @@ private fun HomeScreen(
                         rowItems.forEach { (key, label, icon) ->
                             val isSelected = category == key
                             Surface(
-                                onClick = { onCategoryChange(if (isSelected) "सर्व" else key) },
+                                onClick = { onCategoryChange(if (isSelected) "" else key) },
                                 modifier = Modifier.weight(1f), shape = RoundedCornerShape(17.dp),
                                 color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant)
@@ -365,35 +364,49 @@ private fun HomeScreen(
                 }
             }
         }
-        if (query.isBlank() && category == "सर्व") {
+        if (category.isBlank()) {
             item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (mr) "लोकप्रिय कॅल्क्युलेटर्स" else "Popular calculators", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.weight(1f))
-                    Text(if (mr) "निवडक" else "QUICK PICKS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            items(popular, key = { "popular-${it.id}" }) { spec -> CalculatorRow(spec, language, onSelect) }
-        }
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (mr) "सर्व कॅल्क्युलेटर्स" else "All calculators", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.weight(1f))
-                Text("${filtered.size} ${if (mr) "उपलब्ध" else "available"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        if (filtered.isEmpty()) {
-            item {
-                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
+                Surface(
+                    Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                ) {
                     Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Rounded.SearchOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Rounded.Category, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
                         Spacer(Modifier.height(8.dp))
-                        Text(if (mr) "कॅल्क्युलेटर सापडला नाही." else "No calculator found.")
+                        Text(
+                            if (mr) "कॅल्क्युलेटर पाहण्यासाठी आधी कॅटेगरी निवडा." else "Select a category to view its calculators.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
         } else {
-            items(filtered, key = { it.id }) { spec -> CalculatorRow(spec, language, onSelect) }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        categories.firstOrNull { it.first == category }?.second ?: category,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Text("${filtered.size} ${if (mr) "उपलब्ध" else "available"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (filtered.isEmpty()) {
+                item {
+                    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
+                        Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Rounded.SearchOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(30.dp))
+                            Spacer(Modifier.height(8.dp))
+                            Text(if (mr) "या कॅटेगरीत कॅल्क्युलेटर सापडला नाही." else "No calculator found in this category.")
+                        }
+                    }
+                }
+            } else {
+                items(filtered, key = { it.id }) { spec -> CalculatorRow(spec, language, onSelect) }
+            }
         }
     }
 }
