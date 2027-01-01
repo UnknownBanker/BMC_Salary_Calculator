@@ -264,7 +264,7 @@ class CalculatorEngineTest {
         assertEquals("₹25,000.00", result.lines.first { it.first.startsWith("पेन्शनपात्र वेतन") }.second)
         assertEquals("₹40,750.00", result.lines.first { it.first == "पूर्ण मासिक पेन्शन + DA" }.second)
         assertEquals("₹7,50,000.00", result.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
-        assertEquals("60", result.lines.first { it.first == "DCRG साठी पूर्ण सहामाही सेवा" }.second)
+        assertEquals("60", result.lines.first { it.first == "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" }.second)
         assertEquals("₹14,10,576.92", result.lines.first { it.first == "Payment of Gratuity Act ग्रॅच्युइटी (कमाल ₹२० लाख)" }.second)
         assertEquals("₹14,10,576.92", result.lines.first { it.first == "नियमांनुसार अधिक देय ग्रॅच्युइटी" }.second)
 
@@ -276,6 +276,7 @@ class CalculatorEngineTest {
 
         val cappedGratuity = calculate(spec, mapOf("basic" to "100000", "years" to "40", "elDays" to "0", "commutationFactor" to "8.194"))
         assertEquals("₹14,00,000.00", cappedGratuity.lines.first { it.first == "DCRG ग्रॅच्युइटीचा अंदाज" }.second)
+        assertEquals("66", cappedGratuity.lines.first { it.first == "DCRG साठी ग्राह्य पूर्ण सहामाही सेवा" }.second)
         assertEquals("₹20,00,000.00", cappedGratuity.lines.first { it.first == "नियमांनुसार अधिक देय ग्रॅच्युइटी" }.second)
     }
 
