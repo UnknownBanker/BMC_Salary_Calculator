@@ -2,8 +2,6 @@ package `in`.bmcsalary.calculator.cals
 
 import `in`.bmcsalary.calculator.CalcResult
 import `in`.bmcsalary.calculator.CalculatorSpec
-import java.text.NumberFormat
-import java.util.Locale
 import kotlin.math.roundToLong
 
 /** July 2026 increment calculation based on the supplied BMC HTML. */
@@ -32,11 +30,7 @@ object IncrementCalculator {
         val totalOld = basicPay + daOld + hraOld + taOld
         val totalNew = newBasicPay + daNew + hraNew + taNew
 
-        val formatter = NumberFormat.getNumberInstance(Locale("en", "IN")).apply {
-            minimumFractionDigits = 0
-            maximumFractionDigits = 0
-        }
-        fun money(value: Double) = "₹" + formatter.format(value)
+        fun money(value: Double) = IndianCurrency.formatWhole(value)
         fun row(label: String, old: Double, new: Double) =
             listOf(label to money(old), "${label} — नवीन" to money(new), "${label} — वाढ" to money(new - old))
 
