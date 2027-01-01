@@ -18,7 +18,12 @@ private val marathiNames = mapOf(
 15 to "यूडीटी कपात कॅल्क्युलेटर",
 16 to "४% अनुदान कॅल्क्युलेटर",
 17 to "आयकर कॅल्क्युलेटर",
-18 to "नवी करपद्धती कॅल्क्युलेटर"
+18 to "नवी करपद्धती कॅल्क्युलेटर",
+19 to "एसआयपी कॅल्क्युलेटर",
+20 to "एकरकमी गुंतवणूक कॅल्क्युलेटर",
+21 to "स्टेप-अप एसआयपी कॅल्क्युलेटर",
+22 to "निवृत्ती नियोजन कॅल्क्युलेटर",
+23 to "ध्येयासाठी एसआयपी कॅल्क्युलेटर"
 )
 
 private val englishText = mapOf(
@@ -44,6 +49,11 @@ private val englishText = mapOf(
 "ANM / Staff Nurse वेतन" to "ANM / Staff Nurse salary",
 "उत्पन्नकराचा प्राथमिक अंदाज" to "Indicative income tax estimate",
 "नवीन करपद्धतीचा प्राथमिक अंदाज" to "Indicative new tax regime estimate",
+"मासिक गुंतवणुकीचा अंदाज; हप्ता पहिल्या आठवड्यात" to "Monthly investment estimate; instalment in the first week",
+"एकरकमी गुंतवणुकीचे भविष्यातील मूल्य" to "Future value of a lump-sum investment",
+"दरवर्षी वाढणाऱ्या एसआयपीचा अंदाज" to "Estimate for an SIP that increases every year",
+"वय ५८ नुसार निवृत्ती निधीचे नियोजन" to "Retirement corpus planning at age 58",
+"आर्थिक लक्ष्य गाठण्यासाठी आवश्यक मासिक एसआयपी" to "Monthly SIP required to reach a financial goal",
 "मूळ वेतन" to "Basic pay", "सध्याचे मूळ वेतन" to "Current basic pay", "शेवटचे मूळ वेतन" to "Last drawn basic pay",
 "पे-लेव्हल (M-1 ते M-33)" to "Pay level (M-1 to M-33)",
 "फिटमेंट गुणक (१.८३, २.२८, २.५७, २.८६ किंवा ३.८३३)" to "Fitment factor (1.83, 2.28, 2.57, 2.86 or 3.833)",
@@ -83,7 +93,7 @@ private val englishText = mapOf(
 
 private val marathiDescriptions = mapOf(
 "Salary" to "वेतन", "Retirement" to "निवृत्ती", "Allowance" to "भत्ते",
-"Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "उपयुक्तता", "Loan" to "कर्ज"
+"Pension" to "निवृत्तीवेतन", "Tax" to "कर", "Utility" to "उपयुक्तता", "Loan" to "कर्ज", "Investment" to "गुंतवणूक"
 )
 
 internal fun localizedCalculatorSpec(spec: CalculatorSpec, language: String): CalculatorSpec {
@@ -116,6 +126,32 @@ private val marathiResultLabels = mapOf(
 )
 
 private val englishResultLabels = mapOf(
+"एकूण गुंतवणूक" to "Total investment",
+"अंदाजित परतावा" to "Estimated returns",
+"अंतिम अंदाजित रक्कम" to "Estimated future value",
+"सुरुवातीची गुंतवणूक" to "Initial investment",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"आवश्यक मासिक एसआयपी" to "Required monthly SIP",
+"वार्षिक वाढ" to "Annual step-up",
+"लक्ष्य रक्कम" to "Target amount",
+"सध्याचा मासिक घरखर्च" to "Current monthly household expenses",
+"सध्याची निवृत्ती बचत" to "Current retirement savings",
+"निवृत्तीपूर्व अपेक्षित परतावा (%)" to "Expected pre-retirement return (%)",
+"निवृत्तीनंतर अपेक्षित परतावा (%)" to "Expected post-retirement return (%)",
+"महागाई दर (%)" to "Inflation rate (%)",
+"अपेक्षित आयुर्मान (वर्षे)" to "Life expectancy (years)",
+"निवृत्तीपर्यंतचे महिने" to "Months until retirement",
+"निवृत्तीच्या वेळी अपेक्षित मासिक खर्च" to "Expected monthly expenses at retirement",
+"आवश्यक निवृत्ती निधी" to "Required retirement corpus",
+"सध्याच्या बचतीचे निवृत्तीवेळचे मूल्य" to "Future value of current savings",
+"निधीतील तूट" to "Retirement corpus shortfall",
+"अतिरिक्त निधी" to "Retirement corpus surplus",
+"हप्ता भरण्याचे गृहीतक" to "Instalment timing assumption",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
+"अपेक्षित वार्षिक परतावा (%)" to "Expected annual return (%)",
+"सुरुवातीची मासिक एसआयपी" to "Initial monthly SIP",
+"जन्मदिनांक" to "Date of birth",
+"गुंतवणुकीचा कालावधी (वर्षे)" to "Investment period (years)",
     "जन्मदिनांक" to "Date of birth", "गणना दिनांक" to "Calculation date", "वय" to "Age",
     "सूचना" to "Notice", "६०% DA एकूण वेतन" to "Gross salary at 60% DA",
     "६३% DA एकूण वेतन" to "Gross salary at 63% DA", "मासिक वाढ" to "Monthly increase",
@@ -258,6 +294,7 @@ private val englishResultLabels = mapOf(
 )
 
 private val englishResultValues = mapOf(
+"प्रत्येक महिन्याच्या पहिल्या आठवड्यात (५ तारीख)" to "First week of each month (5th)",
     "वेतन आणि TA ऋण असू शकत नाही." to "Salary and travel allowance cannot be negative.",
     "मूळ वेतन किंवा DA दर तपासा." to "Check the basic pay or DA rate.",
     "इनपुट तपासा." to "Check the input values.",
