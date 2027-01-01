@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "in.bmcsalary.calculator"
     compileSdk = 37
+    compileSdkMinor = 0
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
