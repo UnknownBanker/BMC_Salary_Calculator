@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import java.time.LocalDate
 import `in`.bmcsalary.calculator.cals.IncrementCalculator
 import `in`.bmcsalary.calculator.cals.RetirementDateCalculator
 import `in`.bmcsalary.calculator.cals.RetirementBenefit2026Calculator
@@ -105,6 +106,13 @@ class CalculatorEngineTest {
         assertEquals(0.0, serviceYears % 0.5, 0.000001)
         assertEquals(listOf("basic", "da", "payLevel"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
         assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
+    }
+
+    @Test fun qualifyingServiceCountsHalfYearsUsingCalendarAnniversaries() {
+        assertEquals(1L, completedQualifyingHalfYears(LocalDate.of(2024, 8, 31), LocalDate.of(2025, 2, 28)))
+        assertEquals(0L, completedQualifyingHalfYears(LocalDate.of(2024, 8, 31), LocalDate.of(2025, 2, 27)))
+        assertEquals(2L, completedQualifyingHalfYears(LocalDate.of(2024, 8, 31), LocalDate.of(2025, 8, 31)))
+        assertEquals(0L, completedQualifyingHalfYears(LocalDate.of(2025, 1, 1), LocalDate.of(2024, 12, 31)))
     }
 
     @Test fun employeeProfileRejectsInvalidOrChronologicallyImpossibleDates() {
