@@ -93,6 +93,21 @@ class CalculatorEngineTest {
         }
     }
 
+    @Test fun englishLocalizationTranslatesDynamicIncrementAndArrearLabels() {
+        val increment = localizedResult(
+            calculate(calculatorCatalog.first { it.id == 2 }, mapOf("basic" to "50000", "da" to "63", "payLevel" to "13")),
+            "en"
+        )
+        assertTrue(increment.lines.any { it.first == "Basic pay — New" })
+        assertTrue(increment.lines.any { it.first == "HRA (30%) — New" })
+
+        val arrears = localizedResult(
+            calculate(calculatorCatalog.first { it.id == 1 }, mapOf("basic" to "18000", "fitment" to "2.57")),
+            "en"
+        )
+        assertTrue(arrears.lines.any { it.first.startsWith("Period 1 – Jan 2026 – Jun 2026") })
+    }
+
     @Test fun bmcHraRateFollowsDaThresholds() {
         assertEquals(24.0, hraRateForDa(25.0), 0.0)
         assertEquals(27.0, hraRateForDa(25.01), 0.0)
