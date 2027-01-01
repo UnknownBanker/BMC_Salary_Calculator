@@ -131,8 +131,10 @@ class CalculatorEngineTest {
         assertEquals("₹2,850", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
 
         val defaultDa = calculate(spec, mapOf("basic" to "50000"))
-        assertEquals("63%", defaultDa.lines.first { it.first == "DA दर" }.second)
+        assertEquals("63.0%", defaultDa.lines.first { it.first == "DA दर" }.second)
         assertEquals("₹1,02,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
+        val fractionalDa = calculate(spec, mapOf("basic" to "50000", "da" to "60.5"))
+        assertEquals("60.5%", fractionalDa.lines.first { it.first == "DA दर" }.second)
         assertThrows(IllegalArgumentException::class.java) {
             calculate(spec, mapOf("basic" to "50000", "da" to "101"))
         }
@@ -165,6 +167,8 @@ class CalculatorEngineTest {
         val result = calculate(spec, mapOf("basic" to "24200"))
         assertEquals("₹2,700.00", result.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
         assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
+        assertEquals("₹32,400.00", result.lines.first { it.first == "TA वार्षिक अंदाज (१२ महिने)" }.second)
+        assertEquals("₹45,900.00", result.lines.first { it.first == "एकूण वार्षिक अंदाज" }.second)
     }
 
     @Test fun pensionerDaUsesFixed63Percent() {
@@ -202,9 +206,9 @@ class CalculatorEngineTest {
         val spec = calculatorCatalog.first { it.id == 4 }
         assertEquals(RetirementDateCalculator.calculatorId, spec.id)
         val firstDay = calculate(spec, mapOf("date" to "01/01/1968"))
-        assertEquals("01/01/2026", firstDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        assertEquals("31/12/2025", firstDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
         val otherDay = calculate(spec, mapOf("date" to "15/01/1968"))
-        assertEquals("01/02/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
+        assertEquals("31/01/2026", otherDay.lines.first { it.first == "निवृत्ती दिनांक (वय ५८)" }.second)
         val invalidDate = calculate(spec, mapOf("date" to "31/02/1968"))
         assertTrue(invalidDate.lines.first().second.contains("DD/MM/YYYY"))
     }
