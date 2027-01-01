@@ -5,7 +5,7 @@ internal object TaxCalculatorSupport {
     fun taxable(income: Double, deductions: Double): Double =
         (income.coerceAtLeast(0.0) - deductions.coerceAtLeast(0.0)).coerceAtLeast(0.0)
 
-    fun tax(income: Double, newRegime: Boolean): Double {
+    fun tax(income: Double, newRegime: Boolean, resident: Boolean = true): Double {
         val slabs = if (newRegime) {
             listOf(400000.0 to 0.00, 800000.0 to 0.05, 1200000.0 to 0.10,
                 1600000.0 to 0.15, 2000000.0 to 0.20, 2400000.0 to 0.25,
@@ -23,12 +23,12 @@ internal object TaxCalculatorSupport {
         }
         val afterRebate = if (newRegime) {
             when {
-                income <= 1200000.0 -> 0.0
+                income <= 1200000.0 && resident -> 0.0
                 // Marginal relief caps tax (before cess) at income above ₹12 lakh.
                 // The cap is applied continuously, not stopped at a hard-coded ₹12.70 lakh.
-                else -> (income - 1200000.0).coerceAtMost(baseTax)
+                else -> if (resident) (income - 1200000.0).coerceAtMost(baseTax) else baseTax
             }
-        } else if (income <= 500000.0) {
+        } else if (resident && income <= 500000.0) {
             (baseTax - 12500.0).coerceAtLeast(0.0)
         } else baseTax
         return afterRebate * 1.04
