@@ -96,7 +96,7 @@ class CalculatorEngineTest {
 
     @Test fun englishLocalizationTranslatesDynamicIncrementAndArrearLabels() {
         val increment = localizedResult(
-            calculate(calculatorCatalog.first { it.id == 2 }, mapOf("basic" to "50000", "da" to "63", "payLevel" to "13")),
+            calculate(calculatorCatalog.first { it.id == 2 }, mapOf("basic" to "50000", "da" to "63")),
             "en"
         )
         assertTrue(increment.lines.any { it.first == "Basic pay — New" })
@@ -117,19 +117,17 @@ class CalculatorEngineTest {
     }
 
     @Test fun employeeProfileAutofillsBasicTaWaAndFixedDa() {
-        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true, "12")
+        val profile = EmployeeProfile("Test User", "चाचणी", "01/01/1980", "01/01/2010", "42000", "2700", true)
         val salaryDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 6 })
         assertEquals("42000", salaryDefaults["basic"])
         assertEquals("2700", salaryDefaults["ta"])
         assertEquals("230", salaryDefaults["wa"])
-        assertEquals("12", profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })["payLevel"])
-        assertEquals("12", profile.calculatorDefaults(calculatorCatalog.first { it.id == 9 })["payLevel"])
         assertEquals("63", salaryDefaults["da"])
         val incrementDefaults = profile.calculatorDefaults(calculatorCatalog.first { it.id == 2 })
         assertEquals("63", incrementDefaults["da"])
         val serviceYears = profile.calculatorDefaults(calculatorCatalog.first { it.id == 7 })["years"]!!.toDouble()
         assertEquals(0.0, serviceYears % 0.5, 0.000001)
-        assertEquals(listOf("basic", "da", "payLevel"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
+        assertEquals(listOf("basic", "da"), calculatorCatalog.first { it.id == 2 }.fields.map { it.key })
         assertEquals(listOf("basic", "da", "ta", "wa"), calculatorCatalog.first { it.id == 6 }.fields.map { it.key })
     }
 
@@ -215,7 +213,7 @@ class CalculatorEngineTest {
 
     @Test fun taAndCeaUsesBasicPayThreshold() {
         val spec = calculatorCatalog.first { it.id == 9 }
-        val result = calculate(spec, mapOf("basic" to "24200", "payLevel" to "12"))
+        val result = calculate(spec, mapOf("basic" to "24200"))
         assertEquals("₹2,700.00", result.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
         assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
         assertEquals("₹32,400.00", result.lines.first { it.first == "TA वार्षिक अंदाज (१२ महिने)" }.second)
