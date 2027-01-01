@@ -34,13 +34,10 @@ import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * AdMob remains in test mode until the publisher supplies their production App ID
- * and banner ad-unit ID. Never replace these with live IDs during development.
- */
+/** Production AdMob identifiers supplied by the app publisher. */
 internal object AdMobConfig {
-    const val TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
-    const val TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+    const val APP_ID = "ca-app-pub-2973661833826220~6306228202"
+    const val BANNER_AD_UNIT_ID = "ca-app-pub-2973661833826220/3703582768"
 }
 
 internal object AdMobRuntime {
@@ -133,7 +130,7 @@ internal object AdMobConsentManager {
             try {
                 MobileAds.initialize(
                     activity,
-                    InitializationConfig.Builder(AdMobConfig.TEST_APP_ID).build()
+                    InitializationConfig.Builder(AdMobConfig.APP_ID).build()
                 ) {
                     Log.i(TAG, "Next-Gen Google Mobile Ads initialization completed")
                     Handler(Looper.getMainLooper()).post {
@@ -176,20 +173,20 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
         }
 
         LaunchedEffect(adView, adSize) {
-            Log.i(TAG_BANNER, "Loading Next-Gen test banner: widthDp=$adWidthDp")
+            Log.i(TAG_BANNER, "Loading Next-Gen production banner: widthDp=$adWidthDp")
             val request = BannerAdRequest.Builder(
-                AdMobConfig.TEST_BANNER_AD_UNIT_ID,
+                AdMobConfig.BANNER_AD_UNIT_ID,
                 adSize
             ).build()
             adView.loadAd(
                 request,
                 object : AdLoadCallback<BannerAd> {
                     override fun onAdLoaded(ad: BannerAd) {
-                        Log.i("AdMobBanner", "Next-Gen test banner loaded successfully")
+                        Log.i("AdMobBanner", "Next-Gen production banner loaded successfully")
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
-                        Log.e("AdMobBanner", "Next-Gen test banner failed to load: $adError")
+                        Log.e("AdMobBanner", "Next-Gen production banner failed to load: $adError")
                     }
                 }
             )
