@@ -266,7 +266,6 @@ private fun HomeScreen(
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item {
             Surface(
-                onClick = onEditProfile,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -307,11 +306,13 @@ private fun HomeScreen(
                             age?.let { if (mr) "${it.years} वर्षे ${it.months} महिने" else "${it.years}y ${it.months}m" } ?: "—",
                             Modifier.weight(1f)
                         )
-                        Icon(
-                            Icons.Rounded.Edit,
-                            contentDescription = if (mr) "माहिती बदला" else "Edit profile",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        IconButton(onClick = onEditProfile) {
+                            Icon(
+                                Icons.Rounded.Edit,
+                                contentDescription = if (mr) "माहिती बदला" else "Edit profile",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                     Spacer(Modifier.height(6.dp))
                     Row(
