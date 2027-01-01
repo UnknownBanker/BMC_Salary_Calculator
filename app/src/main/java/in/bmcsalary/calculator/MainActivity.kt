@@ -442,6 +442,7 @@ private fun CalculatorScreen(
             spec.fields.forEach {
                 put(it.key, if (it.key == "fitment") "2.57"
                 else if (it.key == "rate" && spec.id == 15) "3"
+                else if (it.key == "resident") "1"
                 else if (it.key == "retAge") "58"
                 else if (it.key == "date" || it.key == "asOf") ""
                 else "")
