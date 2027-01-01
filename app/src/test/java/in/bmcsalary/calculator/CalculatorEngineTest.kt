@@ -430,4 +430,14 @@ class CalculatorEngineTest {
         assertTrue(result.lines.any { it.first == "आवश्यक मासिक एसआयपी" })
     }
 
+    @Test fun investmentCalculatorsHaveMarathiAndEnglishLabels() {
+        val spec = calculatorCatalog.first { it.id == 19 }
+        assertEquals("गुंतवणूक", localizedCalculatorSpec(spec, "mr").category)
+        assertEquals("Investment", localizedCalculatorSpec(spec, "en").category)
+        assertEquals("Monthly investment", localizedCalculatorSpec(spec, "en").fields.first().label)
+        val result = calculate(spec, mapOf("monthly" to "5000", "returnRate" to "12", "years" to "1"))
+        assertEquals("Total investment", localizedResult(result, "en").lines.first().first)
+        assertEquals("एसआयपी कॅल्क्युलेटर", localizedResult(result, "mr").title)
+    }
+
 }
