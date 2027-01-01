@@ -13,7 +13,7 @@ val calculatorCatalog = listOf(
     CalculatorSpec(4,"Retirement Date Calculator","Retirement","निवृत्ती दिनांक",f("date" to "जन्मदिनांक (DD/MM/YYYY)")),
     CalculatorSpec(5,"7th CPC LTA Calculator","Allowance","मूळ वेतनानुसार बीएमसी एलटीए रक्कम",f("basic" to "मूळ वेतन")),
     CalculatorSpec(6,"7th CPC Salary Calculator","Salary","७व्या वेतन आयोगानुसार वेतन",f("basic" to "मूळ वेतन","da" to "DA (%)","ta" to "प्रवास भत्ता","wa" to "धुलाई भत्ता")),
-    CalculatorSpec(7,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "मूळ वेतन","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस","commutationFactor" to "कम्युटेशन फॅक्टर")),
+    CalculatorSpec(7,"Retirement Benefit Calculator 2026","Retirement","निवृत्ती लाभांचा अंदाज",f("basic" to "शेवटचे मूळ वेतन","avg10Basic" to "मागील १० महिन्यांचे सरासरी मूळ वेतन (ऐच्छिक)","years" to "पात्र सेवा वर्षे","elDays" to "EL शिल्लक दिवस","commutationFactor" to "कम्युटेशन फॅक्टर")),
     CalculatorSpec(8,"UPS Lumpsum Amount Calculator","Retirement","UPS एकरकमी रक्कम अंदाज",f("basic" to "मूळ वेतन","years" to "एकूण सेवा वर्षे")),
     CalculatorSpec(9,"TA and CEA Calculator","Allowance","TA आणि बाल शिक्षण भत्ता",f("basic" to "मूळ वेतन")),
     CalculatorSpec(10,"BMC Pensioners DA Calculator","Pension","निवृत्तीवेतनावरील DA",f("pension" to "मूळ निवृत्तीवेतन")),
