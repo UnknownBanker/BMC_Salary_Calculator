@@ -152,7 +152,7 @@ class CalculatorEngineTest {
     @Test fun incrementCalculatorMatchesSuppliedHtmlWithManualDa() {
         val spec = calculatorCatalog.first { it.id == 2 }
         assertEquals(IncrementCalculator.calculatorId, spec.id)
-        val result = calculate(spec, mapOf("basic" to "50000", "da" to "60", "payLevel" to "13"))
+        val result = calculate(spec, mapOf("basic" to "50000", "da" to "60"))
         assertEquals("₹51,500", result.lines.first { it.first == "मूळ वेतन — नवीन" }.second)
         assertEquals("₹30,000", result.lines.first { it.first == "DA" }.second)
         assertEquals("₹30,900", result.lines.first { it.first == "DA — नवीन" }.second)
@@ -163,13 +163,13 @@ class CalculatorEngineTest {
         assertEquals("₹1,00,550", result.lines.first { it.first == "नवीन एकूण वेतन" }.second)
         assertEquals("₹2,850", result.lines.first { it.first == "एकूण वेतनवाढ" }.second)
 
-        val defaultDa = calculate(spec, mapOf("basic" to "50000", "payLevel" to "13"))
+        val defaultDa = calculate(spec, mapOf("basic" to "50000"))
         assertEquals("63.0%", defaultDa.lines.first { it.first == "DA दर" }.second)
         assertEquals("₹1,02,095", defaultDa.lines.first { it.first == "नवीन एकूण वेतन" }.second)
-        val fractionalDa = calculate(spec, mapOf("basic" to "50000", "da" to "60.5", "payLevel" to "13"))
+        val fractionalDa = calculate(spec, mapOf("basic" to "50000", "da" to "60.5"))
         assertEquals("60.5%", fractionalDa.lines.first { it.first == "DA दर" }.second)
         assertThrows(IllegalArgumentException::class.java) {
-            calculate(spec, mapOf("basic" to "50000", "da" to "101", "payLevel" to "13"))
+            calculate(spec, mapOf("basic" to "50000", "da" to "101"))
         }
     }
 
@@ -218,12 +218,8 @@ class CalculatorEngineTest {
         assertEquals("₹13,500.00", result.lines.first { it.first == "बाल शिक्षण भत्ता (CEA)" }.second)
         assertEquals("₹32,400.00", result.lines.first { it.first == "TA वार्षिक अंदाज (१२ महिने)" }.second)
         assertEquals("₹45,900.00", result.lines.first { it.first == "एकूण वार्षिक अंदाज" }.second)
-        val level13 = calculate(spec, mapOf("basic" to "18000", "payLevel" to "13"))
-        assertEquals("₹2,700.00", level13.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
-        val level31 = calculate(spec, mapOf("basic" to "18000", "payLevel" to "31"))
-        assertEquals("₹5,400.00", level31.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
-        val level33 = calculate(spec, mapOf("basic" to "18000", "payLevel" to "33"))
-        assertEquals("₹5,400.00", level33.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
+        val belowThreshold = calculate(spec, mapOf("basic" to "18000"))
+        assertEquals("₹1,000.00", belowThreshold.lines.first { it.first == "प्रवास भत्ता (TA)" }.second)
     }
 
     @Test fun pensionerDaUsesFixed63Percent() {
