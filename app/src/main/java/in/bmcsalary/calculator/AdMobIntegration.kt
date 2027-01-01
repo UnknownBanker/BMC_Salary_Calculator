@@ -134,7 +134,10 @@ internal fun AdMobBanner(modifier: Modifier = Modifier) {
     if (!AdMobRuntime.isInitialized || LocalInspectionMode.current) return
 
     val context = LocalContext.current
-    val activity = context as? Activity ?: return
+    val activity = context.findActivity() ?: run {
+        Log.w("AdMobBanner", "Banner skipped: no Activity found in Compose context")
+        return
+    }
     val configuration = LocalConfiguration.current
     val adView = remember(activity) { AdView(activity) }
 
